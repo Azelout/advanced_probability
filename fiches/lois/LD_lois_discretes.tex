@@ -1,0 +1,424 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[10pt,a4paper]{article}
+\input{../preambule.tex}
+\input{lois_style.tex}
+\hypersetup{pdftitle={Fiche LD -- Lois discrètes},bookmarksopen=true}
+\renewcommand{\nomfiche}{Fiche LD -- Lois discrètes}
+\renewcommand{\listelois}{%
+  \navitem{unifd}{Uniforme}\navsep\navitem{bern}{Bernoulli}\navsep\navitem{binom}{Binomiale}\navsep
+  \navitem{hyper}{Hypergéométrique}\navsep\navitem{geom}{Géométrique}\navsep\navitem{pascal}{Pascal (bin.\ négative)}\navsep
+  \navitem{poisson}{Poisson}\navsep\navitem{multinom}{Multinomiale}}
+
+\begin{document}
+% =================================================================
+%  SOMMAIRE
+% =================================================================
+\phantomsection\hypertarget{sommaire}{}\pdfbookmark[0]{Sommaire}{bm-sommaire}
+\begin{tcolorbox}[enhanced,colback=fondtitre,colframe=accent,boxrule=0pt,leftrule=4pt,arc=0pt,left=6pt,top=4pt,bottom=4pt]
+  {\Huge\bfseries\color{accent}Fiche LD -- Lois discrètes}\par\smallskip
+  {\small\itshape Entre parenthèses et en italique : le terme anglais du cours. Le cours dit \emph{law} (« \emph{exponential law} »,
+  « \emph{marginal law} ») ; les livres anglais disent aussi \emph{distribution}.}\par\smallskip
+  {\small Une loi par page : carte d'identité (masse, f.d.r., moments, fonctions génératrices), graphiques pour trois jeux de paramètres,
+  propriétés, pièges et lien avec le cours. Cliquer sur un nom pour aller à la page ; la barre du bas permet de passer d'une loi à l'autre.}
+\end{tcolorbox}
+
+\begin{minipage}[t]{0.665\linewidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{1.55}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{$}l<{$}>{$}X<{$}>{$}l<{$}>{$}l<{$}r@{}}
+\toprule
+Loi & \text{Notation} & \text{Support et masse } \PP(X=k) & \E(X) & \Var(X) & Page\\\midrule
+\nomloi{unifd}{Uniforme discrète}{discrete uniform law} & \Unif(\{a,\dots,b\}) & \tfrac1n,\ k\in\{a,\dots,b\},\ n=b-a+1 & \tfrac{a+b}2 & \tfrac{n^2-1}{12} & \pageref{p:unifd}\\
+\nomloi{bern}{Bernoulli}{Bernoulli law} & \Bern(p) & p^k q^{1-k},\ k\in\{0,1\} & p & pq & \pageref{p:bern}\\
+\nomloi{binom}{Binomiale}{binomial law} & \Bern(n,p) & \binom nk p^kq^{n-k},\ 0\le k\le n & np & npq & \pageref{p:binom}\\
+\nomloi{hyper}{Hypergéométrique}{hypergeometric law} & \Hyp(N,K,n) & \binom Kk\binom{N-K}{n-k}\big/\binom Nn & n\tfrac KN & n\tfrac KN\bigl(1-\tfrac KN\bigr)\tfrac{N-n}{N-1} & \pageref{p:hyper}\\
+\nomloi{geom}{Géométrique}{geometric law} & \Geo(p) & q^{k-1}p,\ k\in\N^* & \tfrac1p & \tfrac q{p^2} & \pageref{p:geom}\\
+\nomloi{pascal}{Pascal (binomiale négative)}{negative binomial law} & \BN(r,p) & \binom{k-1}{r-1}p^rq^{k-r},\ k\ge r & \tfrac rp & \tfrac{rq}{p^2} & \pageref{p:pascal}\\
+\nomloi{poisson}{Poisson}{Poisson law} & \Poi(\lambda) & e^{-\lambda}\tfrac{\lambda^k}{k!},\ k\in\N & \lambda & \lambda & \pageref{p:poisson}\\
+\nomloi{multinom}{Multinomiale}{multinomial law} & \Mult(n;p_1,\dots,p_d) & \tfrac{n!}{k_1!\cdots k_d!}p_1^{k_1}\cdots p_d^{k_d},\ \textstyle\sum k_i=n & np_i & np_i(1-p_i) & \pageref{p:multinom}\\
+\bottomrule
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.315\linewidth}\vspace{0pt}
+\begin{proprietes}[Notations communes]
+\begin{itemize}
+  \item $q=1-p$ ; $\lfloor x\rfloor$ : partie entière.
+  \item F.d.r.\en{cumulative distribution function} : $F(x)=\PP(X\le x)$, continue à droite, en escalier.
+  \item Génératrice\en{probability generating function} : $G_X(s)=\E(s^X)=\sum_k \PP(X=k)s^k$.\\ $\PP(X=k)=G_X^{(k)}(0)/k!$, $\E(X)=G_X'(1)$,\\
+        $\E(X(X-1))=G_X''(1)$.
+  \item $M_X(t)=\E(e^{tX})$ (\textit{moment generating function}) ;\\ $\varphi_X(t)=\E(e^{itX})$ (\textit{characteristic function}, C4).
+  \item $X\indep Y$ $\Rightarrow$ $G_{X+Y}=G_XG_Y$, $\varphi_{X+Y}=\varphi_X\varphi_Y$ (C3, C4).
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}[Statut dans le cours]
+\badgecours{slides} loi vue dans les slides.\\[2pt]
+\badgetd{TD} hors cours, mais utilisée en TD ou rappelée en C2.11.\\[2pt]
+\horscoursbadge\ jamais utilisée dans le cours.\\[2pt]
+Tout résultat non démontré dans les slides est standard (hors cours).
+\end{coursbox}
+\end{minipage}
+
+\vfill
+\begin{liens}[title={Arbre des liens entre lois discrètes}]
+\small
+$\Bern(p)$ \;$\xrightarrow{\ \text{somme de $n$ i.i.d.}\ }$\; $\Bern(n,p)$ \;$\xrightarrow[\ np\to\lambda\ ]{\ n\to\infty\ }$\; $\Poi(\lambda)$
+\qquad$\Hyp(N,K,n)$ $\xrightarrow[K/N\to p]{N\to\infty}$ $\Bern(n,p)$
+\qquad$\Geo(p)$ $\xrightarrow{\ \text{somme de $r$ i.i.d.}\ }$ $\BN(r,p)$\\[3pt]
+$\Poi(\lambda)\indep\Poi(\mu)$ : somme $\Poi(\lambda+\mu)$, et sachant la somme $=n$ : $\Bern\bigl(n,\frac\lambda{\lambda+\mu}\bigr)$ ;
+$d$ Poisson indépendantes sachant leur somme : multinomiale (TD4).
+\qquad Marginales de $\Mult(n;p_1,\dots,p_d)$ : $\Bern(n,p_i)$.
+\end{liens}
+
+% =================================================================
+\nouvelleloi[discrete uniform law]{unifd}{Uniforme discrète}{\Unif(\{a,\dots,b\})}{\horscoursbadge}
+  {Modèle : choisir « au hasard » un entier parmi $n$ valeurs équiprobables (dé équilibré, tirage d'un numéro).}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$a\le b$ entiers ; $n=b-a+1$ valeurs (cas usuel $\{1,\dots,n\}$)}
+\ligne{Support}{$\{a,a+1,\dots,b\}$}
+\ligne{F.d.r.\enl{cumulative distribution function}}{$F(x)=0$ si $x<a$ ; $F(x)=\dfrac{\lfloor x\rfloor-a+1}{n}$ si $a\le x<b$ ; $F(x)=1$ si $x\ge b$}
+\ligne{Espérance\enl{expectation}}{$\dfrac{a+b}2$ \quad(sur $\{1,\dots,n\}$ : $\frac{n+1}2$)}
+\ligne{Variance}{$\dfrac{n^2-1}{12}=\dfrac{(b-a)(b-a+2)}{12}$ \quad (invariante par translation)}
+\ligne{Génératrice\enl{probability generating function}}{$G_X(s)=\dfrac{s^a(1-s^n)}{n(1-s)}$ ($s\ne1$)}
+\ligne{$M_X(t)$\enl{moment generating function}}{$\dfrac{e^{at}(1-e^{nt})}{n(1-e^{t})}$ ($t\ne0$)}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\dfrac{e^{iat}(1-e^{int})}{n(1-e^{it})}$ ($t\notin2\pi\mathbb Z$), et $1$ sinon}
+\ligne{Moments}{sur $\{1,\dots,n\}$ : $\E(X^2)=\frac{(n+1)(2n+1)}6$}
+\end{carte}
+\essentielbox{%
+  \lignemasse{$\PP(X=k)=\dfrac1n$ pour $a\le k\le b$}}
+\begin{pieges}
+\begin{itemize}
+  \item $n=b-a+1$, pas $b-a$ : la variance est $\frac{(b-a+1)^2-1}{12}$, et non $\frac{(b-a)^2}{12}$ (formule de la loi \emph{continue}).
+  \item La somme de deux uniformes discrètes indépendantes n'est \emph{pas} uniforme (loi triangulaire).
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphesdiscrets{unifd}{$\{1,\dots,6\}$}{$\{1,\dots,10\}$}{$\{3,\dots,8\}$}{0}{11}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Équiprobabilité\en{uniform probability}} : si $\Omega$ est fini et $\PP$ uniforme, $\PP(A)=\frac{\card A}{\card\Omega}$ (C1) ; $X(\omega)=\omega$ est alors uniforme.
+  \item \textbf{Translation} : $X\sim\Unif(\{1,\dots,n\})$ $\Rightarrow$ $X+a-1\sim\Unif(\{a,\dots,b\})$.
+  \item \textbf{Simulation} : $U\sim\Unif([0,1])$ $\Rightarrow$ $a+\lfloor nU\rfloor\sim\Unif(\{a,\dots,b\})$.
+  \item \textbf{Somme de deux dés} indépendants : $\PP(S=s)=\frac{6-|s-7|}{36}$, $2\le s\le12$ (loi triangulaire).
+  \item \textbf{Maximum} de $m$ tirages i.i.d.\ dans $\{1,\dots,n\}$ : $\PP(\max\le k)=(k/n)^m$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Exemples du cours : $\Omega=\{1,\dots,6\}$ uniforme (C6, espérance conditionnelle\enb{conditional expectation} sachant la parité) ;
+$X$ uniforme sur $\{-1,0,1\}$ et $Y=X^2$ : non corrélées\en{uncorrelated} mais dépendantes (C3).
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Bernoulli law]{bern}{Bernoulli}{\Bern(p)}{\badgetd{TD3, TD5 (C2.11)}}
+  {Modèle : une seule épreuve à deux issues, succès ($1$) avec probabilité $p$, échec ($0$). Toute indicatrice $\1_A$ est de Bernoulli.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètre\enl{parameter}}{$p\in[0,1]$ (probabilité de succès), $q=1-p$}
+\ligne{Support}{$\{0,1\}$}
+\ligne{F.d.r.\enl{cumulative distribution function}}{$F(x)=0$ si $x<0$ ; $q$ si $0\le x<1$ ; $1$ si $x\ge1$}
+\ligne{Espérance\enl{expectation}}{$p$}
+\ligne{Variance}{$pq\le\frac14$ (maximum en $p=\frac12$)}
+\ligne{Génératrice\enl{probability generating function}}{$G_X(s)=q+ps$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$q+pe^{t}$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$q+pe^{it}$}
+\ligne{Moments}{$X^k=X$ donc $\E(X^k)=p$ pour tout $k\ge1$}
+\end{carte}
+\essentielbox{%
+  \lignemasse{$\PP(X=1)=p$, $\PP(X=0)=q$, i.e.\ $\PP(X=k)=p^kq^{1-k}$}}
+\begin{pieges}
+\begin{itemize}
+  \item $\Bern(p)=\Bern(1,p)$ : même lettre que la binomiale ; c'est le nombre de paramètres qui les distingue.
+  \item Événements \emph{indépendants} (C3) et \emph{incompatibles} sont deux choses différentes : $\1_A\1_B=0$ n'implique pas l'indépendance.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphesdiscrets[xtick={0,1}]{bern}{$p=0{,}2$}{$p=0{,}5$}{$p=0{,}8$}{-0.6}{1.6}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Indicatrice\en{indicator function}} : $X=\1_A$ avec $A=\{X=1\}$, d'où $\E(\1_A)=\PP(A)$ et $\Var(\1_A)=\PP(A)(1-\PP(A))$.
+  \item \textbf{Somme} : $X_1,\dots,X_n$ i.i.d.\ $\Bern(p)$ $\Rightarrow$ $\sum X_i\sim\Bern(n,p)$.
+  \item \textbf{Produit / complémentaire} : $X\indep Y$ de paramètres $p,p'$ $\Rightarrow$ $XY\sim\Bern(pp')$ ; $1-X\sim\Bern(q)$ ;
+        $\max(X,Y)\sim\Bern(1-qq')$.
+  \item \textbf{LGN\en{Law of Large Numbers}} (C4) : $\frac1n\sum_{i\le n}X_i\to p$ p.s. (la fréquence empirique converge vers la probabilité) ;
+        TCL\en{Central Limit Theorem} : $\sqrt n\bigl(\bar X_n-p\bigr)\tendloi\Nc(0,pq)$.
+  \item \textbf{Simulation} : $\1_{\{U\le p\}}\sim\Bern(p)$ si $U\sim\Unif([0,1])$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+TD3, ex.~1 : Borel--Cantelli avec des Bernoulli indépendantes $\Bern(p_n)$ ($\sum p_n<\infty$ $\Rightarrow$ $X_n=0$ à partir d'un certain rang p.s.).
+TD5, ex.~4 (jeu du capital partagé) : une v.a.\ $W\in[0,1]$ avec $\E[W(1-W)]=0$ est de Bernoulli.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[binomial law]{binom}{Binomiale}{\Bern(n,p)}{\badgetd{C4, TD3, TD4 (C2.11)}}
+  {Modèle : nombre de succès en $n$ épreuves de Bernoulli\en{Bernoulli trials} indépendantes de même paramètre $p$ (tirages \emph{avec} remise).}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$n\in\N^*$ (nombre d'épreuves), $p\in[0,1]$, $q=1-p$}
+\ligne{Support}{$\{0,1,\dots,n\}$}
+\ligne{F.d.r.\enl{cumulative distribution function}}{$F(x)=\sum_{k=0}^{\lfloor x\rfloor}\binom nk p^kq^{n-k}$ (pas de forme close)}
+\ligne{Espérance\enl{expectation}}{$np$}
+\ligne{Variance}{$npq$}
+\ligne{Génératrice\enl{probability generating function}}{$G_X(s)=(q+ps)^n$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$(q+pe^{t})^n$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$(q+pe^{it})^n$}
+\ligne{Moments factoriels\enl{factorial moments}}{$\E\bigl(X(X-1)\cdots(X-r+1)\bigr)=\frac{n!}{(n-r)!}p^r$ ; $\E(X^2)=npq+n^2p^2$}
+\end{carte}
+\essentielbox{%
+  \lignemasse{$\PP(X=k)=\dbinom nk p^k q^{n-k}$\newline récurrence : $\dfrac{\PP(X=k+1)}{\PP(X=k)}=\dfrac{(n-k)p}{(k+1)q}$}}
+\begin{pieges}
+\begin{itemize}
+  \item Stabilité seulement à $p$ \emph{commun} : $\Bern(n,p)+\Bern(m,p')$ n'est pas binomiale si $p\ne p'$.
+  \item Tirages \emph{sans} remise : c'est la loi hypergéométrique, pas la binomiale.
+  \item Poisson pour $n$ grand et $p$ petit ($np$ modéré) ; normale pour $npq$ grand. Ne pas confondre les deux régimes.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphesdiscrets{binom}{$n=10,\ p=0{,}2$}{$n=10,\ p=0{,}5$}{$n=20,\ p=0{,}7$}{-0.5}{20.5}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Construction} : $X=\sum_{i=1}^n B_i$ avec $B_i$ i.i.d.\ $\Bern(p)$ ; d'où $\E$, $\Var$ et $G_X=(G_{B})^n$.
+  \item \textbf{Stabilité} : $X\sim\Bern(n,p)\indep Y\sim\Bern(m,p)$ $\Rightarrow$ $X+Y\sim\Bern(n+m,p)$. Symétrie : $n-X\sim\Bern(n,q)$.
+  \item \textbf{Poisson} (loi des petits nombres) : $n\to\infty$, $np_n\to\lambda$ $\Rightarrow$ $\Bern(n,p_n)\tendloi\Poi(\lambda)$ (C4, par Lévy).
+  \item \textbf{De Moivre--Laplace} (TCL\enb{Central Limit Theorem}) : $\dfrac{X-np}{\sqrt{npq}}\tendloi\Nc(0,1)$ à $p$ fixé.
+  \item \textbf{Conditionnement} : $X\sim\Poi(\lambda)\indep Y\sim\Poi(\mu)$ $\Rightarrow$ $X\mid\{X+Y=n\}\sim\Bern\bigl(n,\frac\lambda{\lambda+\mu}\bigr)$.
+  \item \textbf{Amincissement\en{thinning}} : $N\sim\Bern(n,p)$ puis on garde chaque succès avec probabilité $r$ : $\Bern(n,pr)$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+C4.12 : exemple « binomiale $\to$ Poisson par Lévy » ; TD3, ex.~4 : théorème de Poisson ; TD4, ex.~1 : Poisson
+indépendantes sachant leur somme (binomiale) ; ex.~2 : généralisation multinomiale.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[hypergeometric law]{hyper}{Hypergéométrique}{\Hyp(N,K,n)}{\horscoursbadge}
+  {Modèle : urne de $N$ boules dont $K$ gagnantes ; on tire $n$ boules \emph{sans remise\en{without replacement}}, $X$ = nombre de gagnantes tirées.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$N\in\N^*$, $K\in\{0,\dots,N\}$, $n\in\{0,\dots,N\}$ ; on note $p=K/N$}
+\ligne{Support}{$\max(0,\,n+K-N)\le k\le\min(n,K)$}
+\ligne{F.d.r.\enl{cumulative distribution function}}{somme des masses (pas de forme close)}
+\ligne{Espérance\enl{expectation}}{$n\dfrac KN=np$}
+\ligne{Variance}{$np(1-p)\,\dfrac{N-n}{N-1}$ \quad($\frac{N-n}{N-1}$ : facteur d'exhaustivité)}
+\ligne{Génératrice\enl{probability generating function}}{pas de forme simple (fonction hypergéométrique ${}_2F_1$, d'où le nom)}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{idem : $\pfs$}
+\ligne{Moments factoriels\enl{factorial moments}}{$\E\bigl(X(X-1)\bigr)=n(n-1)\dfrac{K(K-1)}{N(N-1)}$}
+\ligne{Symétries\enl{symmetries}}{$\Hyp(N,K,n)=\Hyp(N,n,K)$ ; $n-X\sim\Hyp(N,N-K,n)$}
+\end{carte}
+\essentielbox{%
+  \lignemasse{$\PP(X=k)=\dfrac{\dbinom Kk\dbinom{N-K}{n-k}}{\dbinom Nn}$}}
+\begin{pieges}
+\begin{itemize}
+  \item Notations variables : $\Hyp(N,n,p)$ avec $p=K/N$ dans beaucoup de livres français ; scipy : \texttt{hypergeom(M=N, n=K, N=n)}.
+  \item Les tirages \emph{ne sont pas indépendants} : $\Var$ est \emph{plus petite} que celle de la binomiale de même $p$.
+  \item Le support n'est pas toujours $\{0,\dots,n\}$ (bornes $\max(0,n+K-N)$ et $\min(n,K)$).
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphesdiscrets{hyper}{$N=50,\,K=10,\,n=10$}{$N=50,\,K=25,\,n=10$}{$N=100,\,K=70,\,n=20$}{-0.5}{20.5}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Somme d'indicatrices} : $X=\sum_{i=1}^n\1_{\{\text{tirage $i$ gagnant}\}}$, chaque indicatrice\en{indicator function} $\sim\Bern(p)$ (échangeabilité)
+        mais corrélées : $\Cov=-\frac{p(1-p)}{N-1}$. D'où $\E$ et $\Var$.
+  \item \textbf{Limite binomiale} : $N\to\infty$, $K/N\to p$, $n$ fixé $\Rightarrow$ $\Hyp(N,K,n)\tendloi\Bern(n,p)$
+        (en pratique dès que $n\le N/10$).
+  \item \textbf{Conditionnement} : $X\sim\Bern(n,p)\indep Y\sim\Bern(m,p)$ $\Rightarrow$ $X\mid\{X+Y=k\}\sim\Hyp(n+m,n,k)$ (indépendant de $p$).
+  \item \textbf{Vandermonde} : $\sum_k\binom Kk\binom{N-K}{n-k}=\binom Nn$ (les masses somment à $1$).
+  \item Version multivariée : couleurs $K_1,\dots,K_d$ : $\PP=\prod_j\binom{K_j}{k_j}\big/\binom Nn$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours. Utile en contrôle qualité, sondages et tests exacts (test de Fisher).
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[geometric law]{geom}{Géométrique}{\Geo(p)}{\badgetd{TD4 (C2.11)}}
+  {Modèle : rang du premier succès dans une suite d'épreuves de Bernoulli\en{Bernoulli trials} indépendantes de paramètre $p$ (temps d'attente\enb{waiting time} discret).}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètre\enl{parameter}}{$p\in\,]0,1]$, $q=1-p$}
+\ligne{Support}{$\N^*=\{1,2,\dots\}$}
+\ligne{F.d.r.\enl{cumulative distribution function}}{$F(k)=1-q^{k}$ pour $k\in\N$ ; queue $\PP(X>k)=q^k$}
+\ligne{Espérance\enl{expectation}}{$\dfrac1p$}
+\ligne{Variance}{$\dfrac{q}{p^2}$}
+\ligne{Génératrice\enl{probability generating function}}{$G_X(s)=\dfrac{ps}{1-qs}$ pour $|s|<1/q$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$\dfrac{pe^{t}}{1-qe^{t}}$ pour $t<-\ln q$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\dfrac{pe^{it}}{1-qe^{it}}$}
+\ligne{Moments}{$\E(X^2)=\dfrac{2-p}{p^2}$ ; $\E\bigl(X(X-1)\bigr)=\dfrac{2q}{p^2}$}
+\end{carte}
+\essentielbox{%
+  \lignemasse{$\PP(X=k)=q^{k-1}p$}}
+\begin{pieges}
+\begin{itemize}
+  \item Deux conventions : sur $\N^*$ (rang du 1\textsuperscript{er} succès, $\E=\frac1p$) ou sur $\N$ (nombre d'\emph{échecs} avant, $\E=\frac qp$).
+        La variance $\frac q{p^2}$ est la même. Toujours préciser !
+  \item $\PP(X>k)=q^k$ (pas $q^{k-1}$) et $\PP(X\ge k)=q^{k-1}$.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphesdiscrets{geom}{$p=0{,}2$}{$p=0{,}5$}{$p=0{,}8$}{0.4}{15.5}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Absence de mémoire\en{memorylessness}} : $\PP(X>m+k\mid X>m)=\PP(X>k)$ ; c'est la \emph{seule} loi sur $\N^*$ sans mémoire
+        (analogue discret de l'exponentielle).
+  \item \textbf{Variante sur $\N$} : $Y=X-1$, $\PP(Y=k)=q^kp$, $\E(Y)=\frac qp$, $G_Y(s)=\frac p{1-qs}$.
+  \item \textbf{Lien exponentielle} : $E\sim\Expo(\lambda)$ $\Rightarrow$ $\lceil E\rceil\sim\Geo(1-e^{-\lambda})$.
+  \item \textbf{Minimum} : $X\sim\Geo(p)\indep X'\sim\Geo(p')$ $\Rightarrow$ $\min(X,X')\sim\Geo(1-qq')$.
+  \item \textbf{Somme} de $r$ géométriques i.i.d.\ $\Geo(p)$ : loi de Pascal $\BN(r,p)$.
+  \item \textbf{Temps d'arrêt\en{stopping time}} : $X=\inf\{n\ge1: B_n=1\}$ est un temps d'arrêt de la filtration des $B_i$ (C8), fini p.s.\ si $p>0$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+TD4, ex.~3 : couple mixte (comptage $\otimes$ Lebesgue) ; la marginale $\PP(X=k)=\frac1{2^{k+1}}$, $k\in\N$, est géométrique sur $\N$
+de paramètre $\frac12$ ($X+1\sim\Geo(\frac12)$).
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[negative binomial law]{pascal}{Pascal / binomiale négative}{\BN(r,p)}{\horscoursbadge}
+  {Modèle : rang du $r$-ième succès dans une suite d'épreuves de Bernoulli\en{Bernoulli trials} indépendantes de paramètre $p$.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$r\in\N^*$ (nombre de succès voulus), $p\in\,]0,1]$, $q=1-p$}
+\ligne{Support}{$\{r,r+1,\dots\}$}
+\ligne{F.d.r.\enl{cumulative distribution function}}{$\PP(X\le k)=\PP\bigl(\Bern(k,p)\ge r\bigr)$ (au moins $r$ succès en $k$ essais)}
+\ligne{Espérance\enl{expectation}}{$\dfrac rp$}
+\ligne{Variance}{$\dfrac{rq}{p^2}$}
+\ligne{Génératrice\enl{probability generating function}}{$G_X(s)=\Bigl(\dfrac{ps}{1-qs}\Bigr)^{r}$ pour $|s|<1/q$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$\Bigl(\dfrac{pe^t}{1-qe^t}\Bigr)^{r}$ pour $t<-\ln q$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\Bigl(\dfrac{pe^{it}}{1-qe^{it}}\Bigr)^{r}$}
+\ligne{Variante (échecs)\enl{number of failures}}{$Y=X-r$ : $\PP(Y=k)=\binom{k+r-1}{k}p^rq^k$, $k\in\N$ ; $\E(Y)=\frac{rq}p$, $\Var(Y)=\frac{rq}{p^2}$,
+  $G_Y(s)=\bigl(\frac p{1-qs}\bigr)^r$ ; a un sens pour $r>0$ réel}
+\end{carte}
+\essentielbox{%
+  \lignemasse{$\PP(X=k)=\dbinom{k-1}{r-1}p^rq^{k-r}$ (le $k$-ième essai est le $r$-ième succès)}}
+\begin{pieges}
+\begin{itemize}
+  \item Au moins quatre conventions (essais / échecs ; $p$ = succès / échec). scipy \texttt{nbinom(r,p)} compte les \emph{échecs}.
+  \item $r=1$ : on retrouve $\Geo(p)$ (version sur $\N^*$ pour $X$, sur $\N$ pour $Y$).
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphesdiscrets{pascal}{$r=2,\ p=0{,}5$}{$r=5,\ p=0{,}5$}{$r=3,\ p=0{,}3$}{0.5}{30.5}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Somme de géométriques} : $X=G_1+\dots+G_r$ avec $G_i$ i.i.d.\ $\Geo(p)$ (attentes successives), d'où $\E$, $\Var$, $G_X$.
+  \item \textbf{Stabilité en $r$} : $\BN(r,p)+\BN(r',p)=\BN(r+r',p)$ (indépendantes, même $p$).
+  \item \textbf{Dualité binomiale} : $X\le k$ si et seulement si on a au moins $r$ succès parmi les $k$ premiers essais.
+  \item \textbf{Mélange\en{mixture} Poisson--Gamma} : $\Lambda\sim\Gamma(r,\beta)$ et, sachant $\Lambda$, $Y\sim\Poi(\Lambda)$ $\Rightarrow$
+        $Y$ suit la version « échecs » avec $p=\frac\beta{1+\beta}$. Modèle de comptage \emph{surdispersé\en{overdispersed}} : $\Var(Y)=\E(Y)/p>\E(Y)$.
+  \item \textbf{Limite Poisson} : $r\to\infty$, $rq\to\lambda$ $\Rightarrow$ $Y\tendloi\Poi(\lambda)$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours. Pour un « $r$-ième succès », penser temps d'arrêt\en{stopping time} (C8) et somme de géométriques indépendantes.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Poisson law]{poisson}{Poisson}{\Poi(\lambda)}{\badgecours{slides ch.~10 (C9), TD2--TD5}}
+  {Modèle : nombre d'événements rares survenant dans un intervalle (arrivées de clients, sinistres, désintégrations) ; $N_t\sim\Poi(\lambda t)$.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètre\enl{parameter}}{$\lambda>0$ (intensité\enb{intensity} moyenne)}
+\ligne{Support}{$\N$}
+\ligne{F.d.r.\enl{cumulative distribution function}}{$\PP(X\le k)=\PP(\Gamma_{k+1}>\lambda)$ avec $\Gamma_{k+1}\sim\Gamma(k+1,1)$ \ (lien Poisson--Erlang)}
+\ligne{Espérance\enl{expectation}}{$\lambda$}
+\ligne{Variance}{$\lambda$ \quad($\E=\Var$ : signature de la loi de Poisson)}
+\ligne{Génératrice\enl{probability generating function}}{$G_X(s)=e^{\lambda(s-1)}$ (C2)}
+\ligne{$M_X(t)$\enl{moment generating function}}{$\exp\bigl(\lambda(e^{t}-1)\bigr)$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\exp\bigl(\lambda(e^{it}-1)\bigr)$}
+\ligne{Moments}{factoriels : $\E\bigl(X(X-1)\cdots(X-r+1)\bigr)=\lambda^r$ ; $\E(X^2)=\lambda+\lambda^2$}
+\end{carte}
+\essentielbox{%
+  \lignemasse{$\PP(X=k)=e^{-\lambda}\dfrac{\lambda^k}{k!}$\newline récurrence : $\PP(X=k+1)=\dfrac{\lambda}{k+1}\PP(X=k)$}}
+\begin{pieges}
+\begin{itemize}
+  \item Sur un intervalle de longueur $t$, le paramètre est $\lambda t$ et non $\lambda$.
+  \item $\Poi(\lambda)-\Poi(\mu)$ n'est \emph{pas} de Poisson (valeurs négatives) ; la stabilité ne vaut que pour la \emph{somme} de v.a.\ \emph{indépendantes}.
+  \item $\E=\Var$ est nécessaire, pas suffisant pour conclure qu'une loi est de Poisson.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphesdiscrets{poisson}{$\lambda=1$}{$\lambda=4$}{$\lambda=10$}{-0.5}{20.5}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Stabilité} : $X\sim\Poi(\lambda)\indep Y\sim\Poi(\mu)$ $\Rightarrow$ $X+Y\sim\Poi(\lambda+\mu)$ (produit des génératrices).
+  \item \textbf{Conditionnement} : $X\mid\{X+Y=n\}\sim\Bern\bigl(n,\frac\lambda{\lambda+\mu}\bigr)$ ; avec $d$ lois : multinomiale.
+  \item \textbf{Amincissement\en{thinning}} : $N\sim\Poi(\lambda)$, on garde chaque point avec probabilité $p$ indépendamment : gardés $\sim\Poi(\lambda p)$,
+        rejetés $\sim\Poi(\lambda q)$, et ils sont \emph{indépendants}.
+  \item \textbf{Loi des petits nombres\en{law of small numbers}} : $\Bern(n,p_n)\tendloi\Poi(\lambda)$ si $np_n\to\lambda$ (C4).
+  \item \textbf{TCL\en{Central Limit Theorem}} : $\dfrac{X_\lambda-\lambda}{\sqrt\lambda}\tendloi\Nc(0,1)$ quand $\lambda\to\infty$.
+  \item \textbf{Processus de Poisson\en{Poisson process}} (C9) : $\{N_t\ge k\}=\{T_k\le t\}$, inter-arrivées\en{inter-arrival times} i.i.d.\ $\Expo(\lambda)$, $T_k\sim\Gamma(k,\lambda)$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+C9.4 : définition du processus de Poisson, $N_t-N_s\sim\Poi(\lambda(t-s))$ ; C4.12 : binomiale $\to$ Poisson.
+TD2 : Poisson $\to$ exponentielle ; TD3, ex.~4--5 : théorème de Poisson, Poisson renormalisée $\to$ gaussienne ; TD4, ex.~1--2 : Poisson indépendantes sachant la somme ; TD5 : processus de Poisson, paradoxe de l'autobus.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[multinomial law]{multinom}{Multinomiale}{\Mult(n;p_1,\dots,p_d)}{\badgetd{TD4}}
+  {Modèle : $n$ tirages indépendants avec remise\en{with replacement} parmi $d$ catégories de probabilités $p_1,\dots,p_d$ ; $N_j$ = effectif de la catégorie $j$.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$n\in\N^*$, $p_j\ge0$ avec $p_1+\dots+p_d=1$}
+\ligne{Support}{$\{(k_1,\dots,k_d)\in\N^d : k_1+\dots+k_d=n\}$ (vecteur aléatoire)}
+\ligne{Marginales\enl{marginal laws}}{$N_j\sim\Bern(n,p_j)$ ; regroupement : $N_i+N_j\sim\Bern(n,p_i+p_j)$}
+\ligne{Espérance\enl{expectation}}{$\E(N_j)=np_j$}
+\ligne{Covariance\enl{variance-covariance matrix}}{$\Var(N_j)=np_j(1-p_j)$, \ $\Cov(N_i,N_j)=-np_ip_j$ ($i\ne j$) ;\newline
+  matrice $K=n\bigl(\diag(p)-pp^\top\bigr)$, singulière car $\sum_j N_j=n$}
+\ligne{Génératrice\enl{probability generating function}}{$G(s_1,\dots,s_d)=\E\bigl(s_1^{N_1}\cdots s_d^{N_d}\bigr)=(p_1s_1+\dots+p_ds_d)^n$}
+\ligne{$\varphi(t)$\enl{characteristic function}}{$\bigl(p_1e^{it_1}+\dots+p_de^{it_d}\bigr)^n$, $t\in\R^d$}
+\ligne{Conditionnelle\enl{conditional law}}{$N_1\mid\{N_2=k\}\sim\Bern\bigl(n-k,\frac{p_1}{1-p_2}\bigr)$}
+\end{carte}
+\essentielbox{%
+  \lignemasse{$\PP(N_1=k_1,\dots,N_d=k_d)=\dfrac{n!}{k_1!\cdots k_d!}\,p_1^{k_1}\cdots p_d^{k_d}$}}
+\begin{pieges}
+\begin{itemize}
+  \item Les $N_j$ ne sont \emph{pas} indépendantes (corrélation négative, et $\sum N_j=n$) : on ne peut pas multiplier les marginales.
+  \item $d=2$ : $(N_1,n-N_1)$ avec $N_1\sim\Bern(n,p_1)$ ; un seul paramètre libre.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\begingroup\shorthandoff{;:!?}%
+\deuxgraphes{\begin{tikzpicture}\begin{axis}[loi,title={Loi de $(N_1,N_2)$, $n=10$, $p=(0{,}2;0{,}3;0{,}5)$},
+      xlabel={$k_1$},ylabel={$k_2$},ylabel style={yshift=-6pt},xmin=-0.5,xmax=10.5,ymin=-0.5,ymax=10.5,enlarge x limits=false,
+      grid=none,colormap={bleu}{color=(white) color=(sA!35) color=(sA) color=(accent!80!black)},
+]
+    \addplot[matrix plot*,mesh/cols=11,point meta=explicit,line width=0pt] table[x=k1,y=k2,meta=p]{data/multinom_heat.dat};
+    \node[font=\scriptsize,anchor=north east,align=right] at (rel axis cs:0.98,0.98) {plus foncé = plus probable\\max $\approx0{,}085$ en $(2,3)$};
+  \end{axis}\end{tikzpicture}}%
+{\begin{tikzpicture}\begin{axis}[loi,title={Marginales $N_j\sim\Bern(10,p_j)$},xlabel={$k$},xmin=-0.5,xmax=10.5]
+    \addplot[dA] table[x expr=\thisrow{k}-0.2,y=a]{data/multinom_marg.dat};\addlegendentry{$N_1$, $p_1=0{,}2$}
+    \addplot[dB] table[x=k,y=b]{data/multinom_marg.dat};\addlegendentry{$N_2$, $p_2=0{,}3$}
+    \addplot[dC] table[x expr=\thisrow{k}+0.2,y=c]{data/multinom_marg.dat};\addlegendentry{$N_3$, $p_3=0{,}5$}
+  \end{axis}\end{tikzpicture}}
+\endgroup
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Construction} : $N_j=\sum_{i=1}^n\1_{\{\text{tirage $i$ dans la catégorie $j$}\}}$ ; d'où $\E$, $\Cov$ et la génératrice.
+  \item \textbf{Poissonisation\en{poissonization}} : si $n\sim\Poi(\lambda)$ au lieu d'être fixé, les $N_j$ sont \emph{indépendantes}, $N_j\sim\Poi(\lambda p_j)$.
+        Réciproquement, $d$ Poisson indépendantes $\Poi(\lambda_j)$ sachant leur somme $=n$ : $\Mult\bigl(n;\frac{\lambda_1}\Lambda,\dots,\frac{\lambda_d}\Lambda\bigr)$, $\Lambda=\sum\lambda_j$.
+  \item \textbf{TCL\en{Central Limit Theorem} vectoriel} : $\frac{N-np}{\sqrt n}\tendloi\Nc_d\bigl(0,\diag(p)-pp^\top\bigr)$ (vecteur gaussien\enb{Gaussian vector} dégénéré, C5).
+  \item \textbf{Khi-deux de Pearson\en{Pearson's chi-squared test}} : $\sum_{j=1}^d\frac{(N_j-np_j)^2}{np_j}\tendloi\chi^2(d-1)$ (test d'adéquation\enb{goodness-of-fit test}).
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+TD4, ex.~2 : loi de $(X_1,\dots,X_p)$ sachant $\sum X_i=n$ pour des Poisson indépendantes ; on obtient la multinomiale ci-dessus.
+\end{coursbox}
+\end{droite}
+
+\end{document}

@@ -1,0 +1,662 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[10pt,a4paper]{article}
+\input{../preambule.tex}
+\input{lois_style.tex}
+\hypersetup{pdftitle={Fiche LC -- Lois continues},bookmarksopen=true}
+\renewcommand{\nomfiche}{Fiche LC -- Lois continues}
+\renewcommand{\listelois}{%
+  \navitem{unif}{Uniforme}\navsep\navitem{expo}{Exponentielle}\navsep\navitem{gamma}{Gamma}\navsep
+  \navitem{normale}{Normale}\navsep\navitem{gaussvec}{Vect.\ gaussien}\navsep\navitem{lognorm}{Log-normale}\navsep
+  \navitem{chi2}{Khi-deux}\navsep\navitem{student}{Student}\navsep\navitem{fisher}{Fisher}\navsep
+  \navitem{beta}{Bêta}\navsep\navitem{cauchy}{Cauchy}\navsep\navitem{laplace}{Laplace}\navsep
+  \navitem{weibull}{Weibull}\navsep\navitem{pareto}{Pareto}}
+% référence à une fiche de cours avec son numéro d'énoncé
+\newcommand{\cref}[1]{(#1)}
+
+\begin{document}
+% =================================================================
+%  SOMMAIRE
+% =================================================================
+\phantomsection\hypertarget{sommaire}{}\pdfbookmark[0]{Sommaire}{bm-sommaire}
+\begin{tcolorbox}[enhanced,colback=fondtitre,colframe=accent,boxrule=0pt,leftrule=4pt,arc=0pt,left=6pt,top=4pt,bottom=4pt]
+  {\Huge\bfseries\color{accent}Fiche LC -- Lois continues}\par\smallskip
+  {\small\itshape Entre parenthèses et en italique : le terme anglais du cours. Le cours dit \emph{law} (« \emph{exponential law} »,
+  « \emph{marginal law} ») ; les livres anglais disent aussi \emph{distribution}.}\par\smallskip
+  {\small Une loi par page : carte d'identité (densité, f.d.r., moments, transformées), graphiques pour trois jeux de paramètres,
+  propriétés, pièges et lien avec le cours. Cliquer sur un nom pour aller à la page ; la barre du bas permet de passer d'une loi à l'autre.}
+\end{tcolorbox}
+
+\begin{minipage}[t]{0.68\linewidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{1.42}\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{$}l<{$}>{$}X<{$}>{$}l<{$}>{$}l<{$}r@{}}
+\toprule
+Loi & \text{Notation} & \text{Densité } f(x) & \E(X) & \Var(X) & Page\\\midrule
+\nomloi{unif}{Uniforme}{uniform law} & \Unif([a,b]) & \tfrac1{b-a}\1_{[a,b]}(x) & \tfrac{a+b}2 & \tfrac{(b-a)^2}{12} & \pageref{p:unif}\\
+\nomloi{expo}{Exponentielle}{exponential law} & \Expo(\lambda) & \lambda e^{-\lambda x}\1_{x>0} & \tfrac1\lambda & \tfrac1{\lambda^2} & \pageref{p:expo}\\
+\nomloi{gamma}{Gamma (Erlang)}{Gamma law, Erlang law} & \Gamma(k,\lambda) & \tfrac{\lambda^k}{\Gamma(k)}x^{k-1}e^{-\lambda x}\1_{x>0} & \tfrac k\lambda & \tfrac k{\lambda^2} & \pageref{p:gamma}\\
+\nomloi{normale}{Normale}{normal law, Gaussian law} & \Nc(m,\sigma^2) & \tfrac1{\sigma\sqrt{2\pi}}e^{-(x-m)^2/(2\sigma^2)} & m & \sigma^2 & \pageref{p:normale}\\
+\nomloi{gaussvec}{Vecteur gaussien}{Gaussian vector} & \Nc_d(m,K) & \tfrac{1}{(2\pi)^{d/2}\sqrt{\det K}}e^{-\frac12(x-m)^\top K^{-1}(x-m)} & m & K & \pageref{p:gaussvec}\\
+\nomloi{lognorm}{Log-normale}{log-normal law} & \LN(\mu,\sigma^2) & \tfrac1{x\sigma\sqrt{2\pi}}e^{-(\ln x-\mu)^2/(2\sigma^2)}\1_{x>0} & e^{\mu+\sigma^2/2} & (e^{\sigma^2}-1)e^{2\mu+\sigma^2} & \pageref{p:lognorm}\\
+\nomloi{chi2}{Khi-deux}{chi-squared law} & \chi^2(d) & \tfrac{x^{d/2-1}e^{-x/2}}{2^{d/2}\Gamma(d/2)}\1_{x>0} & d & 2d & \pageref{p:chi2}\\
+\nomloi{student}{Student}{Student's $t$ law} & \Stu(\nu) & \tfrac{\Gamma(\frac{\nu+1}2)}{\sqrt{\nu\pi}\,\Gamma(\frac\nu2)}\bigl(1+\tfrac{x^2}\nu\bigr)^{-\frac{\nu+1}2} & 0\ (\nu>1) & \tfrac\nu{\nu-2}\ (\nu>2) & \pageref{p:student}\\
+\nomloi{fisher}{Fisher}{Fisher's $F$ law} & \Fis(d_1,d_2) & \propto x^{\frac{d_1}2-1}\bigl(1+\tfrac{d_1}{d_2}x\bigr)^{-\frac{d_1+d_2}2}\1_{x>0} & \tfrac{d_2}{d_2-2} & \text{voir page} & \pageref{p:fisher}\\
+\nomloi{beta}{Bêta}{Beta law} & \Bet(a,b) & \tfrac{x^{a-1}(1-x)^{b-1}}{\Bfn(a,b)}\1_{]0,1[}(x) & \tfrac a{a+b} & \tfrac{ab}{(a+b)^2(a+b+1)} & \pageref{p:beta}\\
+\nomloi{cauchy}{Cauchy}{Cauchy law} & \Cau(x_0,\gamma) & \tfrac{1}{\pi\gamma}\bigl(1+(\tfrac{x-x_0}\gamma)^2\bigr)^{-1} & \text{\nexiste} & \text{\nexiste} & \pageref{p:cauchy}\\
+\nomloi{laplace}{Laplace}{Laplace law} & \Lap(\mu,b) & \tfrac1{2b}e^{-|x-\mu|/b} & \mu & 2b^2 & \pageref{p:laplace}\\
+\nomloi{weibull}{Weibull}{Weibull law} & \Wei(k,\lambda) & \tfrac k\lambda(\tfrac x\lambda)^{k-1}e^{-(x/\lambda)^k}\1_{x>0} & \lambda\Gamma(1+\tfrac1k) & \lambda^2\bigl[\Gamma(1+\tfrac2k)-\Gamma(1+\tfrac1k)^2\bigr] & \pageref{p:weibull}\\
+\nomloi{pareto}{Pareto}{Pareto law} & \Par(x_m,\alpha) & \alpha x_m^\alpha x^{-\alpha-1}\1_{x\ge x_m} & \tfrac{\alpha x_m}{\alpha-1}\ (\alpha>1) & \tfrac{\alpha x_m^2}{(\alpha-1)^2(\alpha-2)}\ (\alpha>2) & \pageref{p:pareto}\\
+\bottomrule
+\end{tabularx}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}\vspace{0pt}
+\begin{proprietes}[Notations communes]
+\small
+\begin{itemize}
+  \item F.d.r.\en{cumulative distribution function} : $F(x)=\PP(X\le x)=\int_{-\infty}^xf$, continue ; $f=F'$ p.p.
+  \item $M_X(t)=\E(e^{tX})$ (\textit{moment generating function}, si finie) ;\\ $\varphi_X(t)=\E(e^{itX})$ (\textit{characteristic function}, C4.1), caractérise la loi.
+  \item $\Gamma(k)=\int_0^\infty x^{k-1}e^{-x}\dd x$ ; $\Gamma(k+1)=k\Gamma(k)$, $\Gamma(n)=(n-1)!$, $\Gamma(\frac12)=\sqrt\pi$.
+  \item $\Bfn(a,b)=\int_0^1x^{a-1}(1-x)^{b-1}\dd x=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$.
+  \item $\Phi$ : f.d.r.\ de $\Nc(0,1)$.
+  \item Image : $Y=\varphi(X)$, $\varphi$ $C^1$-difféo : $f_Y=f_X\circ\varphi^{-1}\,|(\varphi^{-1})'|$ (C2.10).
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}[Statut dans le cours]
+\small
+\badgecours{slides} vue dans les slides.\\[2pt]
+\badgetd{TD} hors cours, utilisée en TD.\\[2pt]
+\horscoursbadge\ absente du cours.
+\end{coursbox}
+\end{minipage}
+
+\vfill
+\begin{liens}[title={Liens entre lois continues}]
+\small
+$\Unif([0,1])\xrightarrow{-\frac1\lambda\ln U}\Expo(\lambda)\xrightarrow{\text{somme de $n$ i.i.d.}}\Gamma(n,\lambda)$ ;\quad
+$\Gamma(\tfrac d2,\tfrac12)=\chi^2(d)=\sum_{i\le d}Z_i^2$ ;\quad
+$\frac{Z}{\sqrt{V/\nu}}\sim\Stu(\nu)$, $\frac{U/d_1}{V/d_2}\sim\Fis(d_1,d_2)$ ($U,V$ khi-deux) ;\quad
+$\Stu(1)=\Cau(0,1)=\mathrm{loi}\bigl(\frac{Z_1}{Z_2}\bigr)$\\[3pt]
+$e^{\Nc(\mu,\sigma^2)}\sim\LN(\mu,\sigma^2)$ ;\quad
+$\frac{X}{X+Y}\sim\Bet(a,b)$ si $X\sim\Gamma(a,\lambda)\indep Y\sim\Gamma(b,\lambda)$ ;\quad
+$\Wei(1,\lambda)=\Expo(\frac1\lambda)$ ;\quad
+$\ln\frac X{x_m}\sim\Expo(\alpha)$ si $X\sim\Par(x_m,\alpha)$ ;\quad
+$E_1-E_2\sim\Lap(0,\frac1\lambda)$ ($E_i$ i.i.d.\ $\Expo(\lambda)$).
+\end{liens}
+
+% =================================================================
+\nouvelleloi[uniform law]{unif}{Uniforme}{\Unif([a,b])}{\badgetd{TD4, TD5 (C2.11)}}
+  {Modèle : point « tiré au hasard » dans un intervalle ; brique de base de la simulation (tout se simule à partir de $\Unif([0,1])$).}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$a<b$ réels}
+\ligne{Support}{$[a,b]$}
+\ligne{Espérance\enl{expectation}}{$\dfrac{a+b}2$}
+\ligne{Variance}{$\dfrac{(b-a)^2}{12}$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$\dfrac{e^{tb}-e^{ta}}{t(b-a)}$ ($t\ne0$), $1$ en $t=0$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\dfrac{e^{itb}-e^{ita}}{it(b-a)}$ ; sur $[-1,1]$ : $\dfrac{\sin t}{t}$}
+\ligne{Moments}{$\E(X^k)=\dfrac{b^{k+1}-a^{k+1}}{(k+1)(b-a)}$ ; sur $[0,1]$ : $\frac1{k+1}$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac1{b-a}\1_{[a,b]}(x)$}
+  \lignefdr{$F(x)=0$ si $x<a$ ; $\dfrac{x-a}{b-a}$ si $a\le x\le b$ ; $1$ si $x>b$}}
+\begin{pieges}
+\begin{itemize}
+  \item La densité vaut $\frac1{b-a}$, qui peut dépasser $1$ : une densité n'est pas une probabilité.
+  \item $\Unif([a,b])=\Unif(]a,b[)$ : les bornes sont de mesure nulle.
+  \item La somme de deux uniformes indépendantes n'est pas uniforme (triangulaire sur $[0,2]$ pour $\Unif([0,1])$).
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus{unif}{$[0,1]$}{$[1,3]$}{$[-1,4]$}{-2}{5}{1.25}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Méthode d'inversion\en{inverse transform method}} : $U\sim\Unif([0,1])$ $\Rightarrow$ $F^{-1}(U)$ a pour f.d.r.\ $F$ ($F^{-1}$ inverse généralisée\enb{generalized inverse}).
+        Réciproquement, $F$ continue $\Rightarrow$ $F(X)\sim\Unif([0,1])$.
+  \item \textbf{Transformations} : $a+(b-a)U\sim\Unif([a,b])$ ; $-\frac1\lambda\ln U\sim\Expo(\lambda)$ ; $U^{1/a}\sim\Bet(a,1)$.
+  \item \textbf{Statistiques d'ordre\en{order statistics}} de $n$ uniformes i.i.d.\ sur $[0,1]$ : densité jointe $n!\,\1_{0<x_1<\dots<x_n<1}$ ;
+        $U_{(k)}\sim\Bet(k,n-k+1)$, $\E(U_{(k)})=\frac k{n+1}$ ; $\max$ de densité $nx^{n-1}$.
+  \item \textbf{Poisson} : sachant $N_t=n$, les instants de saut ont la loi des statistiques d'ordre de $n$ uniformes sur $[0,t]$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+TD4, ex.~4 : max et min d'uniformes, $\E(Y\mid X)=X/n$ ; TD5, ex.~10 : loi des instants de saut d'un processus de Poisson\en{Poisson process} sachant $N_t$.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[exponential law]{expo}{Exponentielle}{\Expo(\lambda)}{\badgecours{slides ch.~10 (C9), TD2, TD4}}
+  {Modèle : durée de vie\en{lifetime} sans vieillissement, temps d'attente\en{waiting time} entre deux arrivées d'un processus de Poisson\en{Poisson process} d'intensité\en{intensity} $\lambda$.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètre\enl{parameter}}{$\lambda>0$ (intensité, ou taux)}
+\ligne{Support}{$\R_+$}
+\ligne{Espérance\enl{expectation}}{$\dfrac1\lambda$}
+\ligne{Variance}{$\dfrac1{\lambda^2}$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$\dfrac{\lambda}{\lambda-t}$ pour $t<\lambda$ ; Laplace $\E(e^{-sX})=\dfrac\lambda{\lambda+s}$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\dfrac{\lambda}{\lambda-it}$}
+\ligne{Moments}{$\E(X^n)=\dfrac{n!}{\lambda^n}$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\lambda e^{-\lambda x}\1_{x>0}$}
+  \lignefdr{$F(x)=1-e^{-\lambda x}$ ($x\ge0$) ; survie $\PP(X>x)=e^{-\lambda x}$}}
+\begin{pieges}
+\begin{itemize}
+  \item $\lambda$ est un \emph{taux} : la moyenne est $\frac1\lambda$. scipy et certains livres paramètrent par l'échelle $\frac1\lambda$.
+  \item $\PP(X>x)=e^{-\lambda x}$, pas $1-e^{-\lambda x}$ ; et $\PP(X\ge x)=\PP(X>x)$ (loi à densité).
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus{expo}{$\lambda=0{,}5$}{$\lambda=1$}{$\lambda=2$}{0}{5}{2.1}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Absence de mémoire\en{memorylessness}} : $\PP(X>s+t\mid X>s)=\PP(X>t)$ ; seule loi à densité sur $\R_+$ sans mémoire \cref{C9.12}.
+  \item \textbf{Minimum} : $X_i\sim\Expo(\lambda_i)$ indépendantes $\Rightarrow$ $\min_iX_i\sim\Expo(\sum\lambda_i)$ et
+        $\PP(\min=X_j)=\frac{\lambda_j}{\sum_i\lambda_i}$.
+  \item \textbf{Échelle} : $cX\sim\Expo(\lambda/c)$ pour $c>0$ ; $\lambda X\sim\Expo(1)$.
+  \item \textbf{Somme} de $n$ v.a.\ i.i.d.\ $\Expo(\lambda)$ : $\Gamma(n,\lambda)$ (Erlang). $\Expo(\frac12)=\chi^2(2)$.
+  \item \textbf{Poisson} : $T_1\sim\Expo(\lambda)$ \cref{C9.6} ; inter-arrivées\en{inter-arrival times} i.i.d.\ $\Expo(\lambda)$ \cref{C9.9}.
+  \item \textbf{Discrétisation} : $\lceil X\rceil\sim\Geo(1-e^{-\lambda})$. \textbf{Simulation} : $-\frac1\lambda\ln U$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+C9.9 : inter-arrivées du processus de Poisson. TD2, ex.~2 : Poisson $\to$ exponentielle, absence de mémoire ;
+TD4, ex.~3 : mélange Poisson--exponentielle ; TD5, ex.~11 : paradoxe de l'autobus.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Gamma law, Erlang law]{gamma}{Gamma (et Erlang)}{\Gamma(k,\lambda)}{\badgetd{C9.12, TD4, TD5 (C2.11)}}
+  {Modèle : temps d'attente\en{waiting time} du $k$-ième événement d'un processus de Poisson\en{Poisson process} ($k$ entier : loi d'Erlang) ; durées positives asymétriques.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$k>0$ (forme), $\lambda>0$ (intensité\enb{intensity}) ; Erlang si $k=n\in\N^*$}
+\ligne{Support}{$\R_+^*$}
+\ligne{Espérance\enl{expectation}}{$\dfrac k\lambda$}
+\ligne{Variance}{$\dfrac k{\lambda^2}$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$\Bigl(\dfrac\lambda{\lambda-t}\Bigr)^k$ pour $t<\lambda$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\Bigl(1-\dfrac{it}\lambda\Bigr)^{-k}$}
+\ligne{Moments}{$\E(X^s)=\dfrac{\Gamma(k+s)}{\lambda^s\,\Gamma(k)}$ ($s>-k$) ; $\E(X^n)=\frac{k(k+1)\cdots(k+n-1)}{\lambda^n}$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac{\lambda^k}{\Gamma(k)}x^{k-1}e^{-\lambda x}\1_{x>0}$ \quad(Erlang : $\lambda^n\dfrac{x^{n-1}}{(n-1)!}e^{-\lambda x}$)}
+  \lignefdr{$\dfrac{\gamma(k,\lambda x)}{\Gamma(k)}$ (gamma incomplète) ; $k=n$ : $1-\displaystyle\sum_{j=0}^{n-1}e^{-\lambda x}\frac{(\lambda x)^j}{j!}$}}
+\begin{pieges}
+\begin{itemize}
+  \item Deux paramétrages : (forme, intensité $\lambda$) ici, ou (forme, échelle $\theta=\frac1\lambda$), comme scipy \texttt{gamma(a=k, scale=}$\theta$\texttt{)}.
+  \item La stabilité exige la \emph{même intensité} $\lambda$.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus{gamma}{$k=0{,}5,\ \lambda=1$}{$k=2,\ \lambda=1$}{$k=5,\ \lambda=1$}{0}{14}{1.0}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Stabilité} : $\Gamma(k_1,\lambda)+\Gamma(k_2,\lambda)=\Gamma(k_1+k_2,\lambda)$ (indépendantes) ; $cX\sim\Gamma(k,\lambda/c)$.
+  \item \textbf{Cas particuliers} : $\Gamma(1,\lambda)=\Expo(\lambda)$ ; $\Gamma(\frac d2,\frac12)=\chi^2(d)$.
+  \item \textbf{Poisson--Erlang} : $T_n=\tau_1+\dots+\tau_n\sim\Gamma(n,\lambda)$ et $\{T_n\le t\}=\{N_t\ge n\}$ \cref{C9.12}.
+  \item \textbf{Bêta} : $X\sim\Gamma(a,\lambda)\indep Y\sim\Gamma(b,\lambda)$ $\Rightarrow$ $\frac X{X+Y}\sim\Bet(a,b)$, indépendante de $X+Y\sim\Gamma(a+b,\lambda)$.
+  \item \textbf{Bayes} : $\Lambda\sim\Gamma(k,\beta)$ et $N\mid\Lambda\sim\Poi(\Lambda t)$ $\Rightarrow$ $\Lambda\mid\{N=n\}\sim\Gamma(k+n,\beta+t)$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+C9.12 (hors cours) : $T_n$ suit la loi d'Erlang. TD4, ex.~3 : sachant $X=k$, $Y$ suit l'Erlang d'ordre $k+1$ de paramètre $2$ ;
+TD5 : densité d'Erlang de $T_n$.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[normal law, Gaussian law]{normale}{Normale (gaussienne)}{\Nc(m,\sigma^2)}{\badgecours{slides ch.~6 (C4, C5), TD2, TD3}}
+  {Modèle : somme d'un grand nombre de petites contributions indépendantes (TCL\enb{Central Limit Theorem}) : erreurs de mesure, bruit, rendements.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$m\in\R$, $\sigma^2>0$ ; le cours admet $\sigma^2=0$ ($\delta_m$) \cref{C5.1}}
+\ligne{Support}{$\R$}
+\ligne{Espérance\enl{expectation}}{$m$}
+\ligne{Variance}{$\sigma^2$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$\exp\bigl(mt+\frac{\sigma^2t^2}2\bigr)$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\exp\bigl(imt-\frac{\sigma^2t^2}2\bigr)$ \cref{C5.1}}
+\ligne{Moments centrés\enl{central moments}}{$\E\bigl((X-m)^{2k}\bigr)=\sigma^{2k}\dfrac{(2k)!}{2^kk!}$ ; impairs nuls}
+\ligne{Quantiles}{$\PP(|X-m|\le\sigma,2\sigma,3\sigma)\approx0{,}683$ ; $0{,}954$ ; $0{,}997$ ;\newline
+  $\Phi^{-1}(0{,}975)\approx1{,}96$, $\Phi^{-1}(0{,}95)\approx1{,}645$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac{1}{\sigma\sqrt{2\pi}}\exp\Bigl(-\dfrac{(x-m)^2}{2\sigma^2}\Bigr)$}
+  \lignefdr{$F(x)=\Phi\Bigl(\dfrac{x-m}\sigma\Bigr)$, $\Phi(x)=\displaystyle\int_{-\infty}^x\frac{e^{-u^2/2}}{\sqrt{2\pi}}\dd u$ ; $\Phi(-x)=1-\Phi(x)$}}
+\begin{pieges}
+\begin{itemize}
+  \item $\Nc(m,\sigma^2)$ : le 2\textsuperscript{e} paramètre est la \emph{variance} ; scipy \texttt{norm(loc=m, scale=}$\sigma$\texttt{)} prend l'écart-type.
+  \item $X$ et $Y$ gaussiennes non corrélées\en{uncorrelated} ne sont pas forcément indépendantes : il faut que $(X,Y)$ soit un \emph{vecteur} gaussien.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus[legend pos=north west]{norm}{$\Nc(0,1)$}{$\Nc(0,4)$}{$\Nc(2;0{,}25)$}{-6}{6}{0.85}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Affine} : $aX+b\sim\Nc(am+b,a^2\sigma^2)$, $\frac{X-m}\sigma\sim\Nc(0,1)$ ; \textbf{somme indépendante} :
+        $\sum(a_iX_i+b_i)\sim\Nc\bigl(\sum(a_im_i+b_i),\sum a_i^2\sigma_i^2\bigr)$ \cref{C5.2}.
+  \item \textbf{TCL} \cref{C4.9} : $\frac{S_n-nm}{\sqrt n}\tendloi\Nc(0,\sigma^2)$ ; \textbf{limite} : $\Nc(m_n,\sigma_n^2)\tendloi\Nc(m,\sigma^2)$ si $m_n\to m$, $\sigma_n\to\sigma$ \cref{C4.6}.
+  \item \textbf{Transformées} : $Z^2\sim\chi^2(1)$ ; $e^X\sim\LN(m,\sigma^2)$, $\E(e^X)=e^{m+\sigma^2/2}$ ; $Z_1/Z_2\sim\Cau(0,1)$.
+  \item \textbf{Queue} : $\PP(Z>x)\le\frac{e^{-x^2/2}}{x\sqrt{2\pi}}$ ($x>0$). \textbf{Stein} : $\E(Zg(Z))=\E(g'(Z))$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+C5.1--C5.2, TCL C4.9. TD2 : moments de la log-normale (compléter le carré) ; TD3 : vecteurs gaussiens, Black--Scholes.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Gaussian vector]{gaussvec}{Vecteur gaussien}{\Nc_d(m,K)}{\badgecours{slides ch.~6--7 (C5, C6), TD3, TD4}}
+  {Définition : $X=(X_1,\dots,X_d)$ est gaussien si toute combinaison linéaire $\langle a,X\rangle$ est une v.a.\ gaussienne réelle \cref{C5.3}.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$m\in\R^d$ (moyenne), $K\in\mathcal M_d(\R)$ symétrique positive (covariance)}
+\ligne{Support}{$m+\operatorname{Im}K$ ; tout $\R^d$ si $K$ inversible}
+\ligne{Moments}{$\E(X)=m$, $\Cov(X_i,X_j)=K_{ij}$ ; marginales $X_i\sim\Nc(m_i,K_{ii})$}
+\ligne{$\varphi_X(u)$\enl{characteristic function}}{$\exp\bigl(i\langle u,m\rangle-\frac12u^\top Ku\bigr)$, $u\in\R^d$ \cref{C5.7}}
+\ligne{$M_X(u)$\enl{moment generating function}}{$\exp\bigl(\langle u,m\rangle+\frac12u^\top Ku\bigr)$}
+\ligne{Existence}{pour tout $m$ et tout $K$ symétrique positive \cref{C5.8} : $X=m+AZ$, $AA^\top=K$, $Z\sim\Nc_d(0,I_d)$ \cref{C5.9}}
+\ligne{Affine\enl{affine map}}{$AX+b\sim\Nc_p(Am+b,\,AKA^\top)$ \cref{C5.5}}
+\ligne{Indépendance\enl{independence}}{composantes (ou blocs) indépendantes $\iff$ covariances (croisées) nulles \cref{C5.12, C5.13}}
+\ligne{Conditionnelle\enl{conditional law}}{$X_1\mid X_2\sim\Nc\bigl(m_1+K_{12}K_{22}^{-1}(X_2-m_2),\ K_{11}-K_{12}K_{22}^{-1}K_{21}\bigr)$ \cref{C6.10, C6.11}}
+\ligne{Forme quadratique\enl{quadratic form}}{$(X-m)^\top K^{-1}(X-m)\sim\chi^2(d)$ si $K$ inversible}
+\end{carte}
+\essentielbox{%
+  \lignedens{si $\det K>0$ \cref{C5.11} : $\dfrac{1}{(2\pi)^{d/2}\sqrt{\det K}}\exp\Bigl(-\frac12(x-m)^\top K^{-1}(x-m)\Bigr)$ ;\newline
+  pas de densité si $K$ est singulière}}
+\begin{pieges}
+\begin{itemize}
+  \item Composantes gaussiennes $\not\Rightarrow$ vecteur gaussien\en{Gaussian vector} : $X\sim\Nc(0,1)$, $\varepsilon=\pm1$ indépendant, $(X,\varepsilon X)$ n'est pas gaussien.
+  \item « Non corrélées\en{uncorrelated} $\Rightarrow$ indépendantes » n'est vrai que pour un \emph{vecteur} gaussien.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\begingroup\shorthandoff{;:!?}%
+\deuxgraphes{\begin{tikzpicture}\begin{axis}[loi,title={Ellipses $x^\top K^{-1}x=4$, $\sigma_1=\sigma_2=1$},
+      xlabel={$x_1$},ylabel={$x_2$},ylabel style={yshift=-8pt},xmin=-2.7,xmax=2.7,ymin=-2.7,ymax=2.7,
+      axis lines=middle,legend style={font=\tiny,at={(0.5,-0.2)},anchor=north,legend columns=3}]
+    \addplot[cA,domain=0:360,samples=90] ({2*cos(x)},{2*sin(x)});\addlegendentry{$\rho=0$}
+    \addplot[cB,domain=0:360,samples=90] ({2*cos(x)},{2*(0.7*cos(x)+0.71414*sin(x))});\addlegendentry{$\rho=0{,}7$}
+    \addplot[cC,domain=0:360,samples=90] ({2*cos(x)},{2*(-0.5*cos(x)+0.86603*sin(x))});\addlegendentry{$\rho=-0{,}5$}
+  \end{axis}\end{tikzpicture}}%
+{\begin{tikzpicture}\begin{axis}[loi,title={Échantillon simulé ($n=400$), $\rho=0{,}7$},
+      xlabel={$x_1$},ylabel={$x_2$},ylabel style={yshift=-8pt},xmin=-3.5,xmax=3.5,ymin=-3.5,ymax=3.5,
+      axis lines=middle,legend style={font=\tiny,at={(0.5,-0.2)},anchor=north,legend columns=2}]
+    \addplot[only marks,mark=*,mark size=0.7pt,sA,fill opacity=0.5,draw opacity=0.5] table[x=x,y=y]{data/gaussvec_sample.dat};
+    \addlegendentry{points simulés}
+    \addplot[sB,line width=1.1pt,domain=0:360,samples=90] ({cos(x)},{0.7*cos(x)+0.71414*sin(x)});\addlegendentry{$39\,\%$ de masse}
+    \addplot[sC,dashed,line width=1.1pt,domain=0:360,samples=90] ({2*cos(x)},{2*(0.7*cos(x)+0.71414*sin(x))});\addlegendentry{$86\,\%$ de masse}
+    \addplot[gray,densely dotted,line width=0.9pt,domain=-3.5:3.5] {0.7*x};\addlegendentry{$\E(X_2\mid X_1)=0{,}7X_1$}
+  \end{axis}\end{tikzpicture}}
+\endgroup
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Lignes de niveau\en{level sets}} : ellipses centrées en $m$, d'axes les vecteurs propres de $K$ ; $\PP\bigl((X-m)^\top K^{-1}(X-m)\le c^2\bigr)=1-e^{-c^2/2}$ en dimension $2$.
+  \item \textbf{Régression\en{linear regression}} ($d=2$) : $\E(Y\mid X)=m_Y+\rho\frac{\sigma_Y}{\sigma_X}(X-m_X)$, variance résiduelle $\sigma_Y^2(1-\rho^2)$ :
+        l'espérance conditionnelle\en{conditional expectation} est \emph{affine} \cref{C6.10}.
+  \item \textbf{Cochran} : $X_1,\dots,X_n$ i.i.d.\ $\Nc(m,\sigma^2)$ $\Rightarrow$ $\bar X\indep S^2$ et $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+C5 en entier (déf.\ C5.3, existence C5.8, indépendance C5.12) ; C6.10 : régression gaussienne. TD3, ex.~7 : gaussienne sans vecteur gaussien ; ex.~8 : indépendance de combinaisons linéaires ;
+TD4, ex.~5 : régression gaussienne.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[log-normal law]{lognorm}{Log-normale}{\LN(\mu,\sigma^2)}{\badgecours{slides ch.~4 (C2), TD2, TD3}}
+  {Modèle : $X=e^Y$ avec $Y\sim\Nc(\mu,\sigma^2)$ ; grandeur positive produit de nombreux facteurs (prix d'actif, tailles, revenus).}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$\mu\in\R$, $\sigma>0$ : moyenne et variance de $\ln X$}
+\ligne{Support}{$\R_+^*$}
+\ligne{Espérance\enl{expectation}}{$e^{\mu+\sigma^2/2}$}
+\ligne{Variance}{$\bigl(e^{\sigma^2}-1\bigr)e^{2\mu+\sigma^2}$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$+\infty$ pour tout $t>0$ (bien que tous les moments soient finis)}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{\pfs}
+\ligne{Moments}{$\E(X^k)=\E(e^{kY})=e^{k\mu+k^2\sigma^2/2}$ (fonction génératrice de $Y$)}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac{1}{x\sigma\sqrt{2\pi}}\exp\Bigl(-\dfrac{(\ln x-\mu)^2}{2\sigma^2}\Bigr)\1_{x>0}$ (C2.10 avec $\varphi=\exp$)}
+  \lignefdr{$F(x)=\Phi\Bigl(\dfrac{\ln x-\mu}{\sigma}\Bigr)$}}
+\begin{pieges}
+\begin{itemize}
+  \item $\E(X)\ne e^{\mu}=e^{\E(\ln X)}$ : Jensen donne $e^{\E\ln X}\le\E(X)$.
+  \item Les paramètres sont ceux de $\ln X$, pas de $X$. scipy : \texttt{lognorm(s=}$\sigma$\texttt{, scale=}$e^\mu$\texttt{)}.
+  \item Les moments ne caractérisent pas cette loi (d'autres lois ont les mêmes moments).
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus{lognorm}{$\mu=0,\ \sigma=0{,}25$}{$\mu=0,\ \sigma=0{,}5$}{$\mu=0,\ \sigma=1$}{0}{4}{1.8}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Stabilité par produit} : $\LN(\mu_1,\sigma_1^2)\cdot\LN(\mu_2,\sigma_2^2)=\LN(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)$ (indépendantes).
+  \item \textbf{Puissances} : $X^a\sim\LN(a\mu,a^2\sigma^2)$ ($a\ne0$) ; $\frac1X\sim\LN(-\mu,\sigma^2)$ ; $cX\sim\LN(\mu+\ln c,\sigma^2)$.
+  \item \textbf{TCL\en{Central Limit Theorem} multiplicatif} : produit de nombreux facteurs positifs i.i.d.\ (avec $\ln$ dans $L^2$) $\approx$ log-normal.
+  \item \textbf{Finance} : $S_T=s_0e^{(r-\sigma^2/2)T+\sigma W_T}$ (Black--Scholes, hors cours) est log-normal, $\E(S_T)=s_0e^{rT}$ ;
+        prix du call par transfert (C2, exemple des slides).
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+C2 (slides) : $\ln(S_T/s_0)\sim\Nc(r,\sigma^2T)$ et prix du call (voir « Points signalés » du README sur la moyenne $r$).
+TD2, ex.~3 : densité et moments ; TD3, ex.~10 : Black--Scholes.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[chi-squared law]{chi2}{Khi-deux}{\chi^2(d)}{\horscoursbadge}
+  {Modèle : $\sum_{i=1}^dZ_i^2$ avec $Z_i$ i.i.d.\ $\Nc(0,1)$ ; loi des variances empiriques\en{sample variances} et des tests d'adéquation.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètre\enl{parameter}}{$d\in\N^*$ (degrés de liberté\enb{degrees of freedom}) ; la densité a un sens pour $d>0$ réel}
+\ligne{Support}{$\R_+$}
+\ligne{Espérance\enl{expectation}}{$d$}
+\ligne{Variance}{$2d$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$(1-2t)^{-d/2}$ pour $t<\frac12$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$(1-2it)^{-d/2}$}
+\ligne{Moments}{$\E(X^k)=d(d+2)\cdots(d+2k-2)$}
+\ligne{Quantiles à 95\,\%}{$d=1$ : $3{,}84$ ; $d=2$ : $5{,}99$ ; $d=5$ : $11{,}07$ ; $d=10$ : $18{,}31$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac{x^{d/2-1}e^{-x/2}}{2^{d/2}\,\Gamma(d/2)}\1_{x>0}$ \quad ($=\Gamma(\frac d2,\frac12)$)}
+  \lignefdr{$\dfrac{\gamma\bigl(\frac d2,\frac x2\bigr)}{\Gamma\bigl(\frac d2\bigr)}$ (gamma incomplète) ; $d=2$ : $1-e^{-x/2}$}}
+\begin{pieges}
+\begin{itemize}
+  \item Moyenne estimée : $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$, un degré de liberté perdu (et $S^2$ normalisée par $n-1$).
+  \item $\chi^2(d)$ est la loi de $\|Z\|^2$, pas de $\|Z\|$ (loi « khi »).
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus{chi2}{$d=1$}{$d=3$}{$d=6$}{0}{16}{0.5}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Additivité} : $\chi^2(d_1)+\chi^2(d_2)=\chi^2(d_1+d_2)$ (indépendantes). $\chi^2(2)=\Expo(\frac12)$.
+  \item \textbf{Vecteur gaussien\en{Gaussian vector}} : $X\sim\Nc_d(m,K)$, $K$ inversible $\Rightarrow$ $(X-m)^\top K^{-1}(X-m)\sim\chi^2(d)$.
+  \item \textbf{Cochran} : $Z\sim\Nc_n(0,I_n)$, $P$ projection orthogonale de rang $r$ $\Rightarrow$ $\|PZ\|^2\sim\chi^2(r)$, indépendante de $(I-P)Z$.
+  \item \textbf{TCL\en{Central Limit Theorem}} : $\frac{X-d}{\sqrt{2d}}\tendloi\Nc(0,1)$ quand $d\to\infty$.
+  \item \textbf{Pearson} : $\sum_j\frac{(N_j-np_j)^2}{np_j}\tendloi\chi^2(k-1)$ pour une multinomiale à $k$ classes.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours. Construite à partir de gaussiennes (C5) : $Z^2\sim\chi^2(1)$ se montre par la fonction muette\en{test function} (C2).
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Student's $t$ law]{student}{Student}{\Stu(\nu)}{\horscoursbadge}
+  {Modèle : $T=\dfrac{Z}{\sqrt{V/\nu}}$, $Z\sim\Nc(0,1)\indep V\sim\chi^2(\nu)$ ; moyenne normalisée par l'écart-type \emph{estimé}.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètre\enl{parameter}}{$\nu>0$ (degrés de liberté\enb{degrees of freedom})}
+\ligne{Support}{$\R$}
+\ligne{Espérance\enl{expectation}}{$0$ si $\nu>1$ ; \nexiste\ si $\nu\le1$}
+\ligne{Variance}{$\dfrac\nu{\nu-2}$ si $\nu>2$ ; $+\infty$ si $1<\nu\le2$}
+\ligne{$M_X(t)$\enl{moment generating function}}{\nexiste\ pour $t\ne0$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{\pfs\ (fonction de Bessel) ; $\nu=1$ : $e^{-|t|}$}
+\ligne{Moments}{$\E|T|^k<\infty\iff k<\nu$ (queues en $|x|^{-\nu-1}$)}
+\ligne{Quantiles à 97,5\,\%}{$\nu=5$ : $2{,}571$ ; $\nu=10$ : $2{,}228$ ; $\nu=30$ : $2{,}042$ ; $\nu=\infty$ : $1{,}960$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac{\Gamma\bigl(\frac{\nu+1}2\bigr)}{\sqrt{\nu\pi}\,\Gamma\bigl(\frac\nu2\bigr)}\Bigl(1+\dfrac{x^2}{\nu}\Bigr)^{-\frac{\nu+1}2}$}
+  \lignefdr{\pfs\ (bêta incomplète) ; $\nu=1$ : $\dfrac12+\dfrac1\pi\arctan x$ ; $\nu=2$ : $\dfrac12+\dfrac{x}{2\sqrt{x^2+2}}$}}
+\begin{pieges}
+\begin{itemize}
+  \item Variance inconnue et $n$ petit : utiliser $\Stu(n-1)$, pas $\Nc(0,1)$ (intervalles trop étroits sinon).
+  \item Queues lourdes\en{heavy tails} : pour $\nu\le2$, la variance est infinie.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\begingroup\shorthandoff{;:!?}%
+\graphescontinus[legend pos=north west]{student}{$\nu=1$ (Cauchy)}{$\nu=2$}{$\nu=5$}{-5}{5}{0.45}
+  {\addplot[cref] table[x=x,y=pdf]{data/student_ref.dat};\addlegendentry{$\Nc(0,1)$}}
+\endgroup
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Échantillon gaussien\en{Gaussian sample}} : $\sqrt n\,\frac{\bar X_n-m}{S_n}\sim\Stu(n-1)$, avec $S_n^2=\frac1{n-1}\sum(X_i-\bar X_n)^2$ (Cochran).
+  \item \textbf{Limite} : $\Stu(\nu)\tendloi\Nc(0,1)$ quand $\nu\to\infty$ (car $V/\nu\to1$ p.s.\ par la LGN\enb{Law of Large Numbers}, C4.8).
+  \item \textbf{Cas particuliers} : $\Stu(1)=\Cau(0,1)$ ; $T^2\sim\Fis(1,\nu)$.
+  \item \textbf{Mélange\en{mixture}} : $W\sim\Gamma(\frac\nu2,\frac\nu2)$ et, sachant $W$, $X\sim\Nc(0,\frac1W)$ $\Rightarrow$ $X\sim\Stu(\nu)$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours. Outil de base des intervalles de confiance\en{confidence intervals} et tests sur une moyenne.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Fisher's $F$ law]{fisher}{Fisher (Fisher--Snedecor)}{\Fis(d_1,d_2)}{\horscoursbadge}
+  {Modèle : $F=\dfrac{U/d_1}{V/d_2}$, $U\sim\chi^2(d_1)\indep V\sim\chi^2(d_2)$ ; rapport de deux variances empiriques\en{sample variances}.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$d_1,d_2>0$ (degrés de liberté\enb{degrees of freedom} du numérateur, du dénominateur)}
+\ligne{Support}{$\R_+$}
+\ligne{Espérance\enl{expectation}}{$\dfrac{d_2}{d_2-2}$ si $d_2>2$}
+\ligne{Variance}{$\dfrac{2d_2^2(d_1+d_2-2)}{d_1(d_2-2)^2(d_2-4)}$ si $d_2>4$}
+\ligne{$M_X(t)$, $\varphi_X(t)$\enl{MGF, characteristic function}}{$M_X$ \nexiste\ ($t>0$) ; $\varphi_X$ : \pfs}
+\ligne{Moments}{$\E(X^k)<\infty\iff 2k<d_2$}
+\ligne{Quantiles}{$f_{\alpha}(d_1,d_2)=1/f_{1-\alpha}(d_2,d_1)$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac{1}{\Bfn\bigl(\frac{d_1}2,\frac{d_2}2\bigr)}\Bigl(\dfrac{d_1}{d_2}\Bigr)^{\frac{d_1}2}x^{\frac{d_1}2-1}\Bigl(1+\dfrac{d_1}{d_2}x\Bigr)^{-\frac{d_1+d_2}2}\1_{x>0}$}
+  \lignefdr{$I_{\frac{d_1x}{d_1x+d_2}}\bigl(\frac{d_1}2,\frac{d_2}2\bigr)$ (bêta incomplète régularisée)}}
+\begin{pieges}
+\begin{itemize}
+  \item L'ordre des degrés de liberté compte : $\Fis(d_1,d_2)\ne\Fis(d_2,d_1)$, mais $\frac1F\sim\Fis(d_2,d_1)$.
+  \item L'espérance ne dépend que de $d_2$ et vaut un peu plus que $1$.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus{fisher}{$d_1=2,\ d_2=10$}{$d_1=5,\ d_2=10$}{$d_1=20,\ d_2=30$}{0}{4}{1.05}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Inverse} : $F\sim\Fis(d_1,d_2)$ $\Rightarrow$ $\frac1F\sim\Fis(d_2,d_1)$. \textbf{Student} : $T\sim\Stu(\nu)$ $\Rightarrow$ $T^2\sim\Fis(1,\nu)$.
+  \item \textbf{Bêta} : $\frac{d_1F}{d_1F+d_2}\sim\Bet\bigl(\frac{d_1}2,\frac{d_2}2\bigr)$.
+  \item \textbf{Limite} : $d_1F\tendloi\chi^2(d_1)$ quand $d_2\to\infty$.
+  \item \textbf{Comparaison de variances} : deux échantillons gaussiens indépendants :
+        $\frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim\Fis(n_1-1,n_2-1)$ (test de Fisher, ANOVA).
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Beta law]{beta}{Bêta}{\Bet(a,b)}{\horscoursbadge}
+  {Modèle : proportion ou probabilité inconnue dans $[0,1]$ ; statistiques d'ordre\en{order statistics} d'uniformes ; loi a priori\en{prior} en statistique bayésienne.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$a>0$, $b>0$ (formes)}
+\ligne{Support}{$[0,1]$}
+\ligne{Espérance\enl{expectation}}{$\dfrac a{a+b}$}
+\ligne{Variance}{$\dfrac{ab}{(a+b)^2(a+b+1)}$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$1+\sum_{k\ge1}\Bigl(\prod_{r=0}^{k-1}\frac{a+r}{a+b+r}\Bigr)\frac{t^k}{k!}$ ; $\varphi_X$ idem avec $it$}
+\ligne{Moments}{$\E(X^k)=\prod_{r=0}^{k-1}\dfrac{a+r}{a+b+r}$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac{x^{a-1}(1-x)^{b-1}}{\Bfn(a,b)}\1_{]0,1[}(x)$, \ $\Bfn(a,b)=\dfrac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$}
+  \lignefdr{$I_x(a,b)$ (bêta incomplète) ; entiers : $\PP(\Bet(k,n-k+1)\le x)=\PP(\Bern(n,x)\ge k)$}}
+\begin{pieges}
+\begin{itemize}
+  \item Ne pas confondre la loi $\Bet(a,b)$ et la \emph{fonction} $\Bfn(a,b)$, sa constante de normalisation.
+  \item Si $a<1$ (resp.\ $b<1$), la densité est infinie en $0$ (resp.\ en $1$) : elle n'est pas bornée.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus[legend style={at={(0.5,0.98)},anchor=north}]{beta}{$a=b=\frac12$ (arcsinus)}{$a=b=2$}{$a=2,\ b=5$}{0}{1}{3.2}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Cas particuliers} : $\Bet(1,1)=\Unif([0,1])$ ; $\Bet(a,1)$ : densité $ax^{a-1}$, loi de $U^{1/a}$ ; $1-X\sim\Bet(b,a)$.
+  \item \textbf{Gamma} : $X\sim\Gamma(a,\lambda)\indep Y\sim\Gamma(b,\lambda)$ $\Rightarrow$ $\frac X{X+Y}\sim\Bet(a,b)$.
+  \item \textbf{Statistiques d'ordre} : la $k$-ième plus petite de $n$ uniformes i.i.d.\ suit $\Bet(k,n-k+1)$.
+  \item \textbf{Bayes} : a priori $p\sim\Bet(a,b)$, $k$ succès en $n$ épreuves $\Rightarrow$ a posteriori\en{posterior} $\Bet(a+k,b+n-k)$,
+        de moyenne $\frac{a+k}{a+b+n}$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours ; apparaît implicitement avec les statistiques d'ordre d'uniformes (TD4, TD5).
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Cauchy law]{cauchy}{Cauchy}{\Cau(x_0,\gamma)}{\horscoursbadge}
+  {Modèle : quotient de deux gaussiennes centrées indépendantes ; point d'impact sur une droite d'un rayon d'angle uniforme. Contre-exemple type.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$x_0\in\R$ (position), $\gamma>0$ (échelle)}
+\ligne{Support}{$\R$}
+\ligne{Espérance\enl{expectation}}{\nexiste\ : $\int|x|f(x)\dd x=+\infty$}
+\ligne{Variance}{\nexiste}
+\ligne{$M_X(t)$\enl{moment generating function}}{\nexiste\ pour $t\ne0$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\exp\bigl(ix_0t-\gamma|t|\bigr)$ (non dérivable en $0$)}
+\ligne{Moments}{$\E|X|^s<\infty\iff s<1$ : aucun moment d'ordre $\ge1$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac{1}{\pi\gamma}\,\dfrac{1}{1+\bigl(\frac{x-x_0}{\gamma}\bigr)^2}$}
+  \lignefdr{$F(x)=\dfrac12+\dfrac1\pi\arctan\Bigl(\dfrac{x-x_0}\gamma\Bigr)$}}
+\begin{pieges}
+\begin{itemize}
+  \item « Symétrique donc $\E(X)=x_0$ » est faux : l'espérance n'existe pas.
+  \item LGN\en{Law of Large Numbers} et TCL\en{Central Limit Theorem} ne s'appliquent pas : la moyenne empirique\en{sample mean} ne converge pas.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\begingroup\shorthandoff{;:!?}%
+\graphescontinus[legend pos=north west]{cauchy}{$x_0=0,\ \gamma=1$}{$x_0=0,\ \gamma=0{,}5$}{$x_0=-2,\ \gamma=1$}{-6}{6}{0.72}
+  {\addplot[cref] table[x=x,y=pdf]{data/cauchy_ref.dat};\addlegendentry{$\Nc(0,1)$}}
+\endgroup
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Construction} : $Z_1,Z_2$ i.i.d.\ $\Nc(0,1)$ $\Rightarrow$ $\frac{Z_1}{Z_2}\sim\Cau(0,1)$ ; $\tan\bigl(\pi(U-\frac12)\bigr)\sim\Cau(0,1)$.
+  \item \textbf{Stabilité} : $\Cau(x_1,\gamma_1)+\Cau(x_2,\gamma_2)=\Cau(x_1+x_2,\gamma_1+\gamma_2)$ (indépendantes) ; $aX+b\sim\Cau(ax_0+b,|a|\gamma)$.
+  \item \textbf{Moyenne empirique} : $X_i$ i.i.d.\ $\Cau(0,1)$ $\Rightarrow$ $\bar X_n\sim\Cau(0,1)$ pour tout $n$ ($\varphi_{\bar X_n}(t)=\varphi(t/n)^n$).
+        Pas de LGN, car $X_1\notin L^1$ (C4.8).
+  \item \textbf{Inverse} : $X\sim\Cau(0,1)$ $\Rightarrow$ $\frac1X\sim\Cau(0,1)$. $\Stu(1)=\Cau(0,1)$.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours. Contre-exemple utile pour C4 : la LGN exige $L^1$, le TCL exige $L^2$.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Laplace law]{laplace}{Laplace (double exponentielle)}{\Lap(\mu,b)}{\horscoursbadge}
+  {Modèle : différence de deux exponentielles i.i.d. ; erreurs à queues plus lourdes que gaussiennes ; bruit en confidentialité différentielle.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$\mu\in\R$ (position), $b>0$ (échelle)}
+\ligne{Support}{$\R$}
+\ligne{Espérance\enl{expectation}}{$\mu$}
+\ligne{Variance}{$2b^2$}
+\ligne{$M_X(t)$\enl{moment generating function}}{$\dfrac{e^{\mu t}}{1-b^2t^2}$ pour $|t|<\frac1b$}
+\ligne{$\varphi_X(t)$\enl{characteristic function}}{$\dfrac{e^{i\mu t}}{1+b^2t^2}$}
+\ligne{Moments centrés\enl{central moments}}{$\E|X-\mu|^k=k!\,b^k$}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac1{2b}\exp\Bigl(-\dfrac{|x-\mu|}b\Bigr)$}
+  \lignefdr{$\dfrac12e^{(x-\mu)/b}$ si $x<\mu$ ; $1-\dfrac12e^{-(x-\mu)/b}$ si $x\ge\mu$}}
+\begin{pieges}
+\begin{itemize}
+  \item $b$ n'est pas l'écart-type : $\sigma=b\sqrt2$.
+  \item La densité n'est pas dérivable en $\mu$.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus[legend pos=north east]{laplace}{$\mu=0,\ b=1$}{$\mu=0,\ b=2$}{$\mu=-2,\ b=0{,}5$}{-6}{6}{1.05}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Différence d'exponentielles} : $E_1,E_2$ i.i.d.\ $\Expo(\frac1b)$ $\Rightarrow$ $E_1-E_2\sim\Lap(0,b)$.
+  \item \textbf{Signe aléatoire} : $|X-\mu|\sim\Expo(\frac1b)$, et $X=\mu+\varepsilon E$ avec $\varepsilon=\pm1$ équiprobable indépendant de $E$.
+  \item \textbf{Mélange\en{mixture} gaussien} : $V\sim\Expo\bigl(\frac1{2b^2}\bigr)$ et, sachant $V$, $X\sim\Nc(\mu,V)$ $\Rightarrow$ $X\sim\Lap(\mu,b)$.
+  \item \textbf{Dualité de Fourier} : $\varphi$ de Laplace $\propto$ densité de Cauchy, et inversement.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours. Exercice type : loi de $E_1-E_2$ par produit de convolution\en{convolution}, ou par les fonctions caractéristiques\en{characteristic functions} (C4).
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Weibull law]{weibull}{Weibull}{\Wei(k,\lambda)}{\horscoursbadge}
+  {Modèle : durée de vie\en{lifetime} en fiabilité (taux de panne\enb{failure rate} croissant, constant ou décroissant) ; loi limite des minima.}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$k>0$ (forme), $\lambda>0$ (échelle)}
+\ligne{Support}{$\R_+$}
+\ligne{Espérance\enl{expectation}}{$\lambda\,\Gamma\bigl(1+\frac1k\bigr)$}
+\ligne{Variance}{$\lambda^2\Bigl[\Gamma\bigl(1+\frac2k\bigr)-\Gamma\bigl(1+\frac1k\bigr)^2\Bigr]$}
+\ligne{Moments}{$\E(X^s)=\lambda^s\,\Gamma\bigl(1+\frac sk\bigr)$}
+\ligne{$M_X$, $\varphi_X$\enl{MGF, characteristic function}}{\pfs\ (série $\sum_n\frac{t^n\lambda^n}{n!}\Gamma(1+\frac nk)$ pour $k\ge1$)}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac k\lambda\Bigl(\dfrac x\lambda\Bigr)^{k-1}e^{-(x/\lambda)^k}\1_{x>0}$}
+  \lignefdr{$F(x)=1-e^{-(x/\lambda)^k}$ ($x\ge0$)}}
+\begin{pieges}
+\begin{itemize}
+  \item $\lambda$ est une \emph{échelle} : $\Wei(1,\lambda)=\Expo(\frac1\lambda)$, pas $\Expo(\lambda)$.
+  \item L'ordre (forme, échelle) varie selon les sources ; scipy : \texttt{weibull\_min(c=k, scale=}$\lambda$\texttt{)}.
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus{weibull}{$k=0{,}5,\ \lambda=1$}{$k=1{,}5,\ \lambda=1$}{$k=5,\ \lambda=1$}{0}{2.5}{2.05}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Lien exponentielle} : $\bigl(\frac X\lambda\bigr)^k\sim\Expo(1)$ ; simulation $X=\lambda(-\ln U)^{1/k}$.
+  \item \textbf{Cas particuliers} : $k=1$ : exponentielle ; $k=2$ : loi de Rayleigh (norme d'un vecteur gaussien\enb{Gaussian vector} centré de $\R^2$).
+  \item \textbf{Minimum} (maillon le plus faible\enb{weakest link}) : $n$ v.a.\ i.i.d.\ $\Wei(k,\lambda)$ $\Rightarrow$ $\min\sim\Wei(k,\lambda n^{-1/k})$.
+  \item \textbf{Vieillissement\en{ageing}} : $k<1$ taux de panne décroissant (défauts de jeunesse), $k=1$ constant (sans mémoire), $k>1$ croissant (usure).
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours. Généralise l'exponentielle (C9) quand le taux de panne n'est plus constant.
+\end{coursbox}
+\end{droite}
+
+% =================================================================
+\nouvelleloi[Pareto law]{pareto}{Pareto}{\Par(x_m,\alpha)}{\horscoursbadge}
+  {Modèle : grandeurs à queue en puissance\en{power-law tail} (revenus, tailles de villes, sinistres extrêmes) ; « loi des 80/20 ».}
+\begin{gauche}
+\begin{carte}
+\ligne{Paramètres\enl{parameters}}{$x_m>0$ (seuil), $\alpha>0$ (indice de queue)}
+\ligne{Support}{$[x_m,+\infty[$}
+\ligne{Espérance\enl{expectation}}{$\dfrac{\alpha x_m}{\alpha-1}$ si $\alpha>1$ ; $+\infty$ sinon}
+\ligne{Variance}{$\dfrac{\alpha x_m^2}{(\alpha-1)^2(\alpha-2)}$ si $\alpha>2$ ; $+\infty$ si $1<\alpha\le2$}
+\ligne{Moments}{$\E(X^k)=\dfrac{\alpha x_m^k}{\alpha-k}$ si $k<\alpha$ ; $+\infty$ si $k\ge\alpha$}
+\ligne{$M_X$, $\varphi_X$\enl{MGF, characteristic function}}{$M_X(t)=+\infty$ pour $t>0$ ; $\varphi_X$ : \pfs}
+\end{carte}
+\essentielbox{%
+  \lignedens{$f(x)=\dfrac{\alpha\,x_m^\alpha}{x^{\alpha+1}}\1_{x\ge x_m}$}
+  \lignefdr{$F(x)=1-\Bigl(\dfrac{x_m}{x}\Bigr)^\alpha$ ($x\ge x_m$) : queue en puissance}}
+\begin{pieges}
+\begin{itemize}
+  \item Les moments d'ordre $\ge\alpha$ sont infinis : la LGN\en{Law of Large Numbers} exige $\alpha>1$, le TCL\en{Central Limit Theorem} $\alpha>2$.
+  \item Certaines sources décalent la loi pour la faire partir de $0$ (Pareto de type II / Lomax).
+\end{itemize}
+\end{pieges}
+\end{gauche}
+\begin{droite}
+\graphescontinus{pareto}{$x_m=1,\ \alpha=1$}{$x_m=1,\ \alpha=2$}{$x_m=1,\ \alpha=4$}{0}{5}{4.2}{}
+\begin{proprietes}
+\begin{itemize}
+  \item \textbf{Lien exponentielle} : $\ln\frac X{x_m}\sim\Expo(\alpha)$ ; simulation $X=x_mU^{-1/\alpha}$.
+  \item \textbf{Invariance d'échelle\en{scale invariance}} : $X\mid\{X>y\}\sim\Par(y,\alpha)$ pour $y\ge x_m$ ; $cX\sim\Par(cx_m,\alpha)$.
+  \item \textbf{Minimum} : $n$ v.a.\ i.i.d.\ $\Par(x_m,\alpha)$ $\Rightarrow$ $\min\sim\Par(x_m,n\alpha)$.
+  \item \textbf{80/20} : pour $\alpha=\log_45\approx1{,}16$, les $20\,\%$ les plus grands portent $80\,\%$ du total.
+\end{itemize}
+\end{proprietes}
+\begin{coursbox}
+Non utilisée dans le cours. Comparer avec l'exponentielle : $\PP(X>x)$ décroît en $x^{-\alpha}$ et non en $e^{-\lambda x}$.
+\end{coursbox}
+\end{droite}
+
+\end{document}

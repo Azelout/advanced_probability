@@ -1,0 +1,174 @@
+% ==============================================================
+%  Style commun aux fiches de lois (LD : discrètes, LC : continues)
+%  Usage :
+%     \PassOptionsToPackage{table}{xcolor}
+%     \documentclass[10pt,a4paper]{article}
+%     \input{../preambule.tex}
+%     \input{lois_style.tex}
+%  puis définir \listelois (barre de navigation) avec \navitem et \navsep.
+% ==============================================================
+\geometry{landscape,margin=1.0cm,top=0.9cm,bottom=1.5cm,footskip=0.75cm}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}
+\usepackage{multicol}
+\usepackage{makecell}
+\setcellgapes{2.2pt}
+
+% ---------- Couleurs (palette catégorielle validée, + motifs de traits) ----
+\definecolor{sA}{HTML}{257DE0}   % bleu
+\definecolor{sB}{HTML}{F47230}   % orange
+\definecolor{sC}{HTML}{00B894}   % aqua
+\definecolor{accent}{HTML}{1757AC}
+\definecolor{fondtitre}{HTML}{EAF2FC}
+\definecolor{encours}{HTML}{008A17}
+\definecolor{horsc}{HTML}{8A8A8A}
+
+% ---------- Graphiques ----------------------------------------
+\pgfplotsset{
+  loi/.style={width=6.55cm,height=6.2cm,scaled y ticks=false,yticklabel style={/pgf/number format/fixed},scale only axis=false,
+    axis lines=left,axis line style={gray!70},
+    grid=major,grid style={gray!18,line width=0.3pt},
+    tick label style={font=\scriptsize},label style={font=\scriptsize},
+    title style={font=\small\bfseries,yshift=-4pt},
+    legend style={font=\scriptsize,draw=gray!30,fill=white,fill opacity=0.85,text opacity=1,
+      inner sep=1.5pt,row sep=-1pt},
+    legend cell align=left,unbounded coords=jump,
+    every axis plot/.append style={line width=1.1pt},
+    enlarge x limits=0.03,ymin=0},
+  % séries continues : couleur + motif de trait (lisible en N&B)
+  cA/.style={sA,solid},
+  cB/.style={sB,dashed},
+  cC/.style={sC,dash dot},
+  cref/.style={gray!80,densely dotted,line width=0.9pt},
+  % séries discrètes : bâtons décalés + marqueurs distincts
+  dA/.style={sA,ycomb,mark=*,mark size=1.6pt},
+  dB/.style={sB,ycomb,mark=square*,mark size=1.5pt},
+  dC/.style={sC,ycomb,mark=triangle*,mark size=2pt},
+  fA/.style={sA,const plot,mark=*,mark size=1.1pt},
+  fB/.style={sB,const plot,dashed,mark=square*,mark size=1.1pt},
+  fC/.style={sC,const plot,dash dot,mark=triangle*,mark size=1.4pt},
+}
+% \deuxgraphes{graphe gauche}{graphe droite}
+\newcommand{\deuxgraphes}[2]{\noindent\begin{minipage}[t]{0.5\linewidth}\centering#1\end{minipage}%
+  \begin{minipage}[t]{0.5\linewidth}\centering#2\end{minipage}\par}
+
+% ---------- Navigation -----------------------------------------
+\newcommand{\loicourante}{sommaire}
+\newcommand{\navitem}[2]{\def\navtmp{#1}%
+  \ifx\navtmp\loicourante
+    \colorbox{accent}{\textcolor{white}{\bfseries\strut #2}}%
+  \else\hyperlink{#1}{\strut #2}\fi}
+\newcommand{\navsep}{\enspace{\color{gray!60}$\cdot$}\enspace}
+\newcommand{\listelois}{}
+\newcommand{\nomfiche}{}
+\fancypagestyle{loi}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\parbox{\textwidth}{\color{gray!50}\rule{\textwidth}{0.4pt}\par\vspace{2pt}%
+    \footnotesize\color{black}\navitem{sommaire}{\textbf{Sommaire}}\enspace{\color{gray!60}|}\enspace
+    \listelois\hfill{\color{gray}p.\,\thepage}}}}
+\pagestyle{loi}
+
+% ---------- Page d'une loi -------------------------------------
+% \badgecours{C2, C9}  ou  \horscoursbadge
+\newcommand{\badgecours}[1]{\colorbox{encours!12}{\textcolor{encours!70!black}{\small\bfseries\strut~Au programme : #1~}}}
+\newcommand{\badgetd}[1]{\colorbox{sA!12}{\textcolor{accent}{\small\bfseries\strut~Hors cours, vue en #1~}}}
+\newcommand{\horscoursbadge}{\colorbox{gray!12}{\textcolor{gray!70!black}{\small\bfseries\strut~Hors cours (standard)~}}}
+% \nouvelleloi[nom anglais]{id}{Nom}{notation (mode math)}{badge}{modèle en une ligne}
+\newcommand{\nouvelleloi}[6][]{%
+  \clearpage
+  \renewcommand{\loicourante}{#2}%
+  \phantomsection\hypertarget{#2}{}\label{p:#2}\pdfbookmark[1]{#3}{bm-#2}%
+  \begin{tcolorbox}[enhanced,colback=fondtitre,colframe=accent,boxrule=0pt,leftrule=4pt,arc=0pt,
+      left=6pt,right=6pt,top=3pt,bottom=3pt]
+    {\LARGE\bfseries\color{accent}#3}\hspace{0.8em}{\Large$#4$}%
+    \ifx\relax#1\relax\else\hspace{0.8em}{\large\itshape\color{gray!60!black}(#1)}\fi\hfill #5\par\vspace{1pt}
+    {\small\itshape #6}
+  \end{tcolorbox}\vspace{-3pt}}
+
+% Termes anglais du cours : \en{terme} dans le texte, \enl{terme} sous un intitulé de carte
+\newcommand{\en}[1]{\mbox{}{\normalfont\ (\textit{#1})}}
+% à l'intérieur d'une parenthèse : crochets
+\newcommand{\enb}[1]{\mbox{}{\normalfont\ [\textit{#1}]}}
+\newcommand{\enl}[1]{\newline{\normalfont\footnotesize\itshape\color{gray!60!black}#1}}
+% nom anglais sous un nom de loi dans le tableau du sommaire
+\newcommand{\nomloi}[3]{\makecell[l]{\hyperlink{#1}{#2}\\[-1pt]{\normalfont\footnotesize\itshape\color{gray!60!black}#3}}}
+
+% Carte d'identité : \begin{carte} \ligne{Champ}{valeur} ... \end{carte}
+\newenvironment{carte}{\normalsize\makegapedcells\arrayrulecolor{gray!25}%
+  \renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4pt}%
+  \tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}X@{}}}
+  {\endtabularx}
+\newcommand{\ligne}[2]{\textcolor{accent}{\bfseries #1} & #2\\\hline}
+
+% Densité et f.d.r. mises en avant sous la carte (fiche LC)
+\newcommand{\essentielbox}[1]{%
+  \begin{tcolorbox}[enhanced,colback=fondtitre,colframe=accent,boxrule=0.8pt,arc=2pt,
+      left=6pt,right=6pt,top=3pt,bottom=3pt,before={\par\medskip\noindent},after={\par}]
+    \large\renewcommand{\arraystretch}{1.7}\setlength{\tabcolsep}{4pt}%
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}X@{}}#1\end{tabularx}
+  \end{tcolorbox}}
+\newcommand{\lignedens}[1]{\textcolor{accent}{\bfseries Densité}\enl{probability density function} & #1\\}
+\newcommand{\lignemasse}[1]{\textcolor{accent}{\bfseries Masse}\enl{probability mass function} & #1\\}
+\newcommand{\lignefdr}[1]{\textcolor{accent}{\bfseries F.d.r.}\enl{cumulative distribution function} & #1\\}
+
+% Encadrés propres aux fiches de lois
+\tcbset{loibox/.style={enhanced,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,
+  before={\par\vfill\vspace{4pt}},after={\par},fonttitle=\bfseries,coltitle=white,before upper=\normalsize\setlist{leftmargin=1.1em,itemsep=0.5pt,topsep=1pt}}}
+\newtcolorbox{proprietes}[1][Propriétés et liens]{loibox,colback=blue!2,colframe=blue!50!black,title={#1}}
+\newtcolorbox{pieges}[1][Pièges classiques]{loibox,colback=red!3,colframe=red!60!black,title={#1}}
+\newtcolorbox{coursbox}[1][Dans le cours / en exercice]{loibox,colback=green!3,colframe=green!40!black,title={#1}}
+
+% Mise en page d'une loi : colonne gauche (carte), colonne droite (graphes + propriétés)
+\newcommand{\hautcol}{0.865\textheight}
+\newenvironment{gauche}{\noindent\begin{minipage}[t][\hautcol][t]{0.505\linewidth}\vspace{0pt}}{\end{minipage}\hfill}
+\newenvironment{droite}{\begin{minipage}[t][\hautcol][t]{0.475\linewidth}\vspace{0pt}}{\end{minipage}}
+
+% Notations propres
+\newcommand{\Unif}{\mathcal U}
+\newcommand{\Bern}{\mathcal B}
+\newcommand{\Geo}{\mathcal G}
+\newcommand{\Hyp}{\mathcal H}
+\newcommand{\BN}{\mathcal{BN}}
+\newcommand{\Mult}{\mathcal M}
+\newcommand{\Cau}{\mathcal C}
+\newcommand{\Lap}{\mathcal L}
+\newcommand{\Wei}{\mathcal W}
+\newcommand{\Par}{\mathrm{Par}}
+\newcommand{\Stu}{\mathcal T}
+\newcommand{\Fis}{\mathcal F}
+\newcommand{\Bet}{\beta}
+\newcommand{\Bfn}{\mathrm B}
+\newcommand{\nexiste}{\textit{n'existe pas}}
+\newcommand{\pfs}{\textit{pas de forme simple}}
+
+% ---------- Graphiques standards -------------------------------
+% \graphesdiscrets[options masse]{fichier}{légende A}{légende B}{légende C}{xmin}{xmax}
+\newcommand{\graphesdiscrets}[7][]{%
+  \deuxgraphes{\begin{tikzpicture}\begin{axis}[loi,title={Fonction de masse $k\mapsto\PP(X=k)$},
+      xlabel={$k$},xmin=#6,xmax=#7,legend pos=north east,#1]
+    \addplot[dA] table[x expr=\thisrow{k}-0.2,y=a]{data/#2_pmf.dat};\addlegendentry{#3}
+    \addplot[dB] table[x=k,y=b]{data/#2_pmf.dat};\addlegendentry{#4}
+    \addplot[dC] table[x expr=\thisrow{k}+0.2,y=c]{data/#2_pmf.dat};\addlegendentry{#5}
+  \end{axis}\end{tikzpicture}}%
+  {\begin{tikzpicture}\begin{axis}[loi,title={Fonction de répartition $x\mapsto\PP(X\le x)$},
+      xlabel={$x$},xmin=#6,xmax=#7,ymax=1.05,legend pos=south east]
+    \addplot[fA] table[x=k,y=a]{data/#2_cdf.dat};\addlegendentry{#3}
+    \addplot[fB] table[x=k,y=b]{data/#2_cdf.dat};\addlegendentry{#4}
+    \addplot[fC] table[x=k,y=c]{data/#2_cdf.dat};\addlegendentry{#5}
+  \end{axis}\end{tikzpicture}}}
+% \graphescontinus[options densité]{fichier}{A}{B}{C}{xmin}{xmax}{ymax densité}{tracés en plus (densité)}
+\newcommand{\graphescontinus}[9][]{%
+  \deuxgraphes{\begin{tikzpicture}\begin{axis}[loi,title={Densité $f$},xlabel={$x$},
+      xmin=#6,xmax=#7,ymax=#8,legend pos=north east,#1]
+    \addplot[cA] table[x=x,y=a]{data/#2_pdf.dat};\addlegendentry{#3}
+    \addplot[cB] table[x=x,y=b]{data/#2_pdf.dat};\addlegendentry{#4}
+    \addplot[cC] table[x=x,y=c]{data/#2_pdf.dat};\addlegendentry{#5}
+    #9
+  \end{axis}\end{tikzpicture}}%
+  {\begin{tikzpicture}\begin{axis}[loi,title={Fonction de répartition $F$},xlabel={$x$},
+      xmin=#6,xmax=#7,ymax=1.05,legend pos=south east]
+    \addplot[cA] table[x=x,y=a]{data/#2_cdf.dat};\addlegendentry{#3}
+    \addplot[cB] table[x=x,y=b]{data/#2_cdf.dat};\addlegendentry{#4}
+    \addplot[cC] table[x=x,y=c]{data/#2_cdf.dat};\addlegendentry{#5}
+  \end{axis}\end{tikzpicture}}}
