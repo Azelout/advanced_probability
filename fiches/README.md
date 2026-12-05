@@ -6,6 +6,8 @@ Fiches en LaTeX, en français. Le terme anglais du cours est indiqué entre pare
   `remarque`, `horscours`, encadrés `piege`, `liens`, `methode`, `alerte`).
 - `cours/` : 9 fiches de cours, une par chapitre des slides (vecteurs gaussiens et espérance conditionnelle à part).
 - `td/` : 6 fiches de rappels, une par TD, à lire **avant** de chercher les exercices.
+- `methodes/` : fiches méthode transversales (« comment traiter tel type de question »), nommées `Mn` d'après le chapitre
+  de cours associé (M8 ↔ C8).
 
 ## Compilation
 
@@ -45,6 +47,29 @@ latexmk -c      # nettoie les fichiers auxiliaires (garde les PDF)
 | TD4 | `td/TD4_esperance_conditionnelle.tex` | Lois conditionnelles, max/min, régression gaussienne | C6, C3, C5 |
 | TD5 | `td/TD5_martingales_poisson.tex` | Temps d'arrêt, martingales, Poisson, paradoxe de l'autobus | C8, C6, C9 |
 | TD6 | `td/TD6_arret_optionnel.tex` | Martingales exponentielles, théorème d'arrêt, ruine | C8 |
+
+## Fiches méthode
+
+| Fiche | Fichier | Contenu | Source |
+|---|---|---|---|
+| M8 | `methodes/M8_martingales.tex` | Méthodes martingales : vérifier une martingale (modèle de rédaction), catalogue des martingales types, sub/supermartingales (drift, Jensen), stopping times, optional stopping (τ borné, schéma en 4 étapes pour τ non borné), τ < ∞ p.s., résultats sur la random walk (sortie, durée, ruine, transformée de Laplace), convergence, inégalités de Doob ; synthèse type de question → méthode | slides ch. 9, C8, C6, TD5, TD6 |
+| M9 | `methodes/M9_poisson_process.tex` | Méthodes Poisson process : trois réflexes (traduire en N, increments disjoints, relancer le processus), toolkit et formulaire ; 11 méthodes numérotées M9.1–M9.11 (dictionary T ↔ N, waiting times, plusieurs instants, memoryless / strong Markov property, compensated Poisson process, densité des arrival times, conditionnement par {N_t = n} et order statistics, somme et conditionnement de Poisson indépendantes, mixed Poisson, théorèmes limites, bus paradox) ; synthèse type de question → méthode | slides ch. 10, poly (Déf. 33, Thm 34–39), C9, TD2 ex. 2, TD3 ex. 4–5, TD4 ex. 1–3, TD5 ex. 8–11 |
+
+Fiche rédigée en français avec les **termes mathématiques anglais** (martingale, stopping time, optional stopping,
+predictable…), le terme français étant donné à la première occurrence. Les formules de random walk (probabilités de
+sortie, durées moyennes symétrique et biaisée, transformées de Laplace) ont été vérifiées numériquement par résolution
+exacte des équations de récurrence.
+
+M9 suit la même convention. Chaque méthode donne : quand l'utiliser, la recette, un exemple court et les exercices de TD où
+elle sert. Les résultats absents du cours sont signalés « hors cours » ou « standard » : loi binomiale de N_s sachant N_t,
+covariance, martingales (N_t − λt)² − λt et exponentielle, order statistics, superposition, intégrale Gamma. Les formules et
+exemples nouveaux (CDF d'Erlang et sa dérivée, P(N_1 = 1, N_3 = 4) = 4e⁻³/3, loi conditionnelle binomiale, E(T_1 | N_t = n) = t/(n+1),
+limite de la characteristic function de (X_λ − λ)/√λ, mélange Poisson–exponentielle) ont été vérifiés avec SymPy. Les autres
+résultats sont repris des corrigés relus.
+
+```sh
+cd fiches/methodes && latexmk -pdf *.tex && latexmk -c
+```
 
 ## Fiches de lois
 
@@ -101,6 +126,8 @@ cd fiches/corriges && latexmk -pdf *.tex && latexmk -c
 5. **C6 → TD4** : espérance conditionnelle, chapitre central de l'examen.
 6. **C7** : court, mais réutilise C6 (formule de Bayes conditionnelle).
 7. **C8 → C9 → TD5 → TD6** : martingales et temps d'arrêt, puis Poisson ; TD5 couvre les deux, TD6 approfondit l'arrêt.
+   Relire ensuite **M8** (fiche méthode martingales), puis refaire TD5 ex. 2–8 et TD6 avec sa synthèse.
+   Pour Poisson : **M9** (fiche méthode Poisson process), puis refaire TD2 ex. 2, TD4 ex. 1–3 et TD5 ex. 8–11.
 
 Avant l'examen : relire tous les encadrés **« Pièges classiques »** et les tableaux **« type de question → méthode »**
 à la fin de chaque fiche de TD.
