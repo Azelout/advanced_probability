@@ -46,22 +46,47 @@ latexmk -c      # nettoie les fichiers auxiliaires (garde les PDF)
 | TD5 | `td/TD5_martingales_poisson.tex` | Temps d'arrêt, martingales, Poisson, paradoxe de l'autobus | C8, C6, C9 |
 | TD6 | `td/TD6_arret_optionnel.tex` | Martingales exponentielles, théorème d'arrêt, ruine | C8 |
 
+## Fiches de lois
+
+`lois/` : deux formulaires au format paysage, une loi par page, avec sommaire cliquable et barre de navigation en bas
+de chaque page. Chaque page donne la carte d'identité de la loi (support, masse ou densité, f.d.r., espérance, variance,
+moments, transformées), les graphes pour trois jeux de paramètres, les propriétés, les pièges
+et l'endroit où la loi intervient dans le cours et les TD (renvois numérotés). Une pastille indique le statut de la loi :
+au programme (slides), hors cours mais vue en TD, ou hors cours.
+
+| Fiche | Fichier | Lois |
+|---|---|---|
+| LD | `lois/LD_lois_discretes.tex` | uniforme, Bernoulli, binomiale, hypergéométrique, géométrique, Pascal, Poisson, multinomiale |
+| LC | `lois/LC_lois_continues.tex` | uniforme, exponentielle, Gamma, normale, vecteur gaussien, log-normale, khi-deux, Student, Fisher, Bêta, Cauchy, Laplace, Weibull, Pareto |
+
+Les courbes sont tracées à partir de tables calculées par scipy (`lois/data/`). Les formules (moments, quantiles)
+ont été vérifiées numériquement contre scipy.
+
+```sh
+cd fiches/lois && uv run gen_data.py   # régénère data/*.dat (seulement si on change les paramètres des graphes)
+latexmk -pdf LD_lois_discretes.tex LC_lois_continues.tex && latexmk -c
+```
+
 ## Corrigés
 
-`corriges/` : corrigé rédigé complet de chaque TD, à lire **après** avoir cherché l'exercice avec la fiche de rappels.
-Même numérotation que l'énoncé. Chaque étape renvoie au cours (« C6.5, point 6 »), précise le sens des égalités et
-convergences (p.s., L^p, en loi) et vérifie les hypothèses. Les outils absents du cours sont signalés « Hors cours ».
-Les énoncés douteux sont signalés par un encadré « Attention à l'énoncé » et un `% À VÉRIFIER` dans le source.
-Chaque corrigé a été relu par un relecteur indépendant, qui a refait les calculs.
+`corriges/` : corrigé complet de chaque TD, rédigé comme une copie de concours de classe préparatoire, à lire **après**
+avoir cherché l'exercice avec la fiche de rappels. Même numérotation que l'énoncé. Chaque réponse est une démonstration en
+phrases complètes : on annonce ce que l'on montre, on vérifie les hypothèses avant chaque théorème (cité par son nom et
+son numéro, « par le théorème de Lévy (C4.5) »), on précise le sens des égalités et convergences (p.s., L^p, en loi), on conclut,
+puis on encadre le résultat. Les calculs sont écrits une étape par ligne, et les étapes du raisonnement sont reliées
+par des connecteurs (or, donc, d'où…). Les outils absents du cours sont signalés « hors cours » ; les énoncés douteux font l'objet
+d'une courte « Remarque sur l'énoncé » et d'un `% À VÉRIFIER` dans le source.
+Le fond de chaque corrigé a été relu par un relecteur indépendant, qui a refait les calculs ; la réécriture en style copie
+qui a suivi n'a pas été relue à nouveau (les résultats encadrés ont été comparés à la version relue).
 
 | Corrigé | Pages | Points d'énoncé signalés |
 |---|---|---|
-| `corriges/TD1_corrige.tex` | 4 | ex. 1.3 : sens de 𝒯₁ × 𝒯₂ (pavés) ; ex. 4 : « baisse » = complémentaire de « hausse » |
-| `corriges/TD2_corrige.tex` | 5 | ex. 2 : processus de Poisson supposé ; application : conditionnement par {τ > 10} |
-| `corriges/TD3_corrige.tex` | 10 | ex. 10 : « erf » = f.d.r. de 𝒩(0,1) ; facteur K manquant en IV.2 (et dans les paramètres de V.2) |
-| `corriges/TD4_corrige.tex` | 6 | aucun ; ex. 3 : sens donné à « sachant {Y = y} » |
-| `corriges/TD5_corrige.tex` | 9 | ex. 3C : « {τ = i} indépendant de 𝓕ᵢ » rend τ déterministe ; preuve donnée pour tout τ borné |
-| `corriges/TD6_corrige.tex` | 6 | ex. 1 : indépendance des Zᵢ supposée ; ex. 2 : martingale seulement si p = ½, et P(X_T = 150) = 2/3 ≠ p (cas p ≠ ½ traité) |
+| `corriges/TD1_corrige.tex` | 6 | ex. 1.3 : sens de 𝒯₁ × 𝒯₂ (pavés) ; ex. 4 : « baisse » = complémentaire de « hausse » |
+| `corriges/TD2_corrige.tex` | 7 | ex. 2 : processus de Poisson supposé ; application : conditionnement par {τ > 10} |
+| `corriges/TD3_corrige.tex` | 16 | ex. 10 : « erf » = f.d.r. de 𝒩(0,1) ; facteur K manquant en IV.2 (et dans les paramètres de V.2) |
+| `corriges/TD4_corrige.tex` | 11 | aucun ; ex. 3 : sens donné à « sachant {Y = y} » |
+| `corriges/TD5_corrige.tex` | 14 | ex. 3C : « {τ = i} indépendant de 𝓕ᵢ » rend τ déterministe ; preuve donnée pour tout τ borné |
+| `corriges/TD6_corrige.tex` | 11 | ex. 1 : indépendance des Zᵢ supposée ; ex. 2 : martingale seulement si p = ½, et P(X_T = 150) = 2/3 ≠ p (cas p ≠ ½ traité) |
 
 ```sh
 cd fiches/corriges && latexmk -pdf *.tex && latexmk -c
