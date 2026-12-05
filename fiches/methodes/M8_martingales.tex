@@ -5,7 +5,9 @@
 \begin{document}
 \fiche{M8}{Fiche méthode : martingales et stopping times}{Martingales and stopping times: methods}
 
-\textit{Sources : slides, ch.~9 (Déf.~60--66, Thm~18--20) ; fiches C8 et C6 ; TD5 (ex.~1--8) et TD6 (ex.~1--3) et leurs corrigés.
+\textit{Sources : slides, ch.~9 (Déf.~60--66, Thm~18--20) ; fiches C8 et C6 ; TD5 (ex.~1--8) et TD6 (ex.~1--3) et leurs corrigés ;
+notes de cours sur les martingales : modèle de Wright--Fisher (Prop.~1.1--1.2), urne de Pólya (§1--6),
+notes manuscrites « Easy pb with Martingale » (urne, ex.~1) et « The monkey who writes » (ex.~2).
 Fiche méthode : on ne refait pas le cours (voir C8), on dit \emph{comment} traiter chaque type de question.
 Termes mathématiques en anglais ; le terme français des fiches de cours est donné entre parenthèses à la première occurrence.
 Renvois : « C8.10 » = fiche C8, énoncé n°10 ; « M8.4 » = cette fiche.}
@@ -101,7 +103,40 @@ C'est la méthode générale du « recentrage » : le terme retranché (\emph{co
 Exemples : $\lambda n$ pour Poisson, $n$ pour $S_n^2$ ($\E(S_{k}^2-S_{k-1}^2\mid\F_{k-1})=1$).
 \end{remarque}
 
-\subsection*{1.2 Submartingales, supermartingales}
+\subsection*{1.2 Modèles décrits par une loi conditionnelle (urnes, populations)}
+
+\begin{methodeN}{la loi de $X_{n+1}$ sachant $\F_n$ est donnée}\label{M8:loicond}
+Quand le modèle dit « sachant $\F_n$, la transition suit telle loi de paramètre $\F_n$-mesurable », l'espérance conditionnelle est
+\textbf{la moyenne de cette loi, évaluée au paramètre} :
+\begin{itemize}
+  \item tirage dans une urne : sachant $\F_n$, on tire une boule rouge avec probabilité $X_n=R_n/T_n$, donc
+  $\E(R_{n+1}\mid\F_n)=(R_n+1)X_n+R_n(1-X_n)=R_n+X_n$ ;
+  \item population : $K_{n+1}\mid\F_n\sim\mathcal B(N,X_n)$ donne $\E(K_{n+1}\mid\F_n)=NX_n$ et $\Var(K_{n+1}\mid\F_n)=NX_n(1-X_n)$.
+\end{itemize}
+Écrire l'indicatrice du tirage $\1_{\{\text{rouge au tirage }n+1\}}$, d'espérance conditionnelle $X_n$, puis utiliser la linéarité.
+L'integrability est gratuite pour une proportion : $0\le X_n\le1$.
+\end{methodeN}
+
+\begin{proposition}[martingales de proportion ; Pólya §1, Wright--Fisher 1.1--1.2]\label{M8:proportions}
+\begin{enumerate}
+  \item \textbf{Pólya's urn} (urne de Pólya). L'urne contient d'abord $r$ boules rouges et $b$ noires. À chaque tirage, on remet la boule tirée
+  avec une boule de la même couleur. Après $n$ tirages, il y a $T_n=r+b+n$ boules, dont $R_n$ rouges. Alors $X_n=R_n/T_n$ est une
+  martingale pour $\F_n=\sigma(\text{tirages }1,\dots,n)$ :
+  \[
+  \E(X_{n+1}\mid\F_n)=\frac{R_n+X_n}{T_n+1}=\frac{X_nT_n+X_n}{T_n+1}=X_n .
+  \]
+  \item \textbf{Wright--Fisher} (neutre). $X_n=K_n/N$ avec $K_{n+1}\mid\F_n\sim\mathcal B(N,X_n)$. Alors $(X_n)$ est une martingale et
+  \[
+  \Var(X_{n+1}\mid\F_n)=\frac{X_n(1-X_n)}N .
+  \]
+\end{enumerate}
+\end{proposition}
+\begin{remarque}[notes manuscrites, ex.~1]
+C'est le cas $r=b=1$ : $B_n$ est le nombre de noires tirées, il y a $B_n+1$ noires parmi $n+2$ boules, et $M_n=\frac{B_n+1}{n+2}$.
+Le calcul est le même : $\E(B_{n+1}\mid\F_n)=(B_n+1)M_n+B_n(1-M_n)=B_n+M_n$.
+\end{remarque}
+
+\subsection*{1.3 Submartingales, supermartingales}
 
 \begin{methodeN}{signe du drift}\label{M8:drift}
 Écrire $\E(X_{n+1}\mid\F_n)=X_n+D_n$ ; le \emph{drift} $D_n$ décide : $D_n\ge0$ p.s.\ $\Rightarrow$ submartingale ; $D_n\le0$ $\Rightarrow$ supermartingale ;
@@ -206,6 +241,26 @@ Pour la version trigonométrique, choisir $c$ pour que $\cos(\lambda S_\tau+c)$ 
 centrer en $\frac{b-a}2$), afin de la sortir de l'espérance.
 \end{methodeN}
 
+\begin{methodeN}{temps d'attente d'un mot : le casino de joueurs (notes manuscrites, ex.~2)}\label{M8:singe}
+Un singe tape des lettres i.i.d.\ uniformes sur $26$ touches ; $T$ est le premier instant où le mot « SURPRISE » ($8$ lettres) vient d'être tapé.
+\begin{enumerate}
+  \item \textbf{$\E(T)<\infty$ par blocs.} On découpe la frappe en blocs disjoints de $8$ lettres. Chaque bloc vaut « SURPRISE »
+  avec probabilité $p=26^{-8}$, indépendamment des autres. Le rang du premier bon bloc suit donc une loi géométrique de paramètre $p$, et
+  $T\le T'$, où $T'$ est l'instant de fin de ce bloc : $\E(T)\le\E(T')=8\times26^8$.
+  \item \textbf{Le jeu équitable.} Avant chaque frappe, un nouveau joueur arrive et mise $1$\,€ sur « S ». La banque paie $26$ fois la mise si
+  la lettre sort ; sinon le joueur perd sa mise et s'arrête. S'il gagne, il remise tout ($26$\,€) sur « U », et ainsi de suite le long du mot. Un joueur qui
+  va jusqu'au « E » repart avec $26^8$\,€. Chaque pari est équitable ($26\times\frac1{26}=1$), donc le gain cumulé de la banque est une martingale.
+  \item \textbf{Conclusion (hors notes, standard).} Le gain net des joueurs est $G_n=(\text{fortunes en cours})-n$, une martingale nulle en $0$.
+  Au plus $8$ joueurs sont actifs, chacun avec au plus $26^8$\,€, donc $|G_{n\wedge T}|\le8\times26^8+T\in L^1$ : on applique le schéma \ref{M8:ost}.
+  Au temps $T$, seuls restent en jeu les joueurs dont le début du mot coïncide avec la fin de ce qui a été tapé. « SURPRISE » n'a aucun
+  chevauchement (aucun suffixe propre n'est un préfixe), donc seul le joueur arrivé à $T-7$ a quelque chose : $G_T=26^8-T$, et
+  \[
+  \E(T)=26^8 .
+  \]
+  Pour un mot avec chevauchements, chaque suffixe propre qui est aussi un préfixe, de longueur $k$, ajoute $26^k$ (« ABRACADABRA » : $26^{11}+26^4+26$).
+\end{enumerate}
+\end{methodeN}
+
 \subsection*{3.1 Résultats à connaître sur la random walk (vérifiés numériquement)}
 
 $S$ random walk partant de $0$, pas $+1$ w.p.\ $p$ et $-1$ w.p.\ $q=1-p$ ; $a,b\in\N^*$ ; $\tau=\inf\{n\ge0,\ S_n\in\{-a,b\}\}$.
@@ -259,6 +314,56 @@ Une martingale bornée (ex.\ à valeurs dans $[0,1]$) converge p.s.\ et dans $L^
 Une suite à valeurs dans $\{0,1\}$ qui converge est stationnaire. Pour réfuter une indépendance, confronter à Borel--Cantelli 2 (C3.6).
 \end{methodeN}
 
+\begin{methodeN}{identifier la loi de la limite : trois voies}\label{M8:loi-limite}
+$X_n\to X_\infty$ p.s.\ (martingale bornée), donc aussi en loi.
+\begin{enumerate}
+  \item \textbf{Loi exacte de $X_n$}, souvent par récurrence sur $n$ (formule des probabilités totales sur le dernier tirage). On en déduit la
+  limite en loi, par la fonction de répartition (C4.6, pt~1) ou par la fonction caractéristique (Lévy, C4.5). Par unicité de la limite en loi,
+  c'est la loi de $X_\infty$.
+  \item \textbf{Moments.} $\E(X_\infty^k)=\lim_n\E(X_n^k)$ par DCT ($|X_n|\le1$). Pour une v.a.\ bornée, les moments déterminent la loi (hors cours).
+  On le voit en sommant la série $\varphi(t)=\sum_k\frac{(it)^k}{k!}\E(X_\infty^k)$, qui converge pour tout $t$ puisque $|X_\infty|\le1$.
+  \item \textbf{Variance conditionnelle et positivité} (méthode \ref{M8:conv}). Si $\E(X_n(1-X_n))\to0$, alors $X_\infty\in\{0,1\}$ p.s.
+  et $\PP(X_\infty=1)=\E(X_0)$.
+\end{enumerate}
+\end{methodeN}
+
+\begin{proposition}[limite de l'urne de Pólya ; notes Pólya §2--6, notes manuscrites ex.~1]\label{M8:polya}
+Avec les notations de \ref{M8:proportions}, soit $K_n=R_n-r$ le nombre de rouges tirées. Alors $K_n$ suit la loi bêta-binomiale :
+\[
+\PP(K_n=k)=\binom nk\frac{r^{(k)}\,b^{(n-k)}}{(r+b)^{(n)}},\qquad x^{(m)}=x(x+1)\cdots(x+m-1),
+\]
+\[
+\E(X_n)=\frac r{r+b},\qquad \Var(K_n)=\frac{nrb}{(r+b)^2}\cdot\frac{r+b+n}{r+b+1},\qquad \Var(X_n)=\frac{\Var(K_n)}{T_n^2}.
+\]
+$X_n\to X_\infty$ p.s.\ et dans $L^1$, avec $X_\infty\sim\mathrm{Beta}(r,b)$ et $\Var(X_\infty)=\frac{rb}{(r+b)^2(r+b+1)}$.
+\textbf{Cas $r=b=1$} : $\PP(B_n=k)=\frac1{n+1}$ pour $0\le k\le n$, et $X_\infty\sim\mathcal U([0,1])$.
+\end{proposition}
+\begin{idee}
+Cas $r=b=1$ (voie 1, par récurrence). Pour $0<j<n+1$,
+$\PP(B_{n+1}=j)=\frac1{n+1}\bigl(1-\frac{j+1}{n+2}\bigr)+\frac1{n+1}\cdot\frac j{n+2}=\frac1{n+2}$. Les bords $j=0$ et $j=n+1$ se traitent à part.
+Alors $M_n$ est uniforme sur $\{\frac1{n+2},\dots,\frac{n+1}{n+2}\}$, et sa fonction de répartition tend vers celle de $\mathcal U([0,1])$.
+Voie 2 : $\E(M_\infty^k)=\frac1{k+1}$, d'où $\varphi(t)=\sum_k\frac{(it)^k}{(k+1)!}=\frac{e^{it}-1}{it}=\int_0^1e^{itx}\dd x$.
+\end{idee}
+\begin{alerte}
+% À VÉRIFIER : coquilles des notes, vérifiées sur les PDF et numériquement
+\begin{itemize}
+  \item Notes manuscrites, ex.~1 : elles écrivent $1\le B_n\le n+1$, alors que $B_0=0$ (formule utilisée deux pages plus loin). La bonne borne
+  est $0\le B_n\le n$. La conclusion $0<M_n<1$ reste vraie.
+  \item Notes Pólya §5 : la formule $\E\bigl(K_n^{(m)}\bigr)=n^{(m)}\frac{r^{(m)}}{(r+b)^{(m)}}$ est fausse avec la factorielle montante
+  $x^{(m)}$ définie au §2. Elle est juste avec des factorielles \emph{décroissantes} pour $K_n$ et $n$ :
+  $\E\bigl(K_n(K_n-1)\cdots(K_n-m+1)\bigr)=n(n-1)\cdots(n-m+1)\,\frac{r^{(m)}}{(r+b)^{(m)}}$.
+\end{itemize}
+\end{alerte}
+
+\begin{horscours}[fixation dans Wright--Fisher]\label{M8:fixation}
+D'après \ref{M8:proportions}, $\E\bigl(X_{n+1}(1-X_{n+1})\mid\F_n\bigr)=X_n-\bigl(\Var(X_{n+1}\mid\F_n)+X_n^2\bigr)=\bigl(1-\frac1N\bigr)X_n(1-X_n)$.
+Donc $\E(X_n(1-X_n))=(1-\frac1N)^n\,x_0(1-x_0)\to0$. Par la voie 3, $X_\infty\in\{0,1\}$ : l'allèle disparaît ou envahit la population, et
+\[
+\PP(\text{fixation de l'allèle})=\PP(X_\infty=1)=x_0 .
+\]
+(Les notes traitent aussi la limite diffusion $\dd X_t=\sqrt{X_t(1-X_t)}\dd W_t$ par la formule d'Itô : c'est hors programme des TD.)
+\end{horscours}
+
 \section*{5. Doob's maximal inequalities (C8.5)}
 
 \begin{methodeN}{contrôler le maximum}\label{M8:max}
@@ -283,6 +388,8 @@ Non utilisé dans les TD.
   \item Jensen pour une submartingale avec $\Phi$ convexe \emph{non croissante} ; et Jensen va dans le sens $\Phi(\E(X\mid\G))\le\E(\Phi(X)\mid\G)$.
   \item « Martingale avant $T$ » (TD6 ex.~2) : la bonne formulation est que le stopped process $(X_{n\wedge T})$ est une martingale.
   L'énoncé du TD6 affirme $\PP(X_T=150)=p$ : c'est faux (voir l'alerte de la fiche TD6) ; la bonne valeur pour $p=\frac12$ est $\frac23$.
+  \item Pólya : la proportion $X_n$ est une martingale, \emph{pas} le nombre $R_n$ de boules rouges (submartingale, $\E(R_{n+1}\mid\F_n)=R_n+X_n$).
+  Et la limite est aléatoire (Beta), pas la constante $\frac r{r+b}$.
   \item Trigonometric martingale : vérifier $\cos\lambda\neq0$ et, pour la domination, $\cos(\cdot)>0$ sur la zone avant sortie (condition sur $\lambda$).
 \end{itemize}
 \end{piege}
@@ -311,7 +418,10 @@ $\E(X_\tau)$ avec $\tau$ non bornée & $n\wedge\tau$, $\tau<\infty$ p.s., domina
 Montrer $\tau<\infty$ p.s., moments de $\tau$ & borne uniforme sur $\E g(n\wedge\tau)$ + MCT (\ref{M8:fini}) & TD6 ex.~1.3, 1.6\\
 Probabilité de sortie, durée moyenne & bonne martingale (\ref{M8:choix}) ; résultats \ref{M8:sym}, \ref{M8:ruine} & TD6 ex.~2 ; C8.13\\
 Transformée de Laplace de $\tau$ & trigonometric martingale centrée (\ref{M8:laplace}) & TD6 ex.~1, 3\\
+Martingale dans une urne, une population & moyenne de la loi conditionnelle (\ref{M8:loicond}, \ref{M8:proportions}) & notes Pólya, Wright--Fisher\\
 Limite d'une martingale bornée & convergence p.s.\ + DCT sur les moments + positivité (\ref{M8:conv}) & TD5 ex.~4\\
+Loi de la limite & loi exacte par récurrence, moments, ou variance conditionnelle (\ref{M8:loi-limite}, \ref{M8:polya}, \ref{M8:fixation}) & notes ex.~1\\
+Temps moyen d'apparition d'un mot & casino de joueurs + schéma OST (\ref{M8:singe}) & notes ex.~2\\
 Contrôler $\sup_s|X_s|$ & Doob's inequalities (\ref{M8:max}) & C8.5\\\bottomrule
 \end{tabularx}
 
