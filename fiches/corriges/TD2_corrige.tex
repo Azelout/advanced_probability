@@ -2,171 +2,231 @@
 \input{../preambule.tex}
 
 % ---------- Macros locales au corrigé ----------------------------
-\newtcolorbox{resultat}[1][]{fichebox,colback=gray!6,colframe=black!65,title={Résultat},#1}
-\newcommand{\question}[1]{\par\medskip\noindent\textbf{#1}~}
-\newcommand{\HC}{\textbf{Hors cours :}~}
+\newtcolorbox{resultat}{enhanced,breakable,sharp corners,boxrule=0.5pt,colback=white,colframe=black,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1}\enspace\textit{#2}\par\smallskip}
 
 \begin{document}
 \fiche{TD2}{Corrigé -- Un peu de théorie de la mesure}{A bit of measure theory}
 
-\textit{Corrigé détaillé du TD2. Renvois : « C2.8 » = fiche C2, énoncé n°8. Fiches utilisées : \textbf{C1}, \textbf{C2},
-\textbf{C5}, \textbf{C9}. Toutes les égalités entre espérances ou intégrales de fonctions positives ont lieu dans $[0,+\infty]$.}
+\textit{Les renvois de la forme « C6.5, point 7 » désignent l'énoncé n°5 de la fiche de cours C6, item 7.}
 
 % =====================================================================
 \begin{exo}[Théorème de transfert pour $g\ge0$]
 
-\question{Énoncé.} $X:(\Omega,\Tc)\to(\R,\Bc(\R))$ est une variable aléatoire et $g:\R\to\R_+$ est mesurable.
-Montrer que $\E(g(X))=\int_\R g\dd\PP_X$.
+\question{1.}{Pour $X:(\Omega,\Tc)\to(\R,\Bc(\R))$ et $g:\R\to\R_+$ mesurable, montrer que $\E(g(X))=\int_\R g\dd\PP_X$.}
 
-L'énoncé ne nomme pas la probabilité : on note $\PP$ la probabilité sur $(\Omega,\Tc)$, $\E$ l'espérance associée
-($\E(Z)=\int_\Omega Z\dd\PP$ pour $Z\ge0$ mesurable) et $\PP_X(B)=\PP(X\in B)$, $B\in\Bc(\R)$, la loi de $X$ (C2.7).
+Notons $\PP$ la probabilité sur $(\Omega,\Tc)$, que l'énoncé ne nomme pas, et $\E$ l'espérance associée, définie par
+$\E(Z)=\int_\Omega Z\dd\PP$ pour toute variable $Z$ mesurable positive. Notons aussi $\PP_X$ la loi de $X$, c'est-à-dire la
+probabilité image définie par $\PP_X(B)=\PP(X\in B)$ pour $B\in\Bc(\R)$ (C2.7). Toutes les égalités entre intégrales de fonctions
+positives qui suivent ont lieu dans $[0,+\infty]$.
 
-\textbf{Rappels sur l'intégrale d'une fonction positive} (construction standard, le cours l'utilise sans la détailler ; \HC construction de
-l'intégrale de Lebesgue abstraite et théorème de convergence monotone de Beppo Levi). Soit $(E,\Ec,\mu)$ un espace mesuré (C2.1).
-\begin{itemize}
-  \item Une fonction \emph{étagée positive} est $s=\sum_{k=1}^n c_k\1_{B_k}$ avec $n\in\N^*$, $c_k\ge0$, $B_k\in\Ec$ ;
-  on pose $\int s\dd\mu=\sum_{k=1}^n c_k\,\mu(B_k)$ (la valeur ne dépend pas de l'écriture choisie, et cette intégrale est linéaire
-  à coefficients positifs).
-  \item Pour $f:E\to[0,+\infty]$ mesurable, $\int f\dd\mu=\sup\bigl\{\int s\dd\mu,\ s \text{ étagée},\ 0\le s\le f\bigr\}\in[0,+\infty]$.
-  \item \emph{Convergence monotone} : si $(f_n)$ sont mesurables positives et $f_n\uparrow f$ \emph{en tout point}, alors
-  $\int f_n\dd\mu\uparrow\int f\dd\mu$ dans $[0,+\infty]$.
-\end{itemize}
+On utilise la construction de l'intégrale d'une fonction positive et le théorème de convergence monotone, que l'on admet
+(hors cours : le cours utilise cette construction de l'intégrale de Lebesgue abstraite sans la détailler, ainsi que le théorème de
+Beppo Levi). Rappelons-les sur un espace mesuré $(E,\Ec,\mu)$ (C2.1).
 
-\question{Étape 0 : tout est bien défini.}
-\begin{itemize}
-  \item $g(X)=g\circ X$ est $\Tc$-mesurable : pour $B\in\Bc(\R_+)$, $(g\circ X)^{-1}(B)=X^{-1}\bigl(g^{-1}(B)\bigr)$ ; or
-  $g^{-1}(B)\in\Bc(\R)$ car $g$ est mesurable, puis $X^{-1}(g^{-1}(B))\in\Tc$ car $X$ est une v.a.\ (C1.7). Comme $g(X)\ge0$,
-  $\E(g(X))$ est bien défini dans $[0,+\infty]$.
-  \item $\PP_X$ est une probabilité sur $(\R,\Bc(\R))$ (C2.7) : $\PP_X(\R)=\PP(\Omega)=1$ et, si les $B_n\in\Bc(\R)$ sont deux à deux disjoints,
-  les $X^{-1}(B_n)$ le sont aussi et $X^{-1}(\bigsqcup_n B_n)=\bigsqcup_n X^{-1}(B_n)$, d'où
-  $\PP_X(\bigsqcup_n B_n)=\sum_n\PP(X^{-1}(B_n))=\sum_n\PP_X(B_n)$ par $\sigma$-additivité de $\PP$ (C1.10).
-  Donc $\int_\R g\dd\PP_X\in[0,+\infty]$ est bien défini.
-\end{itemize}
+On appelle fonction étagée positive toute fonction de la forme $s=\sum_{k=1}^n c_k\1_{B_k}$, avec $n\in\N^*$, $c_k\ge0$ et
+$B_k\in\Ec$. Son intégrale est
+\[\int s\dd\mu=\sum_{k=1}^n c_k\,\mu(B_k),\]
+valeur qui ne dépend pas de l'écriture choisie pour $s$. Pour $f:E\to[0,+\infty]$ mesurable, on pose ensuite
+\[\int f\dd\mu=\sup\Bigl\{\int s\dd\mu,\ s \text{ étagée},\ 0\le s\le f\Bigr\}\in[0,+\infty].\]
+Enfin, le théorème de convergence monotone affirme ceci : si $(f_n)_{n\ge1}$ est une suite croissante de fonctions mesurables
+positives qui converge \emph{en tout point} vers $f$, alors $\int f_n\dd\mu$ converge en croissant vers $\int f\dd\mu$ dans
+$[0,+\infty]$.
 
-\question{Étape 1 : indicatrices.} Soit $g=\1_B$ avec $B\in\Bc(\R)$. Pour tout $\omega$, $\1_B(X(\omega))=1\iff X(\omega)\in B$,
-donc $\1_B(X)=\1_{\{X\in B\}}$, indicatrice de l'événement $\{X\in B\}\in\Tc$. Ainsi
-\[\E(\1_B(X))=\E(\1_{\{X\in B\}})=\PP(X\in B)=\PP_X(B)=\int_\R\1_B\dd\PP_X,\]
-la première étant l'identité ponctuelle ci-dessus, la troisième la définition de $\PP_X$ (C2.7), la deuxième et la quatrième
-la définition de l'intégrale d'une indicatrice.
+Montrons d'abord que les deux membres de l'égalité sont bien définis. Commençons par la mesurabilité de $g(X)=g\circ X$.
+Soit $B\in\Bc(\R_+)$ ; on a $(g\circ X)^{-1}(B)=X^{-1}\bigl(g^{-1}(B)\bigr)$. Or $g^{-1}(B)\in\Bc(\R)$ car $g$ est mesurable.
+Donc $X^{-1}\bigl(g^{-1}(B)\bigr)\in\Tc$, puisque $X$ est une variable aléatoire (C1.7).
+Ainsi $g(X)$ est $\Tc$-mesurable. Comme de plus $g(X)\ge0$, l'espérance $\E(g(X))$ est bien définie dans $[0,+\infty]$.
 
-\question{Étape 2 : fonctions étagées positives.} Soit $g=\sum_{k=1}^n c_k\1_{B_k}$, $c_k\ge0$, $B_k\in\Bc(\R)$. Alors
-$g(X)=\sum_{k=1}^n c_k\1_{\{X\in B_k\}}$ est une fonction étagée positive sur $(\Omega,\Tc)$, et par définition de l'intégrale des
-fonctions étagées des deux côtés et l'étape~1 :
-\[\E(g(X))=\sum_{k=1}^n c_k\,\PP(X\in B_k)=\sum_{k=1}^n c_k\,\PP_X(B_k)=\int_\R g\dd\PP_X.\]
+Par ailleurs, $\PP_X$ est une probabilité sur $(\R,\Bc(\R))$ (C2.7). En effet, $\PP_X(\R)=\PP(\Omega)=1$.
+De plus, soit $(B_n)_{n\ge1}$ une suite de boréliens deux à deux disjoints. Les événements $X^{-1}(B_n)$ sont alors deux à deux
+disjoints, et $X^{-1}\bigl(\bigsqcup_n B_n\bigr)=\bigsqcup_n X^{-1}(B_n)$. Donc la $\sigma$-additivité de $\PP$ (C1.10) donne
+\[\PP_X\Bigl(\bigsqcup_n B_n\Bigr)=\sum_n\PP\bigl(X^{-1}(B_n)\bigr)=\sum_n\PP_X(B_n).\]
+La fonction $g$ étant mesurable positive, l'intégrale $\int_\R g\dd\PP_X$ est donc bien définie dans $[0,+\infty]$.
 
-\question{Étape 3 : approximation de $g\ge0$ mesurable par des fonctions étagées.} Pour $n\ge1$ on pose
+Traitons le cas où $g$ est une indicatrice. Soit $B\in\Bc(\R)$ et $g=\1_B$. Pour tout $\omega\in\Omega$, on a $\1_B(X(\omega))=1$ si
+et seulement si $X(\omega)\in B$. Donc $\1_B(X)=\1_{\{X\in B\}}$, indicatrice de l'événement $\{X\in B\}\in\Tc$. Par conséquent
+\begin{align*}
+\E\bigl(\1_B(X)\bigr)&=\E\bigl(\1_{\{X\in B\}}\bigr) &&\text{(identité ponctuelle ci-dessus)}\\
+&=\PP(X\in B) &&\text{(intégrale d'une indicatrice sur $\Omega$)}\\
+&=\PP_X(B) &&\text{(définition de $\PP_X$, C2.7)}\\
+&=\int_\R\1_B\dd\PP_X &&\text{(intégrale d'une indicatrice sur $\R$).}
+\end{align*}
+
+Passons aux fonctions étagées positives. Soit $g=\sum_{k=1}^n c_k\1_{B_k}$ avec $n\in\N^*$, $c_k\ge0$ et $B_k\in\Bc(\R)$. Alors
+\[g(X)=\sum_{k=1}^n c_k\1_{B_k}(X)=\sum_{k=1}^n c_k\1_{\{X\in B_k\}}\]
+est une fonction étagée positive sur $(\Omega,\Tc)$. D'où
+\begin{align*}
+\E(g(X))&=\sum_{k=1}^n c_k\,\PP(X\in B_k) &&\text{(intégrale d'une fonction étagée sur $\Omega$)}\\
+&=\sum_{k=1}^n c_k\,\PP_X(B_k) &&\text{(cas des indicatrices)}\\
+&=\int_\R g\dd\PP_X &&\text{(intégrale d'une fonction étagée sur $\R$).}
+\end{align*}
+
+Soit maintenant $g:\R\to\R_+$ mesurable quelconque. Construisons une suite croissante de fonctions étagées positives qui converge
+vers $g$ en tout point. Pour $n\ge1$, posons
 \[g_n=\sum_{k=0}^{n2^n-1}\frac{k}{2^n}\,\1_{g^{-1}\left([k2^{-n},(k+1)2^{-n}[\right)}+n\,\1_{g^{-1}([n,+\infty[)}
 \;=\;\min\Bigl(n,\ 2^{-n}\bigl\lfloor 2^n g\bigr\rfloor\Bigr).\]
-\begin{itemize}
-  \item \emph{$g_n$ est étagée positive} : ensemble fini de valeurs $\ge0$, et chaque ensemble $g^{-1}(I)$, $I$ intervalle, est borélien
-  car $g$ est mesurable.
-  \item \emph{$(g_n)$ est croissante} : pour $a\ge0$, $\lfloor 2^{n+1}a\rfloor\ge 2\lfloor 2^n a\rfloor$ (car $2\lfloor 2^na\rfloor$ est un entier
-  $\le 2^{n+1}a$), donc $2^{-(n+1)}\lfloor 2^{n+1}a\rfloor\ge 2^{-n}\lfloor 2^na\rfloor$ ; comme de plus $n+1\ge n$, le minimum croît :
-  $g_{n+1}\ge g_n$.
-  \item \emph{$g_n\to g$ en tout point} : fixons $x\in\R$ ; $g(x)<+\infty$ (car $g$ est à valeurs dans $\R_+$). Pour $n\ge g(x)$,
-  $g_n(x)=2^{-n}\lfloor 2^ng(x)\rfloor\in\,]g(x)-2^{-n},g(x)]$, donc $g_n(x)\to g(x)$.
-\end{itemize}
+La fonction $g_n$ est étagée positive. En effet, elle prend un nombre fini de valeurs, toutes positives. De plus, chacun des
+ensembles $g^{-1}\bigl([k2^{-n},(k+1)2^{-n}[\bigr)$ et $g^{-1}([n,+\infty[)$ est un borélien, puisque $g$ est mesurable et que les
+intervalles sont des boréliens.
 
-\question{Étape 4 : passage à la limite.} Pour tout $\omega\in\Omega$, $g_n(X(\omega))\uparrow g(X(\omega))$ (étape 3 en $x=X(\omega)$),
-les $g_n(X)$ étant étagées positives sur $\Omega$. Par convergence monotone (\HC Beppo Levi), appliquée deux fois :
-\begin{itemize}
-  \item sur $(\Omega,\Tc,\PP)$ : $\E(g_n(X))\uparrow\E(g(X))$ ;
-  \item sur $(\R,\Bc(\R),\PP_X)$ : $\int_\R g_n\dd\PP_X\uparrow\int_\R g\dd\PP_X$.
-\end{itemize}
-Par l'étape 2, les deux suites sont \emph{égales} terme à terme ; leurs limites (dans $[0,+\infty]$) sont donc égales.
+Montrons que la suite $(g_n)_{n\ge1}$ est croissante. Soit $a\ge0$. L'entier $2\lfloor 2^na\rfloor$ est inférieur ou égal à
+$2^{n+1}a$, donc à la partie entière de ce réel. D'où
+\[\lfloor 2^{n+1}a\rfloor\ge 2\lfloor 2^na\rfloor,\qquad\text{puis}\qquad 2^{-(n+1)}\lfloor 2^{n+1}a\rfloor\ge 2^{-n}\lfloor 2^na\rfloor.\]
+Comme de plus $n+1\ge n$, on obtient, en prenant $a=g(x)$ pour $x\in\R$, l'inégalité $g_{n+1}(x)\ge g_n(x)$.
+
+Enfin, $(g_n)$ converge vers $g$ en tout point. Soit en effet $x\in\R$ ; le réel $g(x)$ est fini puisque $g$ est à valeurs
+dans $\R_+$. Pour tout entier $n\ge g(x)$, on a $2^{-n}\lfloor 2^ng(x)\rfloor\le g(x)\le n$, donc $g_n(x)=2^{-n}\lfloor 2^ng(x)\rfloor$.
+Or l'encadrement
+\[2^ng(x)-1<\lfloor 2^ng(x)\rfloor\le 2^ng(x)\]
+donne alors
+\[g(x)-2^{-n}<g_n(x)\le g(x).\]
+Il s'ensuit que $g_n(x)\to g(x)$ quand $n\to+\infty$.
+
+Passons à la limite. Soit $\omega\in\Omega$ ; en appliquant ce qui précède au point $x=X(\omega)$, la suite
+$\bigl(g_n(X(\omega))\bigr)_n$ croît vers $g(X(\omega))$. Or les fonctions $g_n(X)$ sont étagées positives sur $(\Omega,\Tc)$
+(cas étagé), donc mesurables positives. Le théorème de convergence monotone, appliqué sur $(\Omega,\Tc,\PP)$, donne donc
+\[\E(g_n(X))\uparrow\E(g(X)).\]
+De même, les $g_n$ sont mesurables positives sur $\R$ et croissent en tout point vers $g$. Le même théorème, appliqué sur
+$(\R,\Bc(\R),\PP_X)$, donne
+\[\int_\R g_n\dd\PP_X\uparrow\int_\R g\dd\PP_X.\]
+Mais, d'après le cas étagé, $\E(g_n(X))=\int_\R g_n\dd\PP_X$ pour tout $n\ge1$. Les deux suites sont donc égales terme à terme,
+d'où l'égalité de leurs limites dans $[0,+\infty]$. On a ainsi établi l'égalité demandée pour toute fonction $g$ mesurable positive.
 
 \begin{resultat}
 Pour toute $g:\R\to\R_+$ mesurable, $\displaystyle\E(g(X))=\int_\Omega g(X(\omega))\,\PP(\dd\omega)=\int_\R g(x)\,\PP_X(\dd x)$,
 égalité dans $[0,+\infty]$ (les deux membres peuvent valoir $+\infty$). C'est le théorème de transfert C2.8 pour $g\ge0$.
 \end{resultat}
-
-\begin{remarque}
-Si $g$ est de signe quelconque avec $\E(|g(X)|)=\int|g|\dd\PP_X<\infty$ (même identité appliquée à $|g|\ge0$), on applique le résultat à
-$g^+$ et $g^-$ et on soustrait (termes finis) : on obtient C2.8 en général. Si de plus $\PP_X$ a une densité, on retrouve C2.9 :
-$\E(g(X))=\int g(x)f_X(x)\dd x$ (pour $g=\1_B$ c'est la définition C2.7, puis même procédé).
-\end{remarque}
 \end{exo}
 
 % =====================================================================
 \begin{exo}[Poisson $\to$ exponentielle ; catastrophes aériennes]
 
-\question{Énoncé.} $Y_t$ est le nombre d'événements sur un intervalle de temps de longueur $t$ (en années), avec $Y_t\sim\Poi(\lambda t)$,
-$\lambda>0$. Montrer que la durée $T$ séparant deux événements consécutifs suit $\Expo(\lambda)$.
+\question{1.}{Si $Y_t\sim\Poi(\lambda t)$, montrer que la durée $T$ entre deux événements consécutifs suit $\Expo(\lambda)$.}
 
-\begin{alerte}
 % À VÉRIFIER : hypothèse de l'énoncé insuffisante telle quelle ; on se place dans le cadre du processus de Poisson (C9.4).
-L'hypothèse « $Y_t\sim\Poi(\lambda t)$ » ne porte que sur la loi du nombre d'événements dans \emph{un} intervalle de longueur $t$. Les lois
-marginales seules ne déterminent pas la loi du processus (fiche C9, encadré « Liens ») : pour parler de l'écart entre deux événements
-consécutifs, il faut savoir que le comptage sur un intervalle de longueur $t$ \emph{commençant à un événement} suit encore
-$\Poi(\lambda t)$, et ne dépend pas du passé. On fait donc l'hypothèse (implicite dans l'énoncé, et c'est le cadre du cours) que les
-instants des événements forment un \textbf{processus de Poisson d'intensité $\lambda$} (C9.4) : $N_t$ = nombre d'événements dans $]0,t]$,
-accroissements indépendants et stationnaires, $N_{s+t}-N_s\sim\Poi(\lambda t)$ ; $Y_t$ désigne l'un quelconque de ces accroissements.
-\end{alerte}
+\emph{Remarque sur l'énoncé.} L'hypothèse « $Y_t\sim\Poi(\lambda t)$ » ne porte que sur la loi du nombre d'événements dans
+\emph{un} intervalle de longueur $t$. Or ces lois marginales ne déterminent pas la loi du processus.
 
-\textbf{Notations} (C9.1, C9.2) : $0<T_1<T_2<\dots$ instants des événements, $T_0=0$, $\tau_n=T_n-T_{n-1}$ ; la durée entre deux
-événements consécutifs est $T=\tau_{n+1}=T_{n+1}-T_n$ pour un $n\ge1$.
+Mais pour parler de la durée entre deux événements consécutifs, il faut savoir que le nombre d'événements dans un intervalle
+de longueur $t$ \emph{commençant à un événement} suit encore $\Poi(\lambda t)$ et ne dépend pas du passé. On retient donc
+l'interprétation, implicite dans l'énoncé et qui est le cadre du cours, selon laquelle les instants des événements forment un
+processus de Poisson d'intensité $\lambda$ (C9.4). Ainsi, en notant $N_t$ le nombre d'événements dans $]0,t]$, le processus
+$(N_t)_{t\ge0}$ est à accroissements indépendants et stationnaires, avec $N_{s+t}-N_s\sim\Poi(\lambda t)$ pour $s,t\ge0$, et
+$Y_t$ désigne l'un quelconque de ces accroissements.
 
-\question{Idée en une ligne.} « $T>t$ » signifie « aucun événement pendant une durée $t$ après un événement », i.e.\ $\{Y_t=0\}$, d'où
-$\PP(T>t)=e^{-\lambda t}$. Justifions-le rigoureusement en deux temps.
+Notons (C9.1, C9.2) $0<T_1<T_2<\cdots$ les instants successifs des événements, $T_0=0$, $\tau_n=T_n-T_{n-1}$ pour $n\ge1$, et
+$\Ff^N=(\F^N_t)_{t\ge0}$ la filtration naturelle de $N$. La durée entre deux événements consécutifs est alors
+$T=\tau_{n+1}=T_{n+1}-T_n$ pour un entier $n\ge1$.
 
-\question{(a) Premier événement : $T_1\sim\Expo(\lambda)$.}
-Soit $t\ge0$. Par C9.3 avec $n=1$, $\{N_t\ge1\}=\{T_1\le t\}$, donc par passage au complémentaire $\{T_1>t\}=\{N_t=0\}$ ($N_t$ est à valeurs
-dans $\N$). Comme $N_t\sim\Poi(\lambda t)$ (C9.4, point 4 ; masse en $0$ donnée par C2.11) :
-\[\PP(T_1>t)=\PP(N_t=0)=e^{-\lambda t}\frac{(\lambda t)^0}{0!}=e^{-\lambda t}.\]
-Pour $t<0$, $\PP(T_1>t)=1$ car $T_1>0$. La fonction de répartition de $T_1$ est donc
-$F_{T_1}(t)=(1-e^{-\lambda t})\1_{t\ge0}=\int_{-\infty}^t\lambda e^{-\lambda u}\1_{u>0}\dd u$, qui est celle de $\Expo(\lambda)$ (C2.11).
-Une fonction de répartition caractérisant la loi (\HC unicité d'une probabilité sur $\Bc(\R)$ connue sur les demi-droites
-$]-\infty,t]$, qui forment un $\pi$-système engendrant $\Bc(\R)$), on obtient $T_1\sim\Expo(\lambda)$ : c'est C9.6.
+Montrons d'abord que l'instant du premier événement $T_1$ suit la loi $\Expo(\lambda)$. Nous en déduirons ensuite, grâce à la
+propriété de Markov forte, que $\tau_{n+1}$ suit la même loi.
 
-\question{(b) Écart entre deux événements consécutifs : $\tau_{n+1}\sim\Expo(\lambda)$, $n\ge1$.}
-\begin{itemize}
-  \item \emph{$T_n$ est un temps d'arrêt fini p.s.} : $\{T_n\le t\}=\{N_t\ge n\}\in\F^N_t$ pour tout $t$ (C9.3). De plus
-  $\PP(T_n\le t)=\PP(N_t\ge n)=1-e^{-\lambda t}\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}\xrightarrow[t\to+\infty]{}1$, et
-  $\{T_n\le m\}\uparrow\{T_n<\infty\}$ quand $m\uparrow\infty$, donc $\PP(T_n<\infty)=1$ par continuité monotone (C1.11, point 4).
-  \item \emph{Propriété de Markov forte} (C9.7, avec $S=T_n$) : $N^{T_n}_t=N_{T_n+t}-N_{T_n}$ est un processus de Poisson d'intensité
-  $\lambda$, indépendant de $\F^N_{T_n}$. Sa première arrivée est $T_{N_{T_n}+1}-T_n=T_{n+1}-T_n=\tau_{n+1}$ (car $N_{T_n}=n$).
-  \item Par (a) appliqué au processus de Poisson $N^{T_n}$ : $\PP(\tau_{n+1}>t)=\PP(N^{T_n}_t=0)=e^{-\lambda t}$, donc
-  $\tau_{n+1}\sim\Expo(\lambda)$.
-\end{itemize}
-On retrouve C9.9 : les $(\tau_n)_{n\ge1}$ sont i.i.d.\ de loi $\Expo(\lambda)$, l'indépendance venant de
-$\tau_{n+1}\indep\F^N_{T_n}$ (C9.7), $(\tau_1,\dots,\tau_n)$ étant $\F^N_{T_n}$-mesurable. Le point (b) formalise exactement
-« $\PP(T>t)=\PP(\text{aucun événement dans une fenêtre de longueur $t$ ouverte à un événement})=\PP(Y_t=0)$ ».
+\emph{Loi de $T_1$.} Soit $t\ge0$. D'après le dictionnaire entre $N$ et $T$ (C9.3) avec $n=1$, on a $\{N_t\ge1\}=\{T_1\le t\}$.
+En passant au complémentaire, et puisque $N_t$ est à valeurs dans $\N$, on obtient $\{T_1>t\}=\{N_t=0\}$.
+Or $N_t\sim\Poi(\lambda t)$ (C9.4, point 4). Donc, d'après l'expression de la loi de Poisson (C2.11),
+\begin{align*}
+\PP(T_1>t)&=\PP(N_t=0)\\
+&=e^{-\lambda t}\frac{(\lambda t)^0}{0!}\\
+&=e^{-\lambda t}.
+\end{align*}
+Pour $t<0$, en revanche, on a $\PP(T_1>t)=1$ car $T_1>0$. La fonction de répartition de $T_1$ est donc
+\[F_{T_1}(t)=(1-e^{-\lambda t})\1_{t\ge0}=\int_{-\infty}^t\lambda e^{-\lambda u}\1_{u>0}\dd u,\qquad t\in\R,\]
+qui est celle de la loi $\Expo(\lambda)$ (C2.11).
+
+On utilise alors le résultat classique suivant, que l'on admet (hors cours) : la fonction de répartition caractérise la loi.
+En effet, une probabilité sur $\Bc(\R)$ est déterminée par ses valeurs sur les demi-droites $]-\infty,t]$, qui forment un
+$\pi$-système engendrant $\Bc(\R)$. Par conséquent $T_1\sim\Expo(\lambda)$, ce qui est l'énoncé C9.6.
+Ce raisonnement vaut pour tout processus de Poisson d'intensité $\lambda$.
+
+\emph{Loi de $\tau_{n+1}$.} Fixons $n\ge1$ et montrons d'abord que $T_n$ est un $\Ff^N$-temps d'arrêt fini presque sûrement.
+
+Pour tout $t\ge0$, on a $\{T_n\le t\}=\{N_t\ge n\}$ (C9.3). Or cet événement appartient à $\F^N_t$, puisque $N_t$ est
+$\F^N_t$-mesurable. Donc $T_n$ est un temps d'arrêt.
+
+De plus, pour tout entier $m\ge1$,
+\begin{align*}
+\PP(T_n\le m)&=\PP(N_m\ge n)\\
+&=1-e^{-\lambda m}\sum_{k=0}^{n-1}\frac{(\lambda m)^k}{k!}\\
+&\xrightarrow[m\to+\infty]{}1,
+\end{align*}
+car chacun des $n$ termes $e^{-\lambda m}(\lambda m)^k$ tend vers $0$ par croissances comparées.
+Or les événements $\{T_n\le m\}$ croissent vers $\{T_n<\infty\}$ quand $m\to+\infty$. Par continuité monotone
+(C1.11, point 4), il s'ensuit que
+\[\PP(T_n<\infty)=\lim_m\PP(T_n\le m)=1.\]
+
+Les hypothèses de la propriété de Markov forte (C9.7) sont donc satisfaites pour $S=T_n$. Ainsi le processus
+$N^{T_n}_t=N_{T_n+t}-N_{T_n}$, $t\ge0$, est un processus de Poisson d'intensité $\lambda$, indépendant de $\F^N_{T_n}$, dont les
+instants d'arrivée sont les $T_{N_{T_n}+k}-T_n$, $k\ge1$.
+
+Or, sur l'événement $\{T_n<\infty\}$, de probabilité $1$, on a $N_{T_n}=n$. En effet, d'après C9.3 appliqué au point
+$t=T_n(\omega)$, $\{N_t=n\}=\{T_n\le t<T_{n+1}\}$, et l'on a bien $T_n(\omega)\le T_n(\omega)<T_{n+1}(\omega)$.
+La première arrivée de $N^{T_n}$ est donc $T_{n+1}-T_n=\tau_{n+1}$.
+
+Appliquons alors au processus de Poisson $N^{T_n}$ le résultat obtenu pour la première arrivée. Pour tout $t\ge0$, il vient
+\[\PP(\tau_{n+1}>t)=\PP(N^{T_n}_t=0)=e^{-\lambda t},\]
+c'est-à-dire $\tau_{n+1}\sim\Expo(\lambda)$.
+
+Ainsi, quel que soit $n\ge1$, la durée $T=\tau_{n+1}$ entre deux événements consécutifs suit la loi $\Expo(\lambda)$, dont la moyenne
+vaut $1/\lambda$ d'après le tableau des lois usuelles (C2.11).
 
 \begin{resultat}
 $\PP(T>t)=e^{-\lambda t}$ pour $t\ge0$ : \quad $T\sim\Expo(\lambda)$, de moyenne $\E(T)=1/\lambda$ (C2.11).
 \end{resultat}
 
-\question{Application.} Nombre de catastrophes aériennes en $t$ années $\sim\Poi(0{,}2\,t)$ : $\lambda=0{,}2$ par an, d'où
-$\Expo(0{,}2)$ pour les écarts (durée moyenne entre deux crashs : $1/\lambda=5$ ans). On est le 1\textsuperscript{er} janvier 2018 ;
-l'unité de temps est l'année (on ignore les années bissextiles : 2018 $\to$ 2019 compte pour $1$ an, 2008 $\to$ 2019 pour $11$ ans).
-Notons $T_n$ l'instant du dernier crash ($n$ fixé, $T_n$ temps d'arrêt) et $\tau=\tau_{n+1}$ ; d'après (b), $\tau\sim\Expo(0{,}2)$ et
-$\tau$ est indépendant de $\F^N_{T_n}$ ; le résultat ci-dessous ne dépend pas de $n$. (Attention : sans ce conditionnement, l'intervalle
-qui contient la date d'aujourd'hui n'est \emph{pas} exponentiel, cf.\ le piège « paradoxe de l'autobus » de la fiche C9.)
+\question{2.}{Application : crashs en $t$ années $\sim\Poi(0{,}2\,t)$ ; comparer $\PP(\text{prochain crash après le 01/01/2019})$ selon
+que le dernier date du 01/01/2018 ou du 01/01/2008.}
 
-\begin{alerte}
 % À VÉRIFIER : interprétation du conditionnement « knowing that the last occurred on ... ».
-« Sachant que le dernier crash a eu lieu le 1\textsuperscript{er} janvier 2008 » contient deux informations : la date exacte du dernier crash
-(événement de probabilité nulle pour une loi à densité, inutilisable avec C1.12) et le fait qu'\emph{aucun} crash n'a eu lieu depuis,
-i.e.\ $\{\tau>10\}$. La date exacte n'apporte rien : $\tau$ est indépendant de $\F^N_{T_n}$ (C9.7). On conditionne donc par $\{\tau>10\}$,
-comme le fait la fiche de rappels.
-\end{alerte}
+\emph{Remarque sur l'énoncé.} « Sachant que le dernier crash a eu lieu le 1\textsuperscript{er} janvier 2008 » contient deux
+informations. D'une part, la date exacte du dernier crash : c'est un événement de probabilité nulle pour une loi à densité, qui ne
+peut donc pas servir de conditionnement au sens de C1.12. D'autre part, le fait qu'\emph{aucun} crash n'a eu lieu depuis.
 
-\begin{itemize}
-  \item \textbf{Cas 1} (dernier crash le 01/01/2018, i.e.\ aujourd'hui). « Le prochain crash a lieu après le 01/01/2019 » $=\{\tau>1\}$.
-  Comme $\tau$ est indépendant du passé (C9.7), le conditionnement par le passé ne change rien :
-  \[p_1=\PP(\tau>1)=e^{-0{,}2\times1}=e^{-0{,}2}.\]
-  \item \textbf{Cas 2} (dernier crash le 01/01/2008, aucun depuis). L'événement cherché est $\{\tau>11\}$, sachant $\{\tau>10\}$, avec
-  $\PP(\tau>10)=e^{-2}>0$. Comme $\{\tau>11\}\subset\{\tau>10\}$, par C1.12 :
-  \[p_2=\PP(\tau>11\mid\tau>10)=\frac{\PP(\{\tau>11\}\cap\{\tau>10\})}{\PP(\tau>10)}=\frac{\PP(\tau>11)}{\PP(\tau>10)}
-  =\frac{e^{-0{,}2\times11}}{e^{-0{,}2\times10}}=e^{-0{,}2}.\]
-  C'est l'\emph{absence de mémoire} de la loi exponentielle (C2.11, C9.12) : $\PP(\tau>s+t\mid\tau>s)=\PP(\tau>t)$ avec $s=10$, $t=1$.
-\end{itemize}
-Autre lecture (plus directe) : par C9.6, l'attente résiduelle après la date $s$ = aujourd'hui, $T_{N_s+1}-s$, suit $\Expo(\lambda)$ et,
-par C9.7 avec le temps d'arrêt constant $S=s$, elle est indépendante de tout le passé $\F^N_s$ : quelle que soit la date du dernier
-crash, la probabilité de n'avoir aucun crash dans l'année qui vient vaut $e^{-0{,}2}$.
+Or on verra ci-dessous, par la propriété de Markov forte (C9.7), que la date exacte du dernier crash n'apporte aucune information
+sur la durée qui le sépare du suivant. On retient donc l'interprétation suivante : on conditionne par l'événement « aucun crash
+n'a eu lieu dans les dix années qui ont suivi le dernier crash ».
 
-Calcul numérique (awk) : $e^{-0{,}2}=0{,}818731\ldots$, $e^{-2}=0{,}135335\ldots$, $e^{-2{,}2}=0{,}110803\ldots$, et le quotient redonne
-$0{,}818731\ldots$
+Dans le cadre de la question 1, les crashs forment un processus de Poisson d'intensité $\lambda=0{,}2$ par an. On est le
+1\textsuperscript{er} janvier 2018 et l'on prend l'année pour unité de temps, en ignorant les années bissextiles. Ainsi, du
+01/01/2018 au 01/01/2019 s'écoule $1$ an, et du 01/01/2008 au 01/01/2019 s'écoulent $11$ ans.
+
+Notons $T_n$ l'instant du dernier crash ($n$ fixé) et $\tau=\tau_{n+1}=T_{n+1}-T_n$ la durée qui le sépare du crash suivant.
+D'après la question 1, $T_n$ est un temps d'arrêt fini presque sûrement et $\tau\sim\Expo(0{,}2)$. De plus, $\tau$ est
+indépendant de $\F^N_{T_n}$ (C9.7). Les calculs ci-dessous ne dépendent donc pas de $n$.
+
+Notons enfin $A\in\F^N_{T_n}$, avec $\PP(A)>0$, un événement décrivant l'information disponible sur la période antérieure au
+dernier crash. Par indépendance, on a
+\[\PP(\{\tau\in I\}\cap A)=\PP(\tau\in I)\,\PP(A)\qquad\text{pour tout intervalle } I.\]
+
+\emph{Premier cas : le dernier crash a eu lieu le 01/01/2018.} L'événement « le prochain crash a lieu après le 01/01/2019 » est
+$\{\tau>1\}$. Par définition de la probabilité conditionnelle (C1.12), puis par indépendance de $\tau$ et de $A$,
+\begin{align*}
+p_1=\PP(\tau>1\mid A)&=\frac{\PP(\{\tau>1\}\cap A)}{\PP(A)} &&\text{(définition)}\\
+&=\frac{\PP(\tau>1)\,\PP(A)}{\PP(A)} &&\text{(indépendance)}\\
+&=\PP(\tau>1)\\
+&=e^{-0{,}2\times1}=e^{-0{,}2}.
+\end{align*}
+
+\emph{Second cas : le dernier crash a eu lieu le 01/01/2008.} Avec l'interprétation retenue, on conditionne par l'événement
+$A\cap\{\tau>10\}$. Sa probabilité vaut $\PP(A)\,\PP(\tau>10)=\PP(A)\,e^{-2}$, qui est strictement positive ; C1.12
+s'applique donc.
+
+L'événement cherché est $\{\tau>11\}$. Or il est inclus dans $\{\tau>10\}$, d'où
+\[\{\tau>11\}\cap\{\tau>10\}\cap A=\{\tau>11\}\cap A.\]
+Par conséquent
+\begin{align*}
+p_2=\PP\bigl(\tau>11\mid A\cap\{\tau>10\}\bigr)&=\frac{\PP(\{\tau>11\}\cap A)}{\PP(\{\tau>10\}\cap A)}\\
+&=\frac{\PP(\tau>11)\,\PP(A)}{\PP(\tau>10)\,\PP(A)} &&\text{(indépendance de $\tau$ et de $A$)}\\
+&=\frac{e^{-0{,}2\times11}}{e^{-0{,}2\times10}}\\
+&=e^{-0{,}2}.
+\end{align*}
+On reconnaît l'absence de mémoire de la loi exponentielle (C2.11, C9.12) : $\PP(\tau>s+t\mid\tau>s)=\PP(\tau>t)$, ici avec
+$s=10$ et $t=1$.
+
+Par conséquent $p_1=p_2=e^{-0{,}2}\approx0{,}819$ : les deux probabilités sont égales.
+
+Enfin, une probabilité conditionnelle est une probabilité (C1.13, hors cours). La probabilité conditionnelle d'au moins un crash
+en 2018, qui est celle de l'événement complémentaire, vaut donc dans les deux cas $1-e^{-0{,}2}\approx0{,}181$.
 
 \begin{resultat}
 $p_1=p_2=e^{-0{,}2}\approx 0{,}819$. Les deux probabilités sont \textbf{égales} : un crash n'est pas « en retard » parce que le précédent
@@ -177,25 +237,51 @@ est ancien (absence de mémoire). La probabilité d'au moins un crash en 2018 va
 % =====================================================================
 \begin{exo}[Loi log-normale]
 
-$Y=e^X$ avec $X\sim\Nc(m,\sigma^2)$, $\sigma\ne0$. Par C5.1 (cas non dégénéré, $\sigma^2>0$), $X$ a pour densité
-$f_{m,\sigma^2}(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-m)^2}{2\sigma^2}}$ par rapport à la mesure de Lebesgue.
-On note que seul $\sigma^2$ intervient (l'énoncé autorise $\sigma<0$) : on écrit donc $\sqrt{2\pi\sigma^2}=|\sigma|\sqrt{2\pi}$.
-$Y$ est une v.a.\ réelle car $\exp$ est continue donc borélienne (même argument qu'à l'étape 0 de l'exercice 1), et $Y>0$.
+Soit $X\sim\Nc(m,\sigma^2)$ avec $\sigma\ne0$, et $Y=e^X$. Comme $\sigma^2>0$, on est dans le cas non dégénéré de la définition
+des lois gaussiennes (C5.1). Ainsi $X$ a pour densité, par rapport à la mesure de Lebesgue,
+\[f_{m,\sigma^2}(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-m)^2}{2\sigma^2}}.\]
+Seul $\sigma^2$ intervient. Mais l'énoncé autorise $\sigma<0$ : on écrira donc $\sqrt{2\pi\sigma^2}=|\sigma|\sqrt{2\pi}$.
 
-\question{1. Loi de $Y$.} Méthode de la fonction muette (encadré Méthode de la fiche C2). Soit $h:\R\to\R_+$ mesurable.
-Par transfert (C2.8, C2.9) appliqué à $g=h\circ\exp\ge0$ mesurable :
+Enfin, la fonction $\exp$ étant continue, donc borélienne, $Y=\exp\circ X$ est une variable aléatoire réelle (par le même argument
+de composition qu'au début de l'exercice 1), et $Y>0$.
+
+\question{1.}{Déterminer la loi de $Y$.}
+
+Déterminons une densité de $Y$ par la méthode de la fonction muette : calculons $\E(h(Y))$ pour toute fonction $h:\R\to\R_+$
+mesurable, et mettons-la sous la forme $\int_\R h(y)f_Y(y)\dd y$.
+
+Soit donc $h:\R\to\R_+$ mesurable. La fonction $h\circ\exp$ est mesurable positive, comme composée de fonctions mesurables.
+Donc le théorème de transfert pour une fonction positive (C2.8), sous la forme du calcul pratique avec la densité de $X$ (C2.9),
+s'applique sans condition d'intégrabilité. Il donne, dans $[0,+\infty]$,
 \[\E(h(Y))=\E\bigl(h(e^X)\bigr)=\int_\R h(e^x)\,\frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-m)^2}{2\sigma^2}}\dd x .\]
-Changement de variables $y=e^x$, i.e.\ $x=\ln y$, avec $\varphi=\exp:\R\to\,]0,+\infty[$ un $C^1$-difféomorphisme,
-$(\varphi^{-1})'(y)=\frac1y>0$ (changement de variables dans l'intégrale, \HC c'est exactement C2.10, lui-même hors cours, avec $U=\R$, $V=\,]0,+\infty[$, $\varphi=\exp$) ; l'intégrande est positif, donc l'égalité vaut dans $[0,+\infty]$ :
-\begin{gather*}\E(h(Y))=\int_0^{+\infty}h(y)\,\frac{1}{y\sqrt{2\pi\sigma^2}}\,e^{-\frac{(\ln y-m)^2}{2\sigma^2}}\dd y=\int_\R h(y)\,f_Y(y)\dd y,\\
-f_Y(y):=\frac{1}{y\sqrt{2\pi\sigma^2}}\,e^{-\frac{(\ln y-m)^2}{2\sigma^2}}\1_{]0,+\infty[}(y).\end{gather*}
-Avec $h=\1_B$, $B\in\Bc(\R)$ : $\PP(Y\in B)=\int_B f_Y(y)\dd y$, c'est-à-dire $\PP_Y=f_Y\cdot\lambda$ : $f_Y$ est une densité de $Y$ (C2.7).
-(Avec $h=1$ on vérifie $\int f_Y=1$, cohérent avec C2.6.)
 
-\emph{Vérification par la fonction de répartition.} Pour $y\le0$, $F_Y(y)=\PP(e^X\le y)=0$ car $e^X>0$. Pour $y>0$, $\ln$ étant strictement
-croissante, $\{e^X\le y\}=\{X\le\ln y\}$ et $F_Y(y)=F_X(\ln y)=\Phi\bigl(\frac{\ln y-m}{|\sigma|}\bigr)$ ($\Phi$ : fonction de répartition de
-$\Nc(0,1)$, car $\frac{X-m}{|\sigma|}\sim\Nc(0,1)$ par C5.2 avec $n=1$). $F_Y$ est continue sur $\R$ et $C^1$ sur $\R^*$, de dérivée
-$\frac{1}{y|\sigma|}\Phi'\bigl(\frac{\ln y-m}{|\sigma|}\bigr)=f_Y(y)$ pour $y>0$ et $0$ pour $y<0$ : on retrouve $f_Y$.
+On utilise ensuite le changement de variables $y=e^x$, c'est-à-dire $x=\ln y$, selon le résultat classique suivant, que l'on
+admet (hors cours ; c'est le principe de C2.10, avec $U=\R$, $V=\,]0,+\infty[$ et $\varphi=\exp$). La fonction $\varphi=\exp$ est
+un $C^1$-difféomorphisme de $\R$ sur $]0,+\infty[$, de réciproque $\ln$, avec $(\varphi^{-1})'(y)=\frac1y>0$. Donc, pour toute
+fonction $G:\R\to\R_+$ mesurable,
+\[\int_\R G(x)\dd x=\int_0^{+\infty}G(\ln y)\,\frac1y\dd y\qquad\text{dans }[0,+\infty].\]
+En l'appliquant à la fonction positive $G(x)=h(e^x)f_{m,\sigma^2}(x)$, on obtient
+\begin{align*}
+\E(h(Y))&=\int_0^{+\infty}h(y)\,\frac{1}{y\sqrt{2\pi\sigma^2}}\,e^{-\frac{(\ln y-m)^2}{2\sigma^2}}\dd y\\
+&=\int_\R h(y)\,f_Y(y)\dd y,
+\end{align*}
+où l'on a posé, pour $y\in\R$,
+\[f_Y(y)=\frac{1}{y\sqrt{2\pi\sigma^2}}\,e^{-\frac{(\ln y-m)^2}{2\sigma^2}}\1_{]0,+\infty[}(y).\]
+En particulier, pour $h=\1_B$ avec $B\in\Bc(\R)$, il vient $\PP(Y\in B)=\int_B f_Y(y)\dd y$. Autrement dit $\PP_Y=f_Y\cdot\lambda$,
+et $f_Y$ est une densité de $Y$ (C2.7). Il reste à remplacer $\sqrt{2\pi\sigma^2}$ par $|\sigma|\sqrt{2\pi}$.
+
+Calculons enfin la fonction de répartition de $Y$. Soit $y\in\R$. Si $y\le0$, alors $F_Y(y)=\PP(e^X\le y)=0$ car $e^X>0$.
+
+Si $y>0$, la fonction $\ln$ étant strictement croissante sur $]0,+\infty[$, on a $\{e^X\le y\}=\{X\le\ln y\}$. Par ailleurs, la
+variable $Z=\frac{X-m}{|\sigma|}$ suit la loi $\Nc(0,1)$. En effet, la proposition sur les combinaisons de gaussiennes
+indépendantes (C5.2, avec $n=1$, $a=\frac1{|\sigma|}$, $b=-\frac m{|\sigma|}$) s'applique, puisque $am+b=0$ et $a^2\sigma^2=1$.
+En notant $\Phi$ la fonction de répartition de $\Nc(0,1)$, on obtient donc
+\begin{align*}
+F_Y(y)&=\PP(X\le\ln y)\\
+&=\PP\Bigl(Z\le\frac{\ln y-m}{|\sigma|}\Bigr)\\
+&=\Phi\Bigl(\frac{\ln y-m}{|\sigma|}\Bigr).
+\end{align*}
+On a ainsi déterminé la loi de $Y$ par sa densité et par sa fonction de répartition.
 
 \begin{resultat}
 $Y\sim\LN(m,\sigma^2)$ a pour densité \quad
@@ -203,51 +289,56 @@ $\displaystyle f_Y(y)=\frac{1}{y\,|\sigma|\sqrt{2\pi}}\exp\Bigl(-\frac{(\ln y-m)
 \quad et $F_Y(y)=\Phi\Bigl(\dfrac{\ln y-m}{|\sigma|}\Bigr)\1_{y>0}$.
 \end{resultat}
 
-\question{2. Espérance de $Y$.} Plus généralement, calculons $\E(Y^k)=\E(e^{kX})$ pour $k\in\R$. La fonction $x\mapsto e^{kx}$ est
-mesurable positive, donc le transfert (C2.8, C2.9) s'applique sans condition, dans $[0,+\infty]$ :
+\question{2.}{Calculer $\E(Y)$.}
+
+Calculons plus généralement $\E(Y^k)$ pour $k\in\R$ ; comme $Y>0$, on a $Y^k=e^{kX}$.
+
+Fixons $k\in\R$. La fonction $x\mapsto e^{kx}$ est continue et positive, donc mesurable positive. Le théorème de transfert
+(C2.8, C2.9) s'applique donc sans condition, dans $[0,+\infty]$, et donne
 \[\E(e^{kX})=\int_\R e^{kx}\,\frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-m)^2}{2\sigma^2}}\dd x.\]
-\emph{On complète le carré} : en développant $(x-m-k\sigma^2)^2=(x-m)^2-2k\sigma^2(x-m)+k^2\sigma^4$,
-\[-\frac{(x-m-k\sigma^2)^2}{2\sigma^2}+km+\frac{k^2\sigma^2}{2}
-=-\frac{(x-m)^2}{2\sigma^2}+k(x-m)-\frac{k^2\sigma^2}2+km+\frac{k^2\sigma^2}{2}=kx-\frac{(x-m)^2}{2\sigma^2}.\]
+
+Complétons le carré dans l'exposant. Pour tout $x\in\R$, on développe
+\[(x-m-k\sigma^2)^2=(x-m)^2-2k\sigma^2(x-m)+k^2\sigma^4.\]
 D'où
-\[\E(e^{kX})=e^{km+\frac{k^2\sigma^2}{2}}\int_\R\underbrace{\frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-m-k\sigma^2)^2}{2\sigma^2}}}_{=f_{m+k\sigma^2,\,\sigma^2}(x)}\dd x
-=e^{km+\frac{k^2\sigma^2}{2}},\]
-car $f_{m+k\sigma^2,\sigma^2}$ est la densité de $\Nc(m+k\sigma^2,\sigma^2)$ (C5.1), d'intégrale $1$. En particulier $\E(e^{kX})<\infty$
-pour tout $k$ : $Y\in L^p$ pour tout $p\ge1$. Avec $k=1$ :
+\begin{align*}
+-\frac{(x-m-k\sigma^2)^2}{2\sigma^2}+km+\frac{k^2\sigma^2}{2}
+&=-\frac{(x-m)^2}{2\sigma^2}+k(x-m)-\frac{k^2\sigma^2}{2}+km+\frac{k^2\sigma^2}{2}\\
+&=kx-\frac{(x-m)^2}{2\sigma^2}.
+\end{align*}
+En reportant cette identité dans l'intégrale, il vient
+\begin{align*}
+\E(e^{kX})&=e^{km+\frac{k^2\sigma^2}{2}}\int_\R\frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-m-k\sigma^2)^2}{2\sigma^2}}\dd x\\
+&=e^{km+\frac{k^2\sigma^2}{2}}\int_\R f_{m+k\sigma^2,\,\sigma^2}(x)\dd x\\
+&=e^{km+\frac{k^2\sigma^2}{2}}.
+\end{align*}
+La dernière égalité vient de ce que $f_{m+k\sigma^2,\sigma^2}$ est la densité de la loi $\Nc(m+k\sigma^2,\sigma^2)$ (C5.1) ;
+c'est donc une densité de probabilité, d'intégrale $1$.
+
+En particulier $\E(Y^k)$ est fini pour tout $k\in\R$. Pour $k=1$, on obtient $\E(Y)=e^{m+\sigma^2/2}<\infty$ ; ainsi $Y$ est
+intégrable.
 
 \begin{resultat}
 $\E(Y)=\E(e^X)=e^{m+\sigma^2/2}$ \quad (fini : $Y\in L^1$). Plus généralement $\E(Y^k)=e^{km+k^2\sigma^2/2}$, $k\in\R$.
 \end{resultat}
-\emph{Attention} : $\E(e^X)\ne e^{\E(X)}=e^m$ ; l'écart $e^{\sigma^2/2}>1$ est cohérent avec l'inégalité de Jensen
-(\HC Jensen pour l'espérance ordinaire ; $\exp$ est strictement convexe et $X$ non constante).
 
-\question{3. Variance de $Y$.} D'après 2 avec $k=2$, $\E(Y^2)=e^{2m+2\sigma^2}<\infty$, donc $Y\in L^2$ et la variance est définie ;
-par la formule $\Var(Y)=\E(Y^2)-\E(Y)^2$ (formule standard, utilisée dans C2.12) :
-\[\Var(Y)=e^{2m+2\sigma^2}-\bigl(e^{m+\sigma^2/2}\bigr)^2=e^{2m+2\sigma^2}-e^{2m+\sigma^2}=e^{2m+\sigma^2}\bigl(e^{\sigma^2}-1\bigr).\]
+\question{3.}{Calculer $\Var(Y)$.}
+
+D'après la question 2 avec $k=2$, $\E(Y^2)=e^{2m+2\sigma^2}<\infty$. Donc $Y\in L^2$, et la variance de $Y$ est définie.
+
+Or la formule de König--Huygens $\Var(Y)=\E(Y^2)-\E(Y)^2$ (formule standard, utilisée dans C2.12) et la question 2 avec $k=1$
+donnent
+\begin{align*}
+\Var(Y)&=e^{2m+2\sigma^2}-\bigl(e^{m+\sigma^2/2}\bigr)^2\\
+&=e^{2m+2\sigma^2}-e^{2m+\sigma^2}\\
+&=e^{2m+\sigma^2}\bigl(e^{\sigma^2}-1\bigr).
+\end{align*}
+Comme $\sigma\ne0$, on a $\sigma^2>0$, donc $e^{\sigma^2}>1$. De plus $e^{2m+\sigma^2}>0$. Par conséquent la variance de $Y$
+est strictement positive.
 
 \begin{resultat}
 $\Var(Y)=e^{2m+\sigma^2}\bigl(e^{\sigma^2}-1\bigr)$, \quad strictement positive car $\sigma\ne0$.
 \end{resultat}
-
-\textit{Contrôle numérique} (awk), pour $m=0$, $\sigma^2=1$ : $\E(Y)=e^{1/2}\approx1{,}65$ et $\Var(Y)=e(e-1)\approx4{,}67$.
-
-\begin{remarque}[lien avec C5.1]
-La formule $\E(e^{kX})=e^{km+k^2\sigma^2/2}$ est la fonction caractéristique $\varphi_X(t)=e^{itm-t^2\sigma^2/2}$ de C5.1 évaluée formellement
-en $t=-ik$ (\HC prolongement analytique ; le calcul direct ci-dessus suffit). Application finance (fiche C2, §3) : si
-$\ln\frac{S_T}{s_0}\sim\Nc(\mu,\sigma^2T)$, alors $\E(S_T)=s_0\,e^{\mu+\sigma^2T/2}$.
-\end{remarque}
 \end{exo}
 
-\section*{Synthèse des réponses}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}X@{}}
-\toprule
-Question & Réponse\\\midrule
-Ex.~1 & $\E(g(X))=\int_\R g\dd\PP_X$ dans $[0,+\infty]$ : indicatrices $\to$ étagées $\to$ convergence monotone.\\
-Ex.~2 & $\PP(T>t)=\PP(Y_t=0)=e^{-\lambda t}$, donc $T\sim\Expo(\lambda)$ (cadre : processus de Poisson).\\
-Ex.~2, application & $p_1=\PP(\tau>1)=e^{-0{,}2}\approx0{,}819$ ; $p_2=\PP(\tau>11\mid\tau>10)=e^{-0{,}2}\approx0{,}819$ : égales.\\
-Ex.~3, loi & $f_Y(y)=\frac{1}{y|\sigma|\sqrt{2\pi}}e^{-(\ln y-m)^2/(2\sigma^2)}\1_{y>0}$.\\
-Ex.~3, moments & $\E(Y)=e^{m+\sigma^2/2}$ ; $\Var(Y)=e^{2m+\sigma^2}(e^{\sigma^2}-1)$.\\\bottomrule
-\end{tabularx}
 
 \end{document}

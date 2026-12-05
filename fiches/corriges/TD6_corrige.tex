@@ -1,129 +1,215 @@
 \documentclass[11pt,a4paper]{article}
 \input{../preambule.tex}
-% Encadré local pour les résultats (macro absente du préambule)
-\newtcolorbox{resultat}{fichebox,colback=gray!6,colframe=black!55}
-\newcommand{\question}[1]{\par\medskip\noindent\textbf{Question #1.}~}
+% Encadré local pour les résultats : cadre noir sobre, comme sur une copie
+\newtcolorbox{resultat}{enhanced,breakable,sharp corners,boxrule=0.5pt,colback=white,colframe=black,left=4pt,right=4pt,top=2pt,bottom=2pt}
+% \question{numéro}{rappel bref de la question}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1.}~\textit{#2}\par\smallskip}
 \begin{document}
 \fiche{TD6}{Corrigé -- Martingales et théorème d'arrêt}{Doob's stopping time theorem}
 
-\textit{Corrigé rédigé du TD6. Renvois : « C8.11 » = fiche de cours C8, énoncé n°11 ; « C6.5, point 7 » = item 7 de la
-proposition C6.5. Les théorèmes de convergence monotone et dominée (pour l'espérance) sont ceux de l'intégration, rappelés
-dans C8.11, point 2 ; leurs versions conditionnelles sont C6.7. En temps discret, une suite adaptée et intégrable est une
-martingale dès que $\E(X_{n+1}\mid\F_n)=X_n$ p.s.\ pour tout $n$ (C8.4).}
+\textit{Les renvois de la forme « C6.5, point 7 » désignent l'énoncé n°5 de la fiche de cours C6, item 7.}
 
 % =====================================================================
 \begin{exo}[{Martingale trigonométrique et sortie de $]-a,a[$}]
 
-\begin{alerte}
-\begin{itemize}
-  \item L'énoncé ne dit pas que les $Z_i$ sont \textbf{indépendantes}, et écrit « pour $i\in\{1,\dots,n\}$ ».
-  On suppose dans tout l'exercice que $(Z_i)_{i\ge1}$ est une suite \textbf{i.i.d.}\ de loi $\PP(Z_i=1)=\PP(Z_i=-1)=\frac12$
-  (marche aléatoire simple symétrique) : sans indépendance, la question 1 est fausse en général.
-  \item « $\F_0=(\Omega,\emptyset)$ » désigne la tribu triviale $\{\emptyset,\Omega\}$ ; $(\cos\lambda)^{-n\wedge\tau}$ se lit
-  $(\cos\lambda)^{-(n\wedge\tau)}$.
-  \item « Martingale régulière » (question 4) = martingale \emph{uniformément intégrable}, ou \emph{fermée} : notion
-  \textbf{hors cours} (seulement mentionnée en C8.11, point 3).
-\end{itemize}
+\emph{Remarque sur l'énoncé.} L'énoncé ne dit pas que les $Z_i$ sont indépendantes et écrit « pour $i\in\{1,\dots,n\}$ ».
+Or, sans indépendance, la question 1 est fausse en général.
+
+On suppose donc dans tout l'exercice que $(Z_i)_{i\ge1}$ est une suite de variables indépendantes et de même loi
+$\PP(Z_i=1)=\PP(Z_i=-1)=\frac12$ (marche aléatoire simple symétrique). De plus, la notation « $\F_0=(\Omega,\emptyset)$ »
+désigne la tribu triviale $\{\emptyset,\Omega\}$, et $(\cos\lambda)^{-n\wedge\tau}$ se lit $(\cos\lambda)^{-(n\wedge\tau)}$.
 % À VÉRIFIER : énoncé (p. 1) sans hypothèse d'indépendance des Z_i ; on la suppose.
-\end{alerte}
 
-\textbf{Préliminaires.} Comme $a\in\N^*$, $0<\lambda<\frac\pi{2a}\le\frac\pi2$, donc $0<\cos\lambda<1$ ; de plus
-$0<\lambda a<\frac\pi2$, donc $\cos(\lambda a)>0$. Par C3.11 (paquets disjoints), $Z_{n+1}$ est indépendante de
-$(Z_1,\dots,Z_n)$, donc de $\F_n=\sigma(Z_1,\dots,Z_n)$. Enfin $\tau$ est le temps d'entrée de la suite adaptée $(S_n)$ dans
-le borélien $\{-a,a\}$ : c'est un $(\F_n)$-temps d'arrêt (C8.7 et la remarque qui le suit : $\{\tau\le n\}=\bigcup_{k\le n}\{|S_k|=a\}\in\F_n$).
+Établissons d'abord trois faits utiles dans tout l'exercice.
 
-\question{1} \emph{Montrer que $X_n=(\cos\lambda)^{-n}\cos(\lambda S_n)$ est une martingale.}
+\emph{Signes.} Comme $a\in\N^*$, on a $0<\lambda<\frac\pi{2a}\le\frac\pi2$, donc $0<\cos\lambda<1$.
+De plus $0<\lambda a<\frac\pi2$, d'où $\cos(\lambda a)>0$.
 
-On vérifie les trois points de C8.2.
-\begin{enumerate}[label=(\roman*)]
-  \item \emph{Adaptation.} $S_n=Z_1+\dots+Z_n$ est $\F_n$-mesurable, et $X_n=g(S_n)$ avec $g$ continue, donc $X_n$ est
-  $\F_n$-mesurable ($X_0=1$ est constante, donc $\F_0$-mesurable).
-  \item \emph{Intégrabilité.} $|X_n|\le(\cos\lambda)^{-n}$ : $X_n$ est bornée, donc dans $L^1$.
-  \item \emph{Propriété de martingale.} Par la formule d'addition,
-  \[\cos(\lambda S_{n+1})=\cos(\lambda S_n+\lambda Z_{n+1})=\cos(\lambda S_n)\cos(\lambda Z_{n+1})-\sin(\lambda S_n)\sin(\lambda Z_{n+1}).\]
-  Tous les termes sont bornés. Par linéarité (C6.5, point 2), « sortir ce qui est connu » ($\cos(\lambda S_n)$ et
-  $\sin(\lambda S_n)$ sont $\F_n$-mesurables bornées, C6.5, point 4) puis indépendance de $Z_{n+1}$ et $\F_n$ (C6.5, point 7) :
-  \[\E\bigl(\cos(\lambda S_{n+1})\mid\F_n\bigr)=\cos(\lambda S_n)\,\E\cos(\lambda Z_{n+1})-\sin(\lambda S_n)\,\E\sin(\lambda Z_{n+1})\quad\text{p.s.}\]
-  Or $\E\cos(\lambda Z_{n+1})=\frac12\bigl(\cos\lambda+\cos(-\lambda)\bigr)=\cos\lambda$ et
-  $\E\sin(\lambda Z_{n+1})=\frac12\bigl(\sin\lambda+\sin(-\lambda)\bigr)=0$ (parité). Donc
-  $\E(\cos(\lambda S_{n+1})\mid\F_n)=\cos\lambda\,\cos(\lambda S_n)$ p.s., et en multipliant par la constante $(\cos\lambda)^{-(n+1)}$ :
-  \[\E(X_{n+1}\mid\F_n)=(\cos\lambda)^{-(n+1)}\cos\lambda\,\cos(\lambda S_n)=X_n\quad\text{p.s.}\]
-\end{enumerate}
+\emph{Indépendance.} Pour tout $n\ge0$, la variable $Z_{n+1}$ est indépendante de la tribu $\F_n=\sigma(Z_1,\dots,Z_n)$.
+En effet, c'est le lemme de regroupement par paquets (C3.11, hors cours) appliqué aux paquets disjoints $(Z_1,\dots,Z_n)$
+et $(Z_{n+1})$.
+
+\emph{Temps d'arrêt.} La suite $(S_n)$ est adaptée, puisque $S_n$ est une fonction mesurable de $(Z_1,\dots,Z_n)$.
+Or $\tau$ est son temps d'entrée dans le borélien $\{-a,a\}$ ; d'après le théorème du temps d'entrée (C8.7), c'est donc un
+$(\F_n)$-temps d'arrêt. En temps discret, on le vérifie aussi directement : pour tout $n$,
+\[\{\tau\le n\}=\bigcup_{k\le n}\{|S_k|=a\}\in\F_n.\]
+
+\question{1}{Montrer que $X_n=(\cos\lambda)^{-n}\cos(\lambda S_n)$ est une martingale.}
+
+D'après la caractérisation des martingales en temps discret (C8.4), il suffit de montrer que $(X_n)$ est adaptée, intégrable,
+et que $\E(X_{n+1}\mid\F_n)=X_n$ p.s.\ pour tout $n\ge0$. Fixons $n\ge0$.
+
+\emph{Adaptation.} La variable $S_n$ est $\F_n$-mesurable et $X_n=g(S_n)$ avec $g(x)=(\cos\lambda)^{-n}\cos(\lambda x)$
+continue. Donc $X_n$ est $\F_n$-mesurable. Pour $n=0$, $X_0=1$ est constante, donc $\F_0$-mesurable.
+
+\emph{Intégrabilité.} On a $|X_n|\le(\cos\lambda)^{-n}$. Ainsi $X_n$ est bornée, donc intégrable.
+
+\emph{Propriété de martingale.} Par la formule d'addition,
+\begin{align*}
+\cos(\lambda S_{n+1})&=\cos(\lambda S_n+\lambda Z_{n+1})\\
+&=\cos(\lambda S_n)\cos(\lambda Z_{n+1})-\sin(\lambda S_n)\sin(\lambda Z_{n+1}).
+\end{align*}
+Les variables $\cos(\lambda S_n)$ et $\sin(\lambda S_n)$ sont $\F_n$-mesurables et bornées. De plus $\cos(\lambda Z_{n+1})$ et
+$\sin(\lambda Z_{n+1})$ sont bornées ; tous les produits ci-dessus sont donc intégrables. Enfin $Z_{n+1}$ est indépendante
+de $\F_n$. On peut donc écrire
+\begin{align*}
+\E\bigl(\cos(\lambda S_{n+1})\mid\F_n\bigr)
+&=\cos(\lambda S_n)\,\E\bigl(\cos(\lambda Z_{n+1})\mid\F_n\bigr)-\sin(\lambda S_n)\,\E\bigl(\sin(\lambda Z_{n+1})\mid\F_n\bigr)\\
+&=\cos(\lambda S_n)\,\E\bigl(\cos(\lambda Z_{n+1})\bigr)-\sin(\lambda S_n)\,\E\bigl(\sin(\lambda Z_{n+1})\bigr)\quad\text{p.s.}
+\end{align*}
+La première égalité résulte de la linéarité (C6.5, point 2) et de la propriété « on sort ce qui est connu »
+(C6.5, point 4). La seconde vient de l'indépendance de $Z_{n+1}$ et de $\F_n$ (C6.5, point 7).
+
+Or, par parité de $\cos$ et imparité de $\sin$,
+\begin{align*}
+\E\bigl(\cos(\lambda Z_{n+1})\bigr)&=\tfrac12\bigl(\cos\lambda+\cos(-\lambda)\bigr)\\
+&=\cos\lambda,\\
+\E\bigl(\sin(\lambda Z_{n+1})\bigr)&=\tfrac12\bigl(\sin\lambda+\sin(-\lambda)\bigr)\\
+&=0.
+\end{align*}
+Il s'ensuit que $\E(\cos(\lambda S_{n+1})\mid\F_n)=\cos\lambda\,\cos(\lambda S_n)$ p.s. En multipliant par la constante
+$(\cos\lambda)^{-(n+1)}$ (linéarité), on obtient
+\begin{align*}
+\E(X_{n+1}\mid\F_n)&=(\cos\lambda)^{-(n+1)}\cos\lambda\,\cos(\lambda S_n)\\
+&=X_n\quad\text{p.s.}
+\end{align*}
+Les trois conditions sont vérifiées, donc $(X_n)$ est une martingale. Par conséquent son espérance est constante, égale à
+$\E(X_0)=1$.
 \begin{resultat}
 $(X_n)_{n\ge0}$ est une $(\F_n)$-martingale (C8.4), avec $\E(X_n)=X_0=1$. (Le calcul ne demande que $\cos\lambda\neq0$.)
 \end{resultat}
 
-\question{2} \emph{Montrer que $1=\E(X_{n\wedge\tau})\ge\cos(\lambda a)\,\E\bigl((\cos\lambda)^{-(n\wedge\tau)}\bigr)$.}
+\question{2}{Montrer que $1=\E(X_{n\wedge\tau})\ge\cos(\lambda a)\,\E\bigl((\cos\lambda)^{-(n\wedge\tau)}\bigr)$.}
 
-\emph{Égalité.} $n\wedge\tau$ est un temps d'arrêt (minimum d'un temps d'arrêt et d'une constante :
-$\{n\wedge\tau\le k\}=\Omega$ si $k\ge n$, $=\{\tau\le k\}\in\F_k$ sinon) borné par $n$. Le théorème d'arrêt de Doob pour un
-temps d'arrêt borné (C8.10, point 1 ; l'hypothèse de continuité est inutile en temps discret), ou C8.11, point 1, donne
-$\E(X_{n\wedge\tau})=\E(X_0)=\cos 0=1$.
+Fixons $n\ge0$. Montrons d'abord l'égalité, puis l'inégalité.
 
-\emph{Inégalité.} Les pas valent $\pm1$ et $S_0=0$, donc la marche ne peut pas « sauter » par-dessus $\pm a$ : par récurrence,
-$|S_k|\le a-1$ pour tout $k<\tau$ (vrai pour $k=0$ ; si $|S_k|\le a-1$ alors $|S_{k+1}|\le a$, et $|S_{k+1}|\neq a$ si $k+1<\tau$).
-Par suite $|S_{n\wedge\tau}|\le a$ partout (y compris sur $\{\tau=\infty\}$), donc $|\lambda S_{n\wedge\tau}|\le\lambda a<\frac\pi2$.
-Comme $\cos$ est paire et décroissante sur $[0,\frac\pi2]$,
-\[\cos(\lambda S_{n\wedge\tau})\ge\cos(\lambda a)>0,\qquad\text{d'où}\qquad X_{n\wedge\tau}=(\cos\lambda)^{-(n\wedge\tau)}\cos(\lambda S_{n\wedge\tau})
-\ge\cos(\lambda a)\,(\cos\lambda)^{-(n\wedge\tau)}\]
-(car $(\cos\lambda)^{-(n\wedge\tau)}>0$). Les deux membres sont bornés (par $(\cos\lambda)^{-n}$) ; on prend l'espérance (croissance).
+\emph{Égalité.} La variable $n\wedge\tau$ est un temps d'arrêt. En effet, pour tout $k\ge0$, l'événement $\{n\wedge\tau\le k\}$
+vaut $\Omega$ si $k\ge n$, et $\{\tau\le k\}\in\F_k$ si $k<n$. De plus, il est borné par $n$.
+
+Comme $(X_n)$ est une martingale (question 1), le théorème d'arrêt de Doob pour un temps d'arrêt borné s'applique
+(C8.10, point 1, dont l'hypothèse de continuité est inutile en temps discret). Il donne
+\[\E(X_{n\wedge\tau})=\E(X_0)=\cos0=1.\]
+
+\emph{Inégalité.} Montrons par récurrence sur $k\ge0$ la propriété $\mathcal P(k)$ : « sur l'événement $\{\tau\ge k\}$, on a
+$|S_k|\le a$ ».
+
+Pour $k=0$, $S_0=0$, donc $\mathcal P(0)$ est vraie. Soit $k\ge0$ tel que $\mathcal P(k)$ soit vraie, et plaçons-nous sur
+$\{\tau\ge k+1\}$. Comme $\{\tau\ge k+1\}\subset\{\tau\ge k\}$, l'hypothèse de récurrence donne $|S_k|\le a$. Mais $k<\tau$,
+donc $|S_k|\neq a$ par définition de $\tau$. La variable $S_k$ étant à valeurs entières, il vient $|S_k|\le a-1$, d'où
+\[|S_{k+1}|\le|S_k|+|Z_{k+1}|\le a.\]
+Ceci établit $\mathcal P(k+1)$. Par récurrence, $\mathcal P(k)$ est vraie pour tout $k$.
+
+On en déduit que $|S_{n\wedge\tau}|\le a$ sur $\Omega$ tout entier (y compris sur $\{\tau=+\infty\}$) :
+\begin{itemize}
+  \item sur $\{\tau\ge n\}$, on a $S_{n\wedge\tau}=S_n$, et $|S_n|\le a$ par $\mathcal P(n)$ ;
+  \item sur $\{\tau<n\}$, on a $S_{n\wedge\tau}=S_\tau$, et $|S_\tau|=a$.
+\end{itemize}
+Par conséquent $|\lambda S_{n\wedge\tau}|\le\lambda a<\frac\pi2$. Comme $\cos$ est paire et décroissante sur $[0,\frac\pi2]$,
+on obtient $\cos(\lambda S_{n\wedge\tau})\ge\cos(\lambda a)>0$. D'où, en multipliant par $(\cos\lambda)^{-(n\wedge\tau)}>0$,
+\begin{align*}
+X_{n\wedge\tau}&=(\cos\lambda)^{-(n\wedge\tau)}\cos(\lambda S_{n\wedge\tau})\\
+&\ge\cos(\lambda a)\,(\cos\lambda)^{-(n\wedge\tau)}.
+\end{align*}
+Or les deux membres sont bornés par $(\cos\lambda)^{-n}$, puisque $n\wedge\tau\le n$ et $0<\cos\lambda<1$ ; ils sont donc
+intégrables. Ainsi la croissance de l'espérance donne
+\[\E(X_{n\wedge\tau})\ge\cos(\lambda a)\,\E\bigl((\cos\lambda)^{-(n\wedge\tau)}\bigr).\]
+En combinant avec l'égalité, on obtient le résultat.
 \begin{resultat}
 Pour tout $n\ge0$ : $\ 1=\E(X_{n\wedge\tau})\ge\cos(\lambda a)\,\E\bigl((\cos\lambda)^{-(n\wedge\tau)}\bigr)$.
 \end{resultat}
 
-\question{3} \emph{En déduire $\E((\cos\lambda)^{-\tau})\le(\cos\lambda a)^{-1}$ et que $\tau<\infty$ p.s.}
+\question{3}{En déduire $\E((\cos\lambda)^{-\tau})\le(\cos\lambda a)^{-1}$ et que $\tau<\infty$ p.s.}
 
-Posons $\theta=(\cos\lambda)^{-1}>1$. La suite $\theta^{n\wedge\tau}$ est positive et croissante en $n$, de limite $\theta^\tau$
-(avec $\theta^\tau=+\infty$ sur $\{\tau=+\infty\}$, puisque $\theta>1$). Par convergence monotone (C8.11, point 2) et la question 2
-(on divise par $\cos(\lambda a)>0$) :
-\[\E\bigl((\cos\lambda)^{-\tau}\bigr)=\lim_{n\to\infty}\uparrow\E\bigl((\cos\lambda)^{-(n\wedge\tau)}\bigr)\le\frac1{\cos(\lambda a)}<+\infty.\]
-Une v.a.\ positive d'espérance finie est finie p.s. ; or $(\cos\lambda)^{-\tau}=+\infty$ exactement sur $\{\tau=\infty\}$, donc
-$\PP(\tau=\infty)=0$.
+Posons $\theta=(\cos\lambda)^{-1}>1$. Pour tout $\omega$, la suite $\bigl(\theta^{n\wedge\tau(\omega)}\bigr)_{n\ge0}$ est
+positive et croissante, de limite $\theta^{\tau(\omega)}$. Ici on pose $\theta^\tau=+\infty$ sur $\{\tau=+\infty\}$, ce qui est
+légitime puisque $\theta>1$.
+
+Le théorème de convergence monotone (rappelé en C8.11, point 2) s'applique donc. De plus la question 2, divisée par
+$\cos(\lambda a)>0$, majore chaque terme. D'où
+\begin{align*}
+\E\bigl((\cos\lambda)^{-\tau}\bigr)&=\lim_{n\to\infty}\E\bigl((\cos\lambda)^{-(n\wedge\tau)}\bigr)\\
+&\le\frac1{\cos(\lambda a)}\\
+&<+\infty.
+\end{align*}
+Or une variable aléatoire positive d'espérance finie est finie presque sûrement. Comme $(\cos\lambda)^{-\tau}=+\infty$
+exactement sur $\{\tau=+\infty\}$, on a par conséquent $\PP(\tau=+\infty)=0$.
 \begin{resultat}
 $\E\bigl((\cos\lambda)^{-\tau}\bigr)\le\dfrac1{\cos(\lambda a)}$, et $\tau<+\infty$ p.s.
 \end{resultat}
 
-\question{4} \emph{Montrer que $(X_{n\wedge\tau})_{n\ge0}$ est une martingale régulière.}
+\question{4}{Montrer que $(X_{n\wedge\tau})_{n\ge0}$ est une martingale régulière.}
 
-\textbf{Hors cours :} martingale régulière (C8.11, point 3) : il existe $X_\infty\in L^1$ telle que $M_n=\E(X_\infty\mid\F_n)$ p.s.\
-pour tout $n$ ; c'est équivalent à l'uniforme intégrabilité $\lim_{K\to\infty}\sup_n\E\bigl(|M_n|\1_{\{|M_n|>K\}}\bigr)=0$. On montre les deux.
+\emph{Remarque sur l'énoncé.} La notion de martingale régulière est hors cours (elle est seulement mentionnée en C8.11,
+point 3). On retient donc la définition suivante : une martingale $(M_n)$ est régulière, ou fermée, s'il existe
+$M_\infty\in L^1$ telle que $M_n=\E(M_\infty\mid\F_n)$ p.s.\ pour tout $n$. C'est équivalent à l'uniforme intégrabilité
+\[\lim_{K\to\infty}\sup_n\E\bigl(|M_n|\1_{\{|M_n|>K\}}\bigr)=0.\]
+Nous établissons les deux propriétés.
 
-\emph{Martingale.} Le processus arrêté d'une martingale est une martingale (C8.11, point 1 ; C8.9).
+Notons $M_n=X_{n\wedge\tau}$ et $Y=(\cos\lambda)^{-\tau}$.
 
-\emph{Domination.} On a $|\cos(\lambda S_{n\wedge\tau})|\le1$ et $n\wedge\tau\le\tau$ avec $\theta>1$, donc
-\[|X_{n\wedge\tau}|\le(\cos\lambda)^{-(n\wedge\tau)}\le(\cos\lambda)^{-\tau}=:Y,\qquad Y\in L^1\ \text{(question 3)}.\]
+\emph{$(M_n)$ est une martingale.} La suite $(X_n)$ est une martingale (question 1) et $\tau$ est un temps d'arrêt. Donc,
+d'après le résultat sur les processus arrêtés (C8.11, point 1, avec la définition C8.9), $(M_n)$ est une martingale.
 
-\emph{Uniforme intégrabilité.} $\sup_n\E\bigl(|X_{n\wedge\tau}|\1_{\{|X_{n\wedge\tau}|>K\}}\bigr)\le\E(Y\1_{\{Y>K\}})\to0$ quand
-$K\to\infty$ (convergence dominée : $Y\1_{\{Y>K\}}\to0$ p.s.\ car $Y<\infty$ p.s., et $\le Y\in L^1$).
+\emph{Domination.} Soit $n\ge0$. On a $|\cos(\lambda S_{n\wedge\tau})|\le1$ et $n\wedge\tau\le\tau$. Comme $\theta>1$, il vient
+\[|M_n|\le(\cos\lambda)^{-(n\wedge\tau)}\le(\cos\lambda)^{-\tau}=Y.\]
+De plus $Y$ est intégrable d'après la question 3.
 
-\emph{Fermeture.} Comme $\tau<\infty$ p.s., $X_{n\wedge\tau}=X_\tau$ dès que $n\ge\tau$, donc $X_{n\wedge\tau}\to X_\tau$ p.s., et
-$|X_\tau|\le Y$ donc $X_\tau\in L^1$. Pour $m\ge n$, $\E(X_{m\wedge\tau}\mid\F_n)=X_{n\wedge\tau}$ p.s.\ (martingale) ; quand $m\to\infty$,
-la convergence dominée conditionnelle (C6.7, point 3, domination par $Y$) donne $\E(X_{m\wedge\tau}\mid\F_n)\to\E(X_\tau\mid\F_n)$ p.s.
+\emph{Uniforme intégrabilité.} Soient $K>0$ et $n\ge0$. Sur l'événement $\{|M_n|>K\}$, on a $Y\ge|M_n|>K$. Donc
+$|M_n|\1_{\{|M_n|>K\}}\le Y\1_{\{Y>K\}}$, d'où
+\[\sup_{n\ge0}\E\bigl(|M_n|\1_{\{|M_n|>K\}}\bigr)\le\E\bigl(Y\1_{\{Y>K\}}\bigr).\]
+Or $Y<+\infty$ p.s., donc $Y\1_{\{Y>K\}}\to0$ p.s.\ quand $K\to+\infty$. De plus $0\le Y\1_{\{Y>K\}}\le Y\in L^1$.
+Le théorème de convergence dominée (C8.11, point 2) donne alors $\E(Y\1_{\{Y>K\}})\to0$. La martingale $(M_n)$ est donc
+uniformément intégrable.
+
+\emph{Fermeture.} Comme $\tau<+\infty$ p.s., pour presque tout $\omega$ on a $M_n(\omega)=X_{\tau(\omega)}(\omega)$ dès que
+$n\ge\tau(\omega)$. Ainsi $M_n\to X_\tau$ p.s.\ (on pose $X_\tau=0$ sur l'événement négligeable $\{\tau=+\infty\}$).
+En passant à la limite dans $|M_n|\le Y$, on obtient $|X_\tau|\le Y$, donc $X_\tau\in L^1$.
+
+Fixons maintenant $n\ge0$. Pour tout $m\ge n$, la propriété de martingale de $(M_n)$ donne $\E(M_m\mid\F_n)=M_n$ p.s.
+Or, quand $m\to+\infty$, $M_m\to X_\tau$ p.s.\ et $|M_m|\le Y\in L^1$. Le théorème de convergence dominée conditionnelle
+(C6.7, point 3) assure alors que $\E(M_m\mid\F_n)\to\E(X_\tau\mid\F_n)$ p.s.
+
+Mais le membre de gauche est constant, égal à $M_n$. On conclut que $M_n=\E(X_\tau\mid\F_n)$ p.s.
 \begin{resultat}
 $(X_{n\wedge\tau})_n$ est une martingale dominée par $(\cos\lambda)^{-\tau}\in L^1$, donc uniformément intégrable, et fermée :
 $X_{n\wedge\tau}=\E(X_\tau\mid\F_n)$ p.s.\ pour tout $n$ (martingale régulière).
 \end{resultat}
 
-\question{5} \emph{Calculer $\E((\cos\lambda)^{-\tau})$.}
+\question{5}{Calculer $\E((\cos\lambda)^{-\tau})$.}
 
-On passe à la limite dans $\E(X_{n\wedge\tau})=1$ : $X_{n\wedge\tau}\to X_\tau$ p.s.\ et $|X_{n\wedge\tau}|\le Y\in L^1$, donc par
-convergence dominée (C8.11, point 2), $\E(X_\tau)=1$. Or $|S_\tau|=a$ sur $\{\tau<\infty\}$ (de probabilité 1) et $\cos$ est
-paire, donc $\cos(\lambda S_\tau)=\cos(\lambda a)$ et $X_\tau=\cos(\lambda a)\,(\cos\lambda)^{-\tau}$ p.s. Ainsi
-$\cos(\lambda a)\,\E((\cos\lambda)^{-\tau})=1$.
+Passons à la limite dans l'égalité $\E(X_{n\wedge\tau})=1$ de la question 2. On a vu à la question 4 que
+$X_{n\wedge\tau}\to X_\tau$ p.s., et que $|X_{n\wedge\tau}|\le Y\in L^1$ pour tout $n$. Le théorème de convergence dominée
+(C8.11, point 2) donne donc $\E(X_\tau)=1$.
+
+Calculons maintenant $X_\tau$. Sur l'événement $\{\tau<+\infty\}$, de probabilité 1, on a $|S_\tau|=a$, donc $S_\tau=\pm a$.
+Par parité de $\cos$, il s'ensuit que $\cos(\lambda S_\tau)=\cos(\lambda a)$. Ainsi
+\[X_\tau=\cos(\lambda a)\,(\cos\lambda)^{-\tau}\quad\text{p.s.},\qquad\text{d'où}\qquad
+\cos(\lambda a)\,\E\bigl((\cos\lambda)^{-\tau}\bigr)=1.\]
+Enfin $\cos(\lambda a)>0$, donc on peut diviser.
 \begin{resultat}
 \[\E\bigl((\cos\lambda)^{-\tau}\bigr)=\frac1{\cos(\lambda a)}\qquad\Bigl(0<\lambda<\frac\pi{2a}\Bigr)\quad\text{: il y a égalité dans la question 3.}\]
 \end{resultat}
-\emph{Contrôles.} Pour $a=1$, $\tau=1$ p.s.\ et l'on retrouve $\E((\cos\lambda)^{-1})=1/\cos\lambda$. Un calcul numérique exact (itération
-de la loi de la marche tuée en $\pm a$, avec awk) pour $a=3$, $\lambda=0{,}4$ donne $2{,}76$, égal à $1/\cos(1{,}2)\approx2{,}76$.
-En développant à l'ordre 2 en $\lambda\to0$ ($(\cos\lambda)^{-\tau}\approx1+\tau\frac{\lambda^2}2$, $\frac1{\cos\lambda a}\approx1+\frac{a^2\lambda^2}2$),
-on retrouve (formellement) $\E(\tau)=a^2$, conforme à C8.13 avec $b=a$.
 
-\question{6} \emph{$\tau$ est-il dans $L^p$ pour $p\ge1$ ?}
+\question{6}{$\tau$ est-il dans $L^p$ pour $p\ge1$ ?}
 
-Fixons $\lambda\in\,]0,\frac\pi{2a}[$, par ex.\ $\lambda=\frac\pi{4a}$, et posons $c=-\ln(\cos\lambda)>0$. Alors
-$(\cos\lambda)^{-\tau}=e^{c\tau}$ et $\E(e^{c\tau})=\frac1{\cos(\lambda a)}<\infty$ (question 5). Pour $p\ge1$, la fonction
-$x\mapsto x^pe^{-cx}$ est bornée sur $\R_+$ par $C_p=\bigl(\frac p{ce}\bigr)^p$ (maximum en $x=p/c$), donc $\tau^p\le C_p\,e^{c\tau}$ p.s.\ et
-\[\E(\tau^p)\le C_p\,\E(e^{c\tau})=\frac{C_p}{\cos(\lambda a)}<\infty.\]
+Montrons que $\tau$ admet un moment exponentiel ; tous ses moments seront alors finis.
+
+Fixons $\lambda=\frac\pi{4a}\in\,]0,\frac\pi{2a}[$ et posons $c=-\ln(\cos\lambda)$.
+Comme $0<\cos\lambda<1$, on a $c>0$. De plus $(\cos\lambda)^{-\tau}=e^{c\tau}$, donc la question 5 donne
+\[\E\bigl(e^{c\tau}\bigr)=\frac1{\cos(\lambda a)}<+\infty.\]
+
+Soit maintenant $p\ge1$, et posons $h(x)=x^pe^{-cx}$ pour $x\ge0$. Sa dérivée vaut
+\[h'(x)=x^{p-1}e^{-cx}\,(p-cx).\]
+Elle est positive sur $[0,\frac pc]$ et négative ensuite. Donc $h$ atteint son maximum en $\frac pc$, d'où
+\[\forall x\ge0,\qquad x^p\le C_p\,e^{cx},\qquad\text{où } C_p=\Bigl(\frac p{ce}\Bigr)^p.\]
+
+Or $\tau<+\infty$ p.s. ; on peut donc appliquer cette inégalité à $x=\tau$ et prendre l'espérance :
+\begin{align*}
+\E(\tau^p)&\le C_p\,\E\bigl(e^{c\tau}\bigr)\\
+&=\frac{C_p}{\cos(\lambda a)}\\
+&<+\infty.
+\end{align*}
+Ainsi $\tau\in L^p$ pour tout $p\ge1$.
 \begin{resultat}
 Oui : $\tau$ admet un moment exponentiel, donc $\tau\in L^p$ pour tout $p\ge1$ (et même tout $p>0$). Par ex.\ $\E(\tau)=a^2$ (C8.13).
 \end{resultat}
@@ -132,136 +218,326 @@ Oui : $\tau$ admet un moment exponentiel, donc $\tau\in L^p$ pour tout $p\ge1$ (
 % =====================================================================
 \begin{exo}[Théorème d'arrêt de Doob et ruine de l'investisseur]
 
-\begin{alerte}
+\emph{Remarque sur l'énoncé.} L'énoncé ne précise ni l'indépendance des résultats successifs, ni la filtration, ni ce que
+devient la richesse après $T$. On modélise donc ainsi.
 \begin{itemize}
-  \item L'énoncé ne précise ni l'indépendance des résultats successifs, ni la filtration, ni ce qui se passe après $T$. On suppose :
-  $(\varepsilon_k)_{k\ge1}$ i.i.d., $\PP(\varepsilon_k=1)=p$, $\PP(\varepsilon_k=-1)=1-p$ ; $\F_0$ triviale, $\F_n=\sigma(\varepsilon_1,\dots,\varepsilon_n)$ ;
-  $W_n=100+10(\varepsilon_1+\dots+\varepsilon_n)$ (richesse « sans arrêt ») et $X_n=W_{n\wedge T}$ (l'investisseur sort en $T$).
-  La phrase « $X_n$ est une martingale conditionnellement à $T$ » est interprétée comme portant sur ce processus arrêté.
-  \item $\E(X_{n+1}\mid\F_n)=X_n+10(2p-1)$ sur $\{n<T\}$ : $(X_n)$ n'est une \textbf{martingale que si $p=\frac12$}
-  (sous-martingale si $p>\frac12$, sur-martingale si $p<\frac12$). La question 1 n'est donc vraie que pour $p=\frac12$.
-  \item L'affirmation des questions 2 et 7, « $X_T=150$ avec probabilité $p$ », est \textbf{fausse} : pour $p=\frac12$, on trouve
-  $\PP(X_T=150)=\frac23\neq\frac12$ ; pour $p\neq\frac12$, la valeur correcte est donnée en \eqref{eq:ruine}. On démontre le
-  résultat correct, sans forcer celui de l'énoncé.
-  \item Les questions 6 à 10 reprennent les questions 1 à 5 (Q6 : autre méthode ; Q10 : rôle de $A$).
+  \item $(\varepsilon_k)_{k\ge1}$ est une suite de variables indépendantes de même loi $\PP(\varepsilon_k=1)=p$,
+  $\PP(\varepsilon_k=-1)=1-p$ ; $\F_0$ est la tribu triviale et $\F_n=\sigma(\varepsilon_1,\dots,\varepsilon_n)$.
+  \item La richesse « sans arrêt » est $W_n=100+10(\varepsilon_1+\dots+\varepsilon_n)$, et la richesse de l'investisseur,
+  qui sort du marché en $T$, est le processus arrêté $X_n=W_{n\wedge T}$.
 \end{itemize}
-% À VÉRIFIER : énoncé (p. 2) : "XT takes the value 150 with probability p" -- faux ; corrigé avec la valeur exacte.
-\end{alerte}
+La phrase « $X_n$ est une martingale conditionnellement à $T$ » est alors comprise comme portant sur ce processus arrêté.
 
-\textbf{Préliminaires.} En unités de $10$, la richesse part de $10$, les barrières sont $0$ et $15$, et les pas valent $\pm1$.
-$T=\inf\{n\ge0:\ W_n\in\{0,150\}\}$ est un temps d'arrêt (temps d'entrée de $(W_n)$ adapté dans $\{0,150\}$, C8.7) et
-$T\ge5$. Comme à l'exercice 1 (pas de $\pm10$, niveaux multiples de $10$, pas de saut par-dessus les barrières) :
-$0\le X_n\le150$ pour tout $n$ ; et $X_T\in\{0,150\}$ sur $\{T<\infty\}$. Enfin $X_n$ est $\F_n$-mesurable :
-$X_n=\sum_{k=0}^{n-1}W_k\1_{\{T=k\}}+W_n\1_{\{T\ge n\}}$ (C8.9), et $\{T>n\}=\{T\le n\}^c\in\F_n$.
+On note $A$ le seuil haut : $A=150$ dans l'énoncé, mais les questions 3, 8 et 10 le font varier. On suppose toujours que $A$
+est un multiple de $10$ strictement supérieur à $X_0=100$, et l'on pose $T=\inf\{n\ge0:\ W_n\in\{0,A\}\}$.
 
-\emph{Lemme ($T<\infty$ p.s., pour tout $p\in\,]0,1[$).} Depuis tout niveau de $\{10,20,\dots,140\}$, $15$ gains consécutifs font
-atteindre $150$. Soit $B_k=\{\varepsilon_{15(k-1)+1}=\dots=\varepsilon_{15k}=1\}$, de probabilité $p^{15}$. Alors
-$\{T>15k\}\subset\{T>15(k-1)\}\cap B_k^c$, et $\{T>15(k-1)\}\in\F_{15(k-1)}$ est indépendant de $B_k$ (paquets disjoints, C3.11). D'où
-$\PP(T>15k)\le(1-p^{15})\,\PP(T>15(k-1))\le(1-p^{15})^k\to0$, et par continuité monotone (C1.11, point 4)
-$\PP(T=\infty)=\lim_k\PP(T>15k)=0$. (On obtient même $\E(T)=\sum_{n\ge0}\PP(T>n)\le15\sum_k(1-p^{15})^k<\infty$.)
+Enfin, plusieurs affirmations de l'énoncé sont inexactes ; elles sont signalées aux questions concernées (1, 2 et 7).
+Les questions 6 à 10 reprennent les questions 1 à 5.
 
-\question{1} \emph{Montrer que, pour $n<T$, $\E[X_{n+1}\mid\F_n]=X_n$.}
+Établissons d'abord quelques propriétés utiles dans tout l'exercice.
 
-On a $X_{n+1}-X_n=10\,\varepsilon_{n+1}\1_{\{T>n\}}$ (après $T$, la richesse ne bouge plus). Les deux variables sont bornées,
-$\1_{\{T>n\}}$ est $\F_n$-mesurable, et $\varepsilon_{n+1}$ est indépendante de $\F_n$ (C3.11). Par C6.5, points 2, 4 et 7 :
-\[\E(X_{n+1}\mid\F_n)=X_n+10\,\1_{\{T>n\}}\,\E(\varepsilon_{n+1})=X_n+10(2p-1)\,\1_{\{T>n\}}\quad\text{p.s.},\]
-car $\E(\varepsilon_{n+1})=p-(1-p)=2p-1$. L'intégrabilité est claire ($0\le X_n\le150$).
-Comme $\PP(T>0)=1$, on a $\E(X_1)=100+10(2p-1)$, qui vaut $100=\E(X_0)$ seulement si $p=\frac12$.
+\emph{Temps d'arrêt et adaptation.} Pour tout $n$, $W_n$ est une fonction mesurable de $(\varepsilon_1,\dots,\varepsilon_n)$,
+donc $(W_n)$ est adaptée. Or $T$ est son temps d'entrée dans le borélien $\{0,A\}$ ; c'est donc un $(\F_n)$-temps d'arrêt
+d'après le théorème du temps d'entrée (C8.7). De plus, pour tout $n$ (C8.9),
+\[X_n=\sum_{k=0}^{n-1}W_k\1_{\{T=k\}}+W_n\1_{\{T\ge n\}}.\]
+Les événements $\{T=k\}$, pour $k\le n$, et $\{T\ge n\}=\{T\le n-1\}^c$ appartiennent à $\F_n$. Donc $X_n$ est
+$\F_n$-mesurable.
+
+\emph{Bornes.} Montrons par récurrence sur $k\ge0$ la propriété $\mathcal Q(k)$ : « sur $\{T\ge k\}$, on a $0\le W_k\le A$ ».
+
+Pour $k=0$, $W_0=100\in[0,A]$. Soit $k\ge0$ tel que $\mathcal Q(k)$ soit vraie, et plaçons-nous sur
+$\{T\ge k+1\}\subset\{T\ge k\}$. On a $0\le W_k\le A$ par hypothèse de récurrence. Mais $k<T$, donc $W_k\notin\{0,A\}$.
+Comme $W_k$ est un multiple de $10$, il vient $10\le W_k\le A-10$, puis
+\[0\le W_{k+1}=W_k\pm10\le A,\]
+d'où $\mathcal Q(k+1)$. Par récurrence, $\mathcal Q(k)$ est vraie pour tout $k$.
+
+On en déduit, comme à l'exercice 1, que $0\le X_n\le A$ pour tout $n$, et que $X_T=W_T\in\{0,A\}$ sur $\{T<+\infty\}$.
+
+\emph{Lemme : $T<+\infty$ p.s.\ pour tout $p\in\,]0,1[$.} Posons $m=A/10$ (donc $m=15$ si $A=150$) et, pour $k\ge1$,
+\[B_k=\{\varepsilon_{m(k-1)+1}=\dots=\varepsilon_{mk}=1\}.\]
+Par indépendance, $\PP(B_k)=p^m$.
+
+Soit $k\ge1$. Sur l'événement $\{T>m(k-1)\}$, la richesse $W_{m(k-1)}$ est un multiple de $10$ compris entre $10$ et $A-10$.
+Si de plus $B_k$ est réalisé, elle monte de $10$ à chacune des $m$ périodes suivantes ; elle atteint donc $A$ au plus tard à
+la date $mk$. Ainsi
+\[\{T>mk\}\subset\{T>m(k-1)\}\cap B_k^c.\]
+
+Or l'événement $\{T>m(k-1)\}$ appartient à $\F_{m(k-1)}=\sigma(\varepsilon_1,\dots,\varepsilon_{m(k-1)})$, et $B_k$ ne dépend
+que de $(\varepsilon_{m(k-1)+1},\dots,\varepsilon_{mk})$. Ils sont donc indépendants d'après le lemme de regroupement par
+paquets (C3.11, hors cours). Par conséquent
+\begin{align*}
+\PP(T>mk)&\le\PP(T>m(k-1))\,\PP(B_k^c)\\
+&=(1-p^m)\,\PP(T>m(k-1)).
+\end{align*}
+Une récurrence immédiate donne alors $\PP(T>mk)\le(1-p^m)^k$ pour tout $k\ge0$.
+
+Enfin, la suite d'événements $(\{T>mk\})_k$ décroît vers $\{T=+\infty\}$. Comme $0<1-p^m<1$, la continuité monotone
+(C1.11, point 4) donne
+\[\PP(T=+\infty)=\lim_k\PP(T>mk)=0.\]
+
+\question{1}{Montrer que, pour $n<T$, $\E[X_{n+1}\mid\F_n]=X_n$.}
+
+\emph{Remarque sur l'énoncé.} Cette égalité n'est vraie que pour $p=\frac12$. On calcule donc $\E(X_{n+1}\mid\F_n)$ pour
+tout $p$, et l'on en déduit la nature exacte du processus.
+
+Fixons $n\ge0$. Sur $\{T\le n\}$, on a $X_{n+1}=X_n=W_T$. Sur $\{T>n\}$, on a $X_{n+1}=W_{n+1}$ et $X_n=W_n$. Dans les deux
+cas,
+\[X_{n+1}=X_n+10\,\varepsilon_{n+1}\1_{\{T>n\}}.\]
+Toutes ces variables sont bornées, donc intégrables. De plus $X_n$ et l'indicatrice $\1_{\{T>n\}}$ sont $\F_n$-mesurables, et
+$\varepsilon_{n+1}$ est indépendante de $\F_n$ (C3.11). On obtient donc
+\begin{align*}
+\E(X_{n+1}\mid\F_n)&=X_n+10\,\1_{\{T>n\}}\,\E(\varepsilon_{n+1}\mid\F_n)&&\text{(C6.5, points 2 et 4)}\\
+&=X_n+10\,\1_{\{T>n\}}\,\E(\varepsilon_{n+1})&&\text{(C6.5, point 7)}\\
+&=X_n+10(2p-1)\,\1_{\{T>n\}}\quad\text{p.s.},
+\end{align*}
+car $\E(\varepsilon_{n+1})=p-(1-p)=2p-1$. Sur $\{T>n\}$, on a donc $\E(X_{n+1}\mid\F_n)=X_n+10(2p-1)$, qui vaut $X_n$ si et
+seulement si $p=\frac12$.
+
+Concluons sur la nature de $(X_n)$, qui est adapté et intégrable. L'écart
+\[\E(X_{n+1}\mid\F_n)-X_n=10(2p-1)\1_{\{T>n\}}\]
+est nul si $p=\frac12$, positif si $p>\frac12$ et négatif si $p<\frac12$. D'après la caractérisation en temps discret (C8.4),
+$(X_n)$ est donc respectivement une martingale, une sous-martingale ou une sur-martingale.
+
+Réciproquement, supposons $p\neq\frac12$. Comme $T\ge5$, on a $\PP(T>0)=1$, d'où $\E(X_1)=100+10(2p-1)\neq100=\E(X_0)$.
+L'espérance n'étant pas constante, $(X_n)$ n'est pas une martingale (C8.3, point 2).
 \begin{resultat}
 Sur $\{n<T\}$ : $\E(X_{n+1}\mid\F_n)=X_n+10(2p-1)$ p.s. Donc $(X_n)$ est une martingale \textbf{si et seulement si $p=\frac12$} ;
 c'est une sous-martingale si $p>\frac12$ et une sur-martingale si $p<\frac12$ (C8.2).
 \end{resultat}
-\emph{Martingale qui marche pour tout $p$ (hors cours, « ruine du joueur »).} Soit $r=\frac{1-p}p$ et $M_n=r^{X_n/10}$. Sur $\{T>n\}$,
-par le gel (C6.6) ou le calcul ci-dessus,
-$\E(M_{n+1}\mid\F_n)=r^{X_n/10}\bigl(p\,r+(1-p)\,r^{-1}\bigr)=r^{X_n/10}\bigl((1-p)+p\bigr)=M_n$, et sur $\{T\le n\}$, $M_{n+1}=M_n$.
-$M_n$ est adaptée et bornée ($0<M_n\le\max(1,r^{15})$) : $(M_n)$ est une martingale pour tout $p\in\,]0,1[$.
 
-\question{2} \emph{Théorème d'arrêt : loi de $X_T$.}
+\question{2}{Théorème d'arrêt : loi de $X_T$.}
 
-\emph{Cas $p=\frac12$.} $(X_n)=(W_{n\wedge T})$ est une martingale (Q1). $n\wedge T$ est un temps d'arrêt borné : $\E(X_n)=\E(X_0)=100$
-(C8.10, point 1, ou C8.11, point 1). $T$ n'est \emph{pas} borné : on passe à la limite. Par le lemme, $T<\infty$ p.s., donc
-$X_n\to X_T$ p.s. ; et $0\le X_n\le150$, donc par convergence dominée (C8.11, point 2), $\E(X_T)=100$. Comme $X_T\in\{0,150\}$ p.s. :
-$150\,\PP(X_T=150)=100$, d'où $\PP(X_T=150)=\frac23$. (C'est C8.13 avec, en unités de $10$, $a=10$ pas vers le bas et $b=5$ vers le haut :
-$\frac a{a+b}=\frac{10}{15}$.)
+\emph{Remarque sur l'énoncé.} L'affirmation « $X_T$ vaut $150$ avec probabilité $p$ » est fausse : pour $p=\frac12$, on va
+trouver $\PP(X_T=150)=\frac23\neq\frac12$. On détermine donc la loi exacte de $X_T$, sans forcer le résultat annoncé.
+% À VÉRIFIER : énoncé (p. 2) : "XT takes the value 150 with probability p" -- faux ; corrigé avec la valeur exacte.
 
-\emph{Cas $p\neq\frac12$} ($r\neq1$). Même schéma avec $M_n=r^{X_n/10}$ : $\E(M_n)=M_0=r^{10}$ (temps borné $n\wedge T$),
-$M_n\to r^{X_T/10}$ p.s.\ ($T<\infty$ p.s.) et $0<M_n\le\max(1,r^{15})$, donc par convergence dominée $\E(r^{X_T/10})=r^{10}$.
-Avec $q=\PP(X_T=150)$ : $q\,r^{15}+(1-q)\,r^0=r^{10}$, soit
+On mène le calcul pour un seuil $A$ quelconque, puis on prend $A=150$. D'après le lemme et les bornes établis en préliminaire,
+$X_T\in\{0,A\}$ p.s. Il suffit donc de calculer $q=\PP(X_T=A)$. Distinguons deux cas.
+
+\emph{Cas $p=\frac12$.} D'après la question 1, $(X_n)$ est une martingale. Pour tout $n$, le temps constant $n$ est un temps
+d'arrêt borné, donc $\E(X_n)=\E(X_0)=100$ (C8.10, point 1).
+
+Mais $T$ n'est pas borné ; passons donc à la limite. Comme $T<+\infty$ p.s., $X_n=W_{n\wedge T}\to W_T=X_T$ p.s. De plus
+$0\le X_n\le A$, donc le théorème de convergence dominée (C8.11, point 2) donne $\E(X_T)=100$.
+
+Or $\E(X_T)=A\,q$, d'où $q=\frac{100}A$. Pour $A=150$, on trouve $\PP(X_T=150)=\frac23$.
+
+\emph{Cas $p\neq\frac12$.} On utilise la martingale suivante, classique dans le problème de la ruine du joueur (hors cours).
+Posons $r=\frac{1-p}p$, qui est différent de $1$, et $M_n=r^{X_n/10}$.
+
+Montrons que $(M_n)$ est une martingale. Elle est adaptée, comme fonction mesurable de $X_n$. Elle est bornée, car
+$X_n/10\in\{0,\dots,m\}$ donne $0<M_n\le\max(1,r^m)$. De plus, d'après l'écriture de $X_{n+1}$ obtenue à la question 1,
+\begin{align*}
+M_{n+1}&=M_n\,r^{\varepsilon_{n+1}\1_{\{T>n\}}}\\
+&=M_n\bigl(\1_{\{T\le n\}}+\1_{\{T>n\}}\,r^{\varepsilon_{n+1}}\bigr).
+\end{align*}
+Les variables $M_n$ et $\1_{\{T>n\}}$ sont $\F_n$-mesurables et bornées. Quant à $r^{\varepsilon_{n+1}}$, elle est bornée et
+indépendante de $\F_n$. Par C6.5, points 2, 4 et 7, on a donc
+\[\E(M_{n+1}\mid\F_n)=M_n\bigl(\1_{\{T\le n\}}+\1_{\{T>n\}}\,\E(r^{\varepsilon_{n+1}})\bigr)\quad\text{p.s.}\]
+Or
+\begin{align*}
+\E(r^{\varepsilon_{n+1}})&=p\,r+\frac{1-p}r\\
+&=(1-p)+p\\
+&=1.
+\end{align*}
+Donc $\E(M_{n+1}\mid\F_n)=M_n$ p.s., et $(M_n)$ est une martingale (C8.4) pour tout $p\in\,]0,1[$.
+
+On raisonne alors comme dans le premier cas. Le théorème d'arrêt pour le temps borné $n$ donne $\E(M_n)=M_0=r^{10}$.
+Comme $T<+\infty$ p.s., $M_n\to r^{X_T/10}$ p.s. ; de plus $0<M_n\le\max(1,r^m)$. La convergence dominée donne donc
+\[\E\bigl(r^{X_T/10}\bigr)=r^{10}.\]
+Puisque $X_T\in\{0,A\}$ p.s., cela s'écrit $q\,r^{A/10}+(1-q)\,r^0=r^{10}$. Comme $r^{A/10}\neq1$, on en tire
 \begin{equation}\label{eq:ruine}
-\PP(X_T=150)=\frac{1-r^{10}}{1-r^{15}},\qquad r=\frac{1-p}p,\qquad\text{et plus généralement}\quad
-\PP(X_T=A)=\frac{1-r^{X_0/d}}{1-r^{A/d}}.
+\PP(X_T=A)=\frac{1-r^{X_0/d}}{1-r^{A/d}}=\frac{1-r^{10}}{1-r^{A/10}},\qquad r=\frac{1-p}p,\quad d=10.
 \end{equation}
+Pour $A=150$, on a ainsi $\PP(X_T=150)=\frac{1-r^{10}}{1-r^{15}}$. Par exemple :
+\begin{align*}
+p=0{,}6,\ r=\tfrac23&:\qquad\PP(X_T=150)=\frac{1-(2/3)^{10}}{1-(2/3)^{15}}\approx0{,}985\,;\\
+p=0{,}4,\ r=\tfrac32&:\qquad\PP(X_T=150)=\frac{(3/2)^{10}-1}{(3/2)^{15}-1}\approx0{,}130.
+\end{align*}
+Dans tous les cas, cette probabilité diffère de $p$ en général.
 \begin{resultat}
 $\PP(X_T=150)\neq p$ en général : $\PP(X_T=150)=\frac23$, $\PP(X_T=0)=\frac13$ si $p=\frac12$ ; $\PP(X_T=150)=\dfrac{1-r^{10}}{1-r^{15}}$ si $p\neq\frac12$.
-Par ex.\ $p=0{,}6$ : $0{,}985$ ; $p=0{,}4$ : $0{,}130$.
+Par ex.\ $p=0{,}6$ : $\frac{1-(2/3)^{10}}{1-(2/3)^{15}}\approx0{,}985$ ; $p=0{,}4$ : $\frac{(3/2)^{10}-1}{(3/2)^{15}-1}\approx0{,}130$.
 \end{resultat}
-(Valeurs recalculées avec awk, et contrôlées par itération exacte de la loi de la chaîne tuée en $0$ et $15$.)
 
-\question{3} \emph{Calculer $\E[X_T]$ en fonction de $p$ et $A$.}
+\question{3}{Calculer $\E[X_T]$ en fonction de $p$ et $A$.}
 
-$X_T\in\{0,A\}$ p.s., donc $\E(X_T)=A\,\PP(X_T=A)+0$. Avec $X_0=100$, $d=10$, $A\in10\N$, $A>X_0$ et \eqref{eq:ruine} :
+Calculons $\E(X_T)$ à l'aide de la loi obtenue à la question 2. Comme $X_T\in\{0,A\}$ p.s.,
+\begin{align*}
+\E(X_T)&=A\,\PP(X_T=A)+0\cdot\PP(X_T=0)\\
+&=A\,\PP(X_T=A).
+\end{align*}
+Il suffit donc de reporter $\PP(X_T=A)$ : la formule \eqref{eq:ruine} avec $X_0=100$ et $d=10$ pour $p\neq\frac12$, et la
+valeur $\PP(X_T=A)=\frac{100}A$ pour $p=\frac12$.
+
+Pour $A=150$, on obtient $\E(X_T)=150\,\PP(X_T=150)$. Avec les valeurs exactes de la question 2, il vient
+$\E(X_T)\approx147{,}7$ pour $p=0{,}6$, et $\E(X_T)\approx19{,}5$ pour $p=0{,}4$.
 \begin{resultat}
 \[\E(X_T)=A\,\frac{1-r^{X_0/d}}{1-r^{A/d}}=A\,\frac{1-r^{10}}{1-r^{A/10}}\quad(p\neq\tfrac12),\qquad \E(X_T)=X_0=100\quad(p=\tfrac12).\]
 Pour $A=150$ : $\E(X_T)\approx147{,}7$ si $p=0{,}6$ ; $\approx19{,}5$ si $p=0{,}4$. (La formule « $\E(X_T)=pA$ » qui découlerait de
 l'énoncé est fausse.)
 \end{resultat}
-\emph{Remarque.} Pour tout $p$, $N_n=X_n-10(2p-1)(n\wedge T)$ est une martingale (Q1) dominée par $150+10T\in L^1$ ; l'arrêt donne
-$\E(X_T)-100=10(2p-1)\,\E(T)$ : le gain moyen est « dérive par période $\times$ durée moyenne ». Numériquement $\E(T)\approx23{,}9$ ($p=0{,}6$),
-$50$ ($p=\frac12$, $=ab$ par C8.13), $40{,}3$ ($p=0{,}4$).
 
-\question{4} \emph{Interprétation financière ; probabilité de profit si $p>0{,}5$.}
+\question{4}{Interprétation financière ; probabilité de profit si $p>0{,}5$.}
 
-Le modèle est une marche aléatoire de pas $\pm10$ avec règle de sortie \emph{take-profit} à $150$ et \emph{stop-loss} à $0$.
+Le modèle décrit un actif dont la valeur de la position évolue par pas de $\pm10$, avec une règle de sortie à deux seuils :
+une prise de bénéfice (\emph{take-profit}) à $150$ et une limite de perte (\emph{stop-loss}) à $0$. Le profit correspond
+donc à l'événement $\{X_T=150\}$.
+
+Pour comparer les cas, écrivons la probabilité de profit pour $A=150$ sous une forme valable pour tout $p$. Si $r\neq1$, on
+factorise
+\[1-r^{10}=(1-r^5)(1+r^5),\qquad 1-r^{15}=(1-r^5)(1+r^5+r^{10}).\]
+La question 2 donne alors
+\begin{align*}
+\PP(X_T=150)&=\frac{1+r^5}{1+r^5+r^{10}}\\
+&=1-\frac{1}{r^{-10}+r^{-5}+1}.
+\end{align*}
+De plus, cette expression vaut $\frac23$ pour $r=1$, ce qui est aussi la valeur trouvée pour $p=\frac12$.
+
+Or le dénominateur $r^{-10}+r^{-5}+1$ décroît strictement avec $r$. Donc $\PP(X_T=150)$ est une fonction strictement
+décroissante de $r$. Comme $r=\frac1p-1$ décroît strictement avec $p$, la probabilité de profit est une fonction strictement
+croissante de $p$. Distinguons alors les cas.
 \begin{itemize}
-  \item $p=\frac12$ (marché « équitable », martingale) : quelle que soit la règle de sortie par temps d'arrêt (avec processus arrêté
-  borné et $T<\infty$ p.s.), $\E(X_T)=X_0$ : \emph{aucune stratégie d'arrêt ne crée de gain moyen}. Elle ne fait que redistribuer : ici gain de $50$
-  avec probabilité $\frac23$, perte de $100$ avec probabilité $\frac13$.
-  \item $p>\frac12$ : $(X_n)$ est une sous-martingale, $\E(X_T)>X_0$ : investir est favorable. Pour $p=0{,}6$, la probabilité de
-  finir en profit (atteindre $150$) est $\approx0{,}985$ ; pour $p=0{,}55$, $\approx0{,}910$. « À long terme » sans objectif
-  ($A\to\infty$), la probabilité de n'être jamais ruiné vaut $1-r^{10}$ ($\approx0{,}983$ pour $p=0{,}6$, $\approx0{,}866$ pour $p=0{,}55$).
-  \item Stratégie : n'investir que si $p>\frac12$ ; plus $p$ est grand, plus la probabilité d'atteindre l'objectif est élevée
-  (elle croît avec $p$ : $\PP(X_T=150)=\frac{1+r^5}{1+r^5+r^{10}}=1-\frac{r^{10}}{1+r^5+r^{10}}$ est décroissante en $r$, et $r=\frac{1-p}{p}$ décroît avec $p$).
+  \item Si $p=\frac12$, le marché est équitable et $(X_n)$ est une martingale. D'après la question 3, $\E(X_T)=X_0$, et ce
+  quel que soit le seuil $A$. Ainsi la règle de sortie ne crée aucun gain moyen : elle ne fait que répartir le risque, ici un
+  gain de $50$ avec probabilité $\frac23$ contre une perte de $100$ avec probabilité $\frac13$.
+  \item Si $p>\frac12$, on a $r<1$ et $(X_n)$ est une sous-martingale. Par la stricte croissance établie ci-dessus,
+  $\PP(X_T=150)>\frac23$, donc $\E(X_T)=150\,\PP(X_T=150)>100$ : l'investissement est favorable.
+
+  Numériquement, pour $p=0{,}6$, la probabilité de profit vaut $\frac{1-(2/3)^{10}}{1-(2/3)^{15}}\approx0{,}985$. Pour
+  $p=0{,}55$, on a $r=\frac9{11}$ et elle vaut $\frac{1-(9/11)^{10}}{1-(9/11)^{15}}\approx0{,}910$.
+
+  À long terme, c'est-à-dire pour un objectif $A$ de plus en plus élevé, on a $r^{A/10}\to0$. La formule \eqref{eq:ruine}
+  donne donc
+  \[\PP(X_T=A)=\frac{1-r^{10}}{1-r^{A/10}}\xrightarrow[A\to+\infty]{}1-r^{10}.\]
+  Ainsi la probabilité de s'enrichir indéfiniment sans être ruiné vaut $1-r^{10}$, soit $1-(2/3)^{10}\approx0{,}983$ pour
+  $p=0{,}6$ et $1-(9/11)^{10}\approx0{,}866$ pour $p=0{,}55$.
 \end{itemize}
+La stratégie optimale est donc de n'investir que si $p>\frac12$. De plus, plus $p$ est grand, plus la probabilité d'atteindre
+l'objectif est élevée.
 \begin{resultat}
-Si $p>\frac12$ : $\PP(\text{profit})=\PP(X_T=150)=\frac{1-r^{10}}{1-r^{15}}>\frac23$ (ex.\ $0{,}985$ pour $p=0{,}6$), et $\E(X_T)>100$.
+Si $p>\frac12$ : $\PP(\text{profit})=\PP(X_T=150)=\frac{1-r^{10}}{1-r^{15}}>\frac23$ (ex.\ $\approx0{,}985$ pour $p=0{,}6$), et $\E(X_T)>100$.
 \end{resultat}
 
-\question{5} \emph{Et si $p<0{,}5$ ?}
+\question{5}{Et si $p<0{,}5$ ?}
 
-Alors $r>1$, $(X_n)$ est une sur-martingale et $\E(X_T)<X_0=100$ (C8.10, point 2, appliqué en $n\wedge T$ puis convergence dominée) :
-toute règle de sortie fait perdre en moyenne. $\PP(X_T=150)=\frac{r^{10}-1}{r^{15}-1}\approx r^{-5}$ pour $r$ grand, est faible :
-$0{,}334$ pour $p=0{,}45$, $0{,}130$ pour $p=0{,}4$. Sans objectif ($A\to\infty$), $\frac{r^{10}-1}{r^{A/10}-1}\to0$ : la ruine est
-\emph{certaine} à long terme (c'est aussi le cas pour $p=\frac12$, puisque $\frac{X_0}A\to0$).
+Supposons $p<\frac12$, de sorte que $r>1$. D'après la question 1, $(X_n)$ est une sur-martingale, donc $\E(X_n)\le\E(X_0)=100$
+pour tout $n$ (C8.3, point 2). Or $0\le X_n\le A$ et $X_n\to X_T$ p.s. ; par convergence dominée, on obtient $\E(X_T)\le100$
+quel que soit le seuil $A$.
+
+Pour $A=150$, la décroissance stricte en $r$ établie à la question 4 donne même $\PP(X_T=150)<\frac23$. Par conséquent
+$\E(X_T)=150\,\PP(X_T=150)<100$ : l'investisseur perd en moyenne.
+
+De plus, la probabilité de profit $\PP(X_T=150)=\frac{r^{10}-1}{r^{15}-1}$ est faible, de l'ordre de $r^{-5}$ lorsque $r$ est
+grand. Elle vaut $\frac{(11/9)^{10}-1}{(11/9)^{15}-1}\approx0{,}334$ pour $p=0{,}45$, et
+$\frac{(3/2)^{10}-1}{(3/2)^{15}-1}\approx0{,}130$ pour $p=0{,}4$.
+
+Enfin, à long terme, si l'on ne fixe pas d'objectif, on a $r^{A/10}\to+\infty$, donc
+\[\PP(X_T=A)=\frac{r^{10}-1}{r^{A/10}-1}\xrightarrow[A\to+\infty]{}0:\]
+la ruine est certaine. C'est d'ailleurs aussi le cas pour $p=\frac12$, puisque $\PP(X_T=A)=\frac{X_0}A\to0$.
 \begin{resultat}
 $p<\frac12$ : espérance de gain négative ($\E(X_T)\approx19{,}5$ pour $p=0{,}4$), probabilité de profit faible ($0{,}130$ pour $p=0{,}4$),
 ruine certaine si l'on ne fixe pas d'objectif.
 \end{resultat}
 
-\question{6} \emph{Montrer, par la formule des probabilités totales, que $\E(X_{n+1}\mid\F_n)=X_n$ avant l'arrêt.}
+\question{6}{Montrer, par la formule des probabilités totales, que $\E(X_{n+1}\mid\F_n)=X_n$ avant l'arrêt.}
 
-Sur $\{T>n\}$, $X_{n+1}=X_n+10$ si $\varepsilon_{n+1}=1$ et $X_n-10$ sinon ; les événements $\{\varepsilon_{n+1}=1\}$, $\{\varepsilon_{n+1}=-1\}$
-forment une partition de $\Omega$ (version conditionnelle de C1.13) :
-\[\1_{\{T>n\}}X_{n+1}=\1_{\{T>n\}}\bigl[(X_n+10)\1_{\{\varepsilon_{n+1}=1\}}+(X_n-10)\1_{\{\varepsilon_{n+1}=-1\}}\bigr].\]
-Comme $\1_{\{T>n\}}(X_n\pm10)$ est $\F_n$-mesurable et bornée (C6.5, point 4) et
-$\E(\1_{\{\varepsilon_{n+1}=\pm1\}}\mid\F_n)=\PP(\varepsilon_{n+1}=\pm1)$ par indépendance (C6.5, point 7) :
-\[\1_{\{T>n\}}\E(X_{n+1}\mid\F_n)=\1_{\{T>n\}}\bigl[p\,(X_n+10)+(1-p)(X_n-10)\bigr]=\1_{\{T>n\}}\bigl[X_n+10(2p-1)\bigr].\]
+Fixons $n\ge0$ et calculons $\E(X_{n+1}\mid\F_n)$ sur $\{T>n\}$ en conditionnant par le résultat de la période $n+1$. C'est
+la version conditionnelle de la formule des probabilités totales (C1.13).
+
+Les événements $\{\varepsilon_{n+1}=1\}$ et $\{\varepsilon_{n+1}=-1\}$ forment une partition de $\Omega$. Or, sur $\{T>n\}$, on a
+$X_{n+1}=X_n+10$ sur le premier et $X_{n+1}=X_n-10$ sur le second. Ainsi
+\[\1_{\{T>n\}}X_{n+1}=\1_{\{T>n\}}(X_n+10)\,\1_{\{\varepsilon_{n+1}=1\}}+\1_{\{T>n\}}(X_n-10)\,\1_{\{\varepsilon_{n+1}=-1\}}.\]
+Les variables $\1_{\{T>n\}}(X_n\pm10)$ sont $\F_n$-mesurables et bornées. De plus, les indicatrices
+$\1_{\{\varepsilon_{n+1}=\pm1\}}$ sont indépendantes de $\F_n$ ; on a donc, p.s.\ (C6.5, point 7),
+\[\E(\1_{\{\varepsilon_{n+1}=1\}}\mid\F_n)=p,\qquad\E(\1_{\{\varepsilon_{n+1}=-1\}}\mid\F_n)=1-p.\]
+En prenant l'espérance conditionnelle et en sortant ce qui est connu (C6.5, points 2 et 4), il vient
+\begin{align*}
+\1_{\{T>n\}}\,\E(X_{n+1}\mid\F_n)&=\1_{\{T>n\}}\bigl[p\,(X_n+10)+(1-p)(X_n-10)\bigr]\\
+&=\1_{\{T>n\}}\bigl[X_n+10(2p-1)\bigr]\quad\text{p.s.}
+\end{align*}
+Avant l'arrêt, l'espérance conditionnelle de $X_{n+1}$ est donc la moyenne des deux valeurs possibles pondérée par leurs
+probabilités. Elle vaut $X_n$ si et seulement si $p=\frac12$, ce qui retrouve la question 1.
 \begin{resultat}
 Avant l'arrêt, $\E(X_{n+1}\mid\F_n)=p(X_n+10)+(1-p)(X_n-10)=X_n+10(2p-1)$ : égal à $X_n$ si et seulement si $p=\frac12$ (même conclusion qu'en Q1).
 \end{resultat}
 
-\question{7} \emph{Doob : $X_T=150$ avec probabilité $p$ ?} Voir Q2 : l'arrêt de Doob (temps borné $n\wedge T$, puis $T<\infty$ p.s.\ et
-convergence dominée) donne $\PP(X_T=150)=\frac{X_0}{A}=\frac23$ si $p=\frac12$ et \eqref{eq:ruine} sinon ; l'affirmation
-« $\PP(X_T=150)=p$ » est fausse en général (pour $p=\frac12$ : $\frac23\neq\frac12$). Numériquement (awk, dichotomie), l'égalité
-$\frac{1-r^{10}}{1-r^{15}}=p$ n'a lieu, dans $]0,1[$, que pour la valeur isolée $p\approx0{,}472$ : simple coïncidence.
+\question{7}{Doob : $X_T=150$ avec probabilité $p$ ?}
 
-\question{8} \emph{$\E(X_T)$ par les propriétés de martingale.} Voir Q3 : $\E(X_T)=\E(X_0)=100$ pour $p=\frac12$ (martingale arrêtée bornée) ;
-pour $p\neq\frac12$, la martingale $r^{X_n/10}$ donne $\E(X_T)=A\frac{1-r^{10}}{1-r^{A/10}}$.
+\emph{Remarque sur l'énoncé.} Comme à la question 2, l'affirmation « $\PP(X_T=150)=p$ » est fausse en général ; on établit
+donc la valeur exacte.
 
-\question{9} \emph{Interprétation : $p$ = probabilité de rendement positif, $A$ = seuil.} Voir Q4--Q5 : $p$ fixe le signe de la dérive
-$10(2p-1)$ par période, donc le caractère favorable ($p>\frac12$), équitable ($p=\frac12$) ou défavorable ($p<\frac12$) de l'investissement ;
-la règle (seuils $0$ et $A$) ne change pas ce signe, elle fixe seulement le compromis probabilité de gain / taille du gain.
+La question 2 applique précisément le théorème d'arrêt de Doob. On l'utilise d'abord pour les temps d'arrêt bornés $n$, et
+pour la martingale $(X_n)$ si $p=\frac12$, ou $(r^{X_n/10})$ si $p\neq\frac12$. Ensuite, on passe à la limite grâce à
+$T<+\infty$ p.s.\ et au théorème de convergence dominée, les processus arrêtés étant bornés.
 
-\question{10} \emph{Effet de $p$ et de $A$.} Valeurs de $\PP(X_T=A)$ et $\E(X_T)$ ($X_0=100$, $d=10$, calcul awk) :
+On obtient ainsi $\PP(X_T=150)=\frac{X_0}A=\frac23$ si $p=\frac12$, et $\PP(X_T=150)=\frac{1-r^{10}}{1-r^{15}}$ sinon.
+Or, pour $p=\frac12$, cette probabilité vaut $\frac23\neq\frac12=p$, ce qui suffit à réfuter l'affirmation de l'énoncé.
+\begin{resultat}
+$\PP(X_T=150)=\frac23$ si $p=\frac12$, et $\PP(X_T=150)=\frac{1-r^{10}}{1-r^{15}}$ si $p\neq\frac12$ ; l'affirmation
+« $\PP(X_T=150)=p$ » est fausse en général.
+\end{resultat}
+
+\question{8}{$\E(X_T)$ par les propriétés de martingale.}
+
+Calculons $\E(X_T)$ directement à partir des propriétés de martingale établies à la question 2.
+
+Si $p=\frac12$, $(X_n)$ est une martingale bornée par $A$, et $T<+\infty$ p.s. Le théorème d'arrêt en $n$ puis la convergence
+dominée donnent donc $\E(X_T)=\E(X_0)=100$, sans qu'il soit nécessaire de connaître la loi de $X_T$.
+
+Si $p\neq\frac12$, la même démarche appliquée à la martingale bornée $(r^{X_n/10})$ donne $\E(r^{X_T/10})=r^{10}$. Comme
+$X_T\in\{0,A\}$ p.s., on en déduit $\PP(X_T=A)$ par \eqref{eq:ruine}, puis $\E(X_T)=A\,\PP(X_T=A)$.
+\begin{resultat}
+$\E(X_T)=100$ si $p=\frac12$, et $\E(X_T)=A\,\dfrac{1-r^{10}}{1-r^{A/10}}$ si $p\neq\frac12$.
+\end{resultat}
+
+\question{9}{Interprétation : $p$ = probabilité de rendement positif, $A$ = seuil.}
+
+Le paramètre $p$ fixe le signe de la dérive par période. En effet, d'après la question 1, l'espérance du gain de la période
+$n+1$ sachant $\F_n$, avant l'arrêt, vaut $10(2p-1)$. L'investissement est donc favorable si $p>\frac12$ (sous-martingale),
+équitable si $p=\frac12$ (martingale) et défavorable si $p<\frac12$ (sur-martingale).
+
+Or la règle de sortie à seuils $0$ et $A$ ne change pas ce signe : d'après les questions 3 à 5, $\E(X_T)$ est égale à $X_0$ si
+$p=\frac12$, supérieure à $X_0$ si $p>\frac12$ et inférieure si $p<\frac12$.
+
+Ainsi le choix de $A$ règle seulement le compromis entre la probabilité d'atteindre l'objectif et la taille du gain visé.
+Un objectif plus ambitieux rapporte davantage lorsqu'il est atteint, mais il est atteint moins souvent, comme le précise la
+question 10.
+\begin{resultat}
+$p$ fixe le signe de la dérive $10(2p-1)$ : investissement favorable ($p>\frac12$), équitable ($p=\frac12$) ou défavorable
+($p<\frac12$) ; le seuil $A$ ne change pas ce signe et règle seulement le compromis entre probabilité et taille du gain.
+\end{resultat}
+
+\question{10}{Effet de $p$ et de $A$.}
+
+Étudions les variations de $\PP(X_T=A)$ et de $\E(X_T)$ en fonction de $p$ et de $A$. Posons $k=A/10$, entier strictement
+supérieur à $10$.
+
+\emph{Variation en $p$.} Pour $r\neq1$, en simplifiant par $1-r$ dans \eqref{eq:ruine}, on obtient
+\begin{align*}
+\PP(X_T=A)&=\frac{\sum_{i=0}^{9}r^i}{\sum_{i=0}^{k-1}r^i}\\
+&=\frac{1}{1+\sum_{j=10}^{k-1}\frac{r^j}{\sum_{i=0}^{9}r^i}},
+\qquad\text{avec}\quad\frac{r^j}{\sum_{i=0}^{9}r^i}=\frac1{\sum_{i=0}^{9}r^{i-j}}.
+\end{align*}
+De plus, cette expression vaut $\frac{10}k=\frac{100}A$ pour $r=1$, ce qui est la valeur trouvée pour $p=\frac12$.
+
+Or, pour $j\ge10$ et $i\le9$, l'exposant $i-j$ est strictement négatif. Donc chaque $r^{i-j}$ est strictement décroissant en
+$r$, et chaque terme $\frac{r^j}{\sum_ir^i}$ est strictement croissant en $r$. Par conséquent $\PP(X_T=A)$ est strictement
+décroissante en $r$, donc strictement croissante en $p$. Il en va de même de $\E(X_T)=A\,\PP(X_T=A)$ à $A$ fixé.
+
+\emph{Variation en $A$.} À $p$ fixé, la même écriture montre que $\PP(X_T=A)$ décroît strictement quand $k$ augmente,
+puisque l'on ajoute des termes strictement positifs au dénominateur. Pour l'espérance, distinguons les cas.
+\begin{itemize}
+  \item Si $p=\frac12$, $\E(X_T)=X_0$ ne dépend pas de $A$.
+  \item Si $p>\frac12$, on a $r<1$ et $\E(X_T)=10(1-r^{10})\,\frac{k}{1-r^k}$. Or la fonction $x\mapsto1-r^x$ est concave sur
+  $\R_+$ et nulle en $0$ ; donc $x\mapsto\frac{1-r^x}x$ est décroissante sur $\R_+^*$. Ainsi $\E(X_T)$ croît avec $A$.
+  De plus $r^k\to0$, d'où $\E(X_T)\sim A(1-r^{10})$ quand $A\to+\infty$.
+  \item Si $p<\frac12$, on a $r>1$. Comme $r^{A/10}$ croît exponentiellement en $A$,
+  \[\E(X_T)=A\,\frac{r^{10}-1}{r^{A/10}-1}\xrightarrow[A\to+\infty]{}0.\]
+\end{itemize}
+
+Le tableau suivant donne des valeurs approchées pour $X_0=100$ et $d=10$, calculées avec \eqref{eq:ruine} et
+$\E(X_T)=A\,\PP(X_T=A)$ ; il illustre ces variations.
 \begin{center}
 \small\begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -270,6 +546,8 @@ $A=150$ : $\PP(X_T=A)$ / $\E(X_T)$ & $0{,}130$ / $19{,}5$ & $0{,}334$ / $50{,}1$
 $A=200$ : $\PP(X_T=A)$ / $\E(X_T)$ & $0{,}0170$ / $3{,}41$ & $0{,}119$ / $23{,}7$ & $0{,}500$ / $100$ & $0{,}881$ / $176$ & $0{,}983$ / $197$\\\bottomrule
 \end{tabular}
 \end{center}
+En conclusion, la probabilité de gain augmente avec $p$ et diminue quand l'objectif $A$ s'élève. Mais la rentabilité moyenne
+ne dépend de $A$ que si $p\neq\frac12$, et dans le sens de la dérive.
 \begin{resultat}
 $\PP(X_T=A)$ croît avec $p$ et décroît avec $A$. $\E(X_T)=A\,\PP(X_T=A)$ vaut toujours $X_0$ si $p=\frac12$ ; si $p>\frac12$ elle
 croît avec $A$ ($\sim A(1-r^{10})$) ; si $p<\frac12$ elle tend vers $0$ quand $A\to\infty$ (ruine quasi certaine).
@@ -279,44 +557,84 @@ croît avec $A$ ($\sim A(1-r^{10})$) ; si $p<\frac12$ elle tend vers $0$ quand $
 % =====================================================================
 \begin{exo}[Sortie d'un intervalle asymétrique]
 
-On suppose, comme à l'exercice 1, $S_n=Z_1+\dots+Z_n$ avec $(Z_i)$ i.i.d.\ de loi $\PP(Z_i=\pm1)=\frac12$ et $\F_n=\sigma(Z_1,\dots,Z_n)$.
-On note $c=\frac{b-a}2$.
+On suppose, comme à l'exercice 1, que $S_n=Z_1+\dots+Z_n$, où $(Z_i)$ est une suite de variables indépendantes de loi
+$\PP(Z_i=\pm1)=\frac12$, et que $\F_n=\sigma(Z_1,\dots,Z_n)$. On note $c=\frac{b-a}2$.
 
-\question{1} \emph{Montrer que $Y_n=\dfrac{\cos\bigl(\lambda[S_n-c]\bigr)}{(\cos\lambda)^n}$ est une martingale si $\cos\lambda\neq0$.}
+\question{1}{Montrer que $Y_n=\dfrac{\cos\bigl(\lambda[S_n-c]\bigr)}{(\cos\lambda)^n}$ est une martingale si $\cos\lambda\neq0$.}
 
-$Y_n$ est $\F_n$-mesurable (fonction continue de $S_n$) et $|Y_n|\le|\cos\lambda|^{-n}$, donc intégrable. Avec $x_n=\lambda(S_n-c)$,
-$\F_n$-mesurable, et $Z_{n+1}$ indépendante de $\F_n$ (C3.11), le gel (C6.6) ou C6.5, points 2, 4, 7 donnent comme à l'exercice 1 :
-\[\E\bigl(\cos(x_n+\lambda Z_{n+1})\mid\F_n\bigr)=\cos x_n\,\E\cos(\lambda Z_{n+1})-\sin x_n\,\E\sin(\lambda Z_{n+1})=\cos\lambda\,\cos x_n\quad\text{p.s.}\]
-Donc $\E(Y_{n+1}\mid\F_n)=(\cos\lambda)^{-(n+1)}\cos\lambda\cos x_n=Y_n$ p.s.
+Soit $\lambda\in\R$ tel que $\cos\lambda\neq0$. Montrons, comme à la question 1 de l'exercice 1, que $(Y_n)$ est adaptée,
+intégrable et vérifie $\E(Y_{n+1}\mid\F_n)=Y_n$ p.s.\ pour tout $n$ ; la caractérisation en temps discret (C8.4) permettra
+alors de conclure.
+
+Fixons $n\ge0$. La variable $Y_n$ est $\F_n$-mesurable, comme fonction continue de $S_n$. De plus $|Y_n|\le|\cos\lambda|^{-n}$,
+donc $Y_n$ est intégrable.
+
+Posons $x_n=\lambda(S_n-c)$, qui est $\F_n$-mesurable. On a $\lambda(S_{n+1}-c)=x_n+\lambda Z_{n+1}$, et $Z_{n+1}$ est
+indépendante de $\F_n$ (C3.11). Toutes les variables en jeu étant bornées, on obtient
+\begin{align*}
+\E\bigl(\cos(x_n+\lambda Z_{n+1})\mid\F_n\bigr)
+&=\cos x_n\,\E\bigl(\cos(\lambda Z_{n+1})\bigr)-\sin x_n\,\E\bigl(\sin(\lambda Z_{n+1})\bigr)\\
+&=\cos\lambda\,\cos x_n\quad\text{p.s.}
+\end{align*}
+La première égalité vient de la formule d'addition, puis de la linéarité, de la propriété « on sort ce qui est connu » et de
+l'indépendance (C6.5, points 2, 4 et 7). La seconde résulte des valeurs $\E\cos(\lambda Z_{n+1})=\cos\lambda$ et
+$\E\sin(\lambda Z_{n+1})=0$ calculées à l'exercice 1.
+
+En multipliant par la constante $(\cos\lambda)^{-(n+1)}$, on obtient
+\begin{align*}
+\E(Y_{n+1}\mid\F_n)&=(\cos\lambda)^{-(n+1)}\cos\lambda\,\cos x_n\\
+&=Y_n\quad\text{p.s.}
+\end{align*}
+Enfin $Y_0=\cos(-\lambda c)=\cos(\lambda c)$ par parité.
 \begin{resultat}
 Pour tout $\lambda$ tel que $\cos\lambda\neq0$, $(Y_n)$ est une $(\F_n)$-martingale (C8.4), de valeur initiale $Y_0=\cos(\lambda c)=\cos\bigl(\tfrac12\lambda(b-a)\bigr)$.
 \end{resultat}
 
-\question{2} \emph{Pour $T$ le temps d'absorption en $-a$ ou $b$ ($a,b\in\N^*$) et $0<\lambda<\frac\pi{a+b}$, montrer
-$\E\bigl((\cos\lambda)^{-T}\bigr)=\dfrac{\cos(\frac12\lambda(b-a))}{\cos(\frac12\lambda(b+a))}$.}
+\question{2}{Pour $T$ le temps d'absorption en $-a$ ou $b$ ($a,b\in\N^*$) et $0<\lambda<\frac\pi{a+b}$, montrer
+$\E\bigl((\cos\lambda)^{-T}\bigr)=\frac{\cos(\frac12\lambda(b-a))}{\cos(\frac12\lambda(b+a))}$.}
 
-On reprend les étapes de l'exercice 1.
-\begin{enumerate}
-  \item \emph{Signes.} $a+b\ge2$, donc $0<\lambda<\frac\pi2$ et $0<\cos\lambda<1$ ; et $0<\frac12\lambda(a+b)<\frac\pi2$, donc
-  $\cos(\frac12\lambda(a+b))>0$. $T=\inf\{n:\ S_n\in\{-a,b\}\}$ est un temps d'arrêt (C8.7).
-  \item \emph{Encadrement.} Pas de $\pm1$ : $-a\le S_{n\wedge T}\le b$, donc $S_{n\wedge T}-c\in\bigl[-\frac{a+b}2,\frac{a+b}2\bigr]$
-  et $|\lambda(S_{n\wedge T}-c)|\le\frac12\lambda(a+b)<\frac\pi2$. Par parité et décroissance de $\cos$ sur $[0,\frac\pi2]$ :
-  $\cos(\lambda(S_{n\wedge T}-c))\ge\cos(\frac12\lambda(a+b))>0$.
-  \item \emph{Arrêt borné.} $\E(Y_{n\wedge T})=Y_0=\cos(\frac12\lambda(b-a))$ (C8.10, point 1, temps d'arrêt $n\wedge T\le n$), d'où
-  $\cos(\frac12\lambda(a+b))\,\E((\cos\lambda)^{-(n\wedge T)})\le\cos(\frac12\lambda(b-a))$.
-  \item \emph{$T<\infty$ p.s.} Convergence monotone ($(\cos\lambda)^{-(n\wedge T)}\uparrow(\cos\lambda)^{-T}$, $=+\infty$ sur $\{T=\infty\}$) :
-  $\E((\cos\lambda)^{-T})\le\frac{\cos(\frac12\lambda(b-a))}{\cos(\frac12\lambda(a+b))}<\infty$, donc $T<\infty$ p.s.
-  \item \emph{Passage à la limite.} $|Y_{n\wedge T}|\le(\cos\lambda)^{-T}\in L^1$ et $Y_{n\wedge T}\to Y_T$ p.s. : par convergence dominée
-  (C8.11, point 2), $\E(Y_T)=\cos(\frac12\lambda(b-a))$.
-  \item \emph{Valeur en $T$.} Si $S_T=b$ : $S_T-c=\frac{a+b}2$ ; si $S_T=-a$ : $S_T-c=-\frac{a+b}2$. Par parité,
-  $\cos(\lambda(S_T-c))=\cos(\frac12\lambda(a+b))$ p.s., d'où $Y_T=\cos(\frac12\lambda(a+b))\,(\cos\lambda)^{-T}$.
-\end{enumerate}
+Soient $a,b\in\N^*$ et $\lambda\in\,]0,\frac\pi{a+b}[$. On suit la démarche de l'exercice 1 : arrêt en un temps borné,
+finitude de $T$ par convergence monotone, puis passage à la limite par convergence dominée.
+
+Comme $a+b\ge2$, on a $0<\lambda<\frac\pi2$, donc $0<\cos\lambda<1$. De plus $0<\frac12\lambda(a+b)<\frac\pi2$, donc
+$\cos(\frac12\lambda(a+b))>0$.
+
+Le temps $T=\inf\{n\ge0:\ S_n\in\{-a,b\}\}$ est le temps d'entrée de la suite adaptée $(S_n)$ dans le borélien $\{-a,b\}$ ;
+c'est donc un temps d'arrêt (C8.7). Enfin, la question 1 s'applique puisque $\cos\lambda\neq0$ : $(Y_n)$ est une martingale.
+
+\emph{Encadrement.} Fixons $n\ge0$. Le raisonnement par récurrence de l'exercice 1, question 2, s'adapte mot pour mot aux
+barrières $-a$ et $b$. En effet, les pas valent $\pm1$, $S_0=0\in\,]-a,b[$, et sur $\{T\ge k+1\}$ la variable entière $S_k$
+est dans $[-a+1,b-1]$, d'où $S_{k+1}\in[-a,b]$.
+
+On obtient ainsi $-a\le S_{n\wedge T}\le b$, donc $S_{n\wedge T}-c\in\bigl[-\frac{a+b}2,\frac{a+b}2\bigr]$, puis
+\[|\lambda(S_{n\wedge T}-c)|\le\tfrac12\lambda(a+b)<\tfrac\pi2.\]
+Comme $\cos$ est paire et décroissante sur $[0,\frac\pi2]$, il vient $\cos(\lambda(S_{n\wedge T}-c))\ge\cos(\frac12\lambda(a+b))>0$.
+
+\emph{Arrêt en un temps borné.} Le temps $n\wedge T$ est un temps d'arrêt borné par $n$. Le théorème d'arrêt de Doob
+(C8.10, point 1) donne donc $\E(Y_{n\wedge T})=Y_0=\cos(\frac12\lambda(b-a))$.
+
+Minorons alors $Y_{n\wedge T}$ grâce à l'encadrement (les deux membres sont bornés par $(\cos\lambda)^{-n}$). On obtient
+\[\cos\bigl(\tfrac12\lambda(a+b)\bigr)\,\E\bigl((\cos\lambda)^{-(n\wedge T)}\bigr)\le\cos\bigl(\tfrac12\lambda(b-a)\bigr).\]
+
+\emph{Finitude de $T$.} La suite $\bigl((\cos\lambda)^{-(n\wedge T)}\bigr)_n$ est positive et croît vers $(\cos\lambda)^{-T}$,
+qui vaut $+\infty$ sur $\{T=+\infty\}$. Par convergence monotone (C8.11, point 2),
+\[\E\bigl((\cos\lambda)^{-T}\bigr)\le\frac{\cos(\frac12\lambda(b-a))}{\cos(\frac12\lambda(a+b))}<+\infty.\]
+Donc $(\cos\lambda)^{-T}<+\infty$ p.s., c'est-à-dire $T<+\infty$ p.s.
+
+\emph{Passage à la limite.} Pour tout $n$,
+\[|Y_{n\wedge T}|\le(\cos\lambda)^{-(n\wedge T)}\le(\cos\lambda)^{-T},\]
+variable intégrable d'après ce qui précède. De plus $Y_{n\wedge T}\to Y_T$ p.s., puisque $T<+\infty$ p.s. Le théorème de
+convergence dominée (C8.11, point 2) donne donc $\E(Y_T)=\cos(\frac12\lambda(b-a))$.
+
+\emph{Valeur de $Y_T$.} Sur $\{T<+\infty\}$, si $S_T=b$ alors $S_T-c=\frac{a+b}2$, et si $S_T=-a$ alors $S_T-c=-\frac{a+b}2$.
+Dans les deux cas, par parité de $\cos$, $\cos(\lambda(S_T-c))=\cos(\frac12\lambda(a+b))$. Ainsi
+\[Y_T=\cos\bigl(\tfrac12\lambda(a+b)\bigr)\,(\cos\lambda)^{-T}\quad\text{p.s.}\]
+Enfin, en reportant dans $\E(Y_T)=\cos(\frac12\lambda(b-a))$ et en divisant par $\cos(\frac12\lambda(a+b))>0$, on obtient la
+formule annoncée.
 \begin{resultat}
 \[\E\bigl((\cos\lambda)^{-T}\bigr)=\frac{\cos\bigl(\frac12\lambda(b-a)\bigr)}{\cos\bigl(\frac12\lambda(b+a)\bigr)},\qquad0<\lambda<\frac\pi{a+b}.\]
 Pour $a=b$ on retrouve l'exercice 1, Q5.
 \end{resultat}
-\emph{Contrôle numérique} (itération exacte de la loi, awk) : $a=2$, $b=3$, $\lambda=0{,}5$ : $3{,}07$ des deux côtés.
-Comme à l'exercice 1, $T$ a un moment exponentiel, donc $T\in L^p$ pour tout $p$ ; à l'ordre 2 en $\lambda$ on retrouve $\E(T)=ab$ (C8.13).
 \end{exo}
 
 \end{document}

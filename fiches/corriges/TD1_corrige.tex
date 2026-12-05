@@ -1,208 +1,315 @@
 \documentclass[11pt,a4paper]{article}
 \input{../preambule.tex}
-% Encadré local pour les résultats (macro absente du préambule)
-\newtcolorbox{resultat}{fichebox,colback=gray!6,colframe=black!55}
-\newcommand{\question}[1]{\par\medskip\noindent\textbf{Question #1.}~}
+% Encadré local pour les résultats : cadre noir sobre, comme sur une copie
+\newtcolorbox{resultat}{enhanced,breakable,sharp corners,boxrule=0.5pt,colback=white,colframe=black,left=4pt,right=4pt,top=2pt,bottom=2pt}
+% \question{numéro}{rappel bref de la question}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{#1.}~\textit{#2}\par\smallskip}
 \begin{document}
 \fiche{TD1}{Corrigé -- Tribus et mesures de probabilité}{Sigma-algebra, Probability Measure}
 
-\textit{Corrigé rédigé du TD1. Renvois : « C1.4 » = fiche de cours C1, énoncé n°4 ; « C1.11, point 2 » = item 2 de
-la proposition C1.11. Tout au long, $\Omega$ est un ensemble non vide et « tribu » = \emph{sigma-algebra} au sens de C1.1 :
-contient $\emptyset$, stable par complémentaire (axiome (ii)) et par union dénombrable (axiome (iii)).}
+\textit{Les renvois de la forme « C1.11, point 2 » désignent l'énoncé n°11 de la fiche de cours C1, item 2.}
 
 % =====================================================================
 \begin{exo}[Tribu engendrée par un ensemble]
 
-\question{1} \emph{Soit $(\Tc_i)_{i\in I}$ une famille de tribus sur $\Omega$. Montrer que $\Tc:=\bigcap_{i\in I}\Tc_i$ est une tribu.}
+\question{1}{Une intersection $\bigcap_{i\in I}\Tc_i$ de tribus sur $\Omega$ est une tribu.}
 
-On suppose $I\neq\emptyset$ ; $I$ est \emph{quelconque} (fini, dénombrable ou non). (Pour $I=\emptyset$, la convention
-$\bigcap_{i\in\emptyset}\Tc_i=\Pc(\Omega)$ donne encore une tribu, C1.3, point 2.) Rappelons que
-$A\in\Tc\iff\forall i\in I,\ A\in\Tc_i$. On vérifie les trois axiomes de C1.1.
-\begin{enumerate}[label=(\roman*)]
-  \item Pour tout $i$, $\emptyset\in\Tc_i$ car $\Tc_i$ est une tribu (C1.1 (i)) ; donc $\emptyset\in\Tc$.
-  \item Soit $A\in\Tc$. Pour tout $i$, $A\in\Tc_i$, donc $A^c\in\Tc_i$ (C1.1 (ii) pour $\Tc_i$). Ainsi $A^c\in\Tc_i$ pour tout $i$, i.e.\ $A^c\in\Tc$.
-  \item Soit $(A_n)_{n\in\N}\subset\Tc$. Pour $i$ fixé, $(A_n)_n\subset\Tc_i$, donc $\bigcup_nA_n\in\Tc_i$ (C1.1 (iii) pour $\Tc_i$).
-  C'est vrai pour tout $i$, donc $\bigcup_nA_n\in\Tc$.
-\end{enumerate}
-Enfin $\Tc\subset\Tc_{i_0}\subset\Pc(\Omega)$ pour un $i_0\in I$.
+Soit $I$ un ensemble d'indices non vide et quelconque (fini, dénombrable ou non), et soit $(\Tc_i)_{i\in I}$ une famille de
+tribus sur $\Omega$. Posons
+\[\Tc:=\bigcap_{i\in I}\Tc_i.\]
+Ainsi, pour toute partie $A$ de $\Omega$, on a $A\in\Tc$ si et seulement si $A\in\Tc_i$ pour tout $i\in I$.
+
+Fixons $i_0\in I$. On a $\Tc\subset\Tc_{i_0}\subset\Pc(\Omega)$, donc $\Tc$ est une famille de parties de $\Omega$.
+Montrons qu'elle vérifie les trois axiomes de la définition d'une tribu (C1.1).
+
+\emph{Axiome (i).} Pour tout $i\in I$, $\Tc_i$ est une tribu, donc $\emptyset\in\Tc_i$. Par conséquent $\emptyset\in\Tc$.
+
+\emph{Axiome (ii).} Soit $A\in\Tc$ et soit $i\in I$. Alors $A\in\Tc_i$. Or $\Tc_i$ est stable par complémentaire, donc
+$A^c\in\Tc_i$. Ceci valant pour tout $i\in I$, on obtient $A^c\in\Tc$.
+
+\emph{Axiome (iii).} Soit $(A_n)_{n\in\N}$ une suite d'éléments de $\Tc$ et soit $i\in I$. Tous les $A_n$ appartiennent à
+$\Tc_i$. Or $\Tc_i$ est stable par union dénombrable, d'où $\bigcup_{n\in\N}A_n\in\Tc_i$. Ceci valant pour tout $i\in I$, on
+obtient $\bigcup_{n\in\N}A_n\in\Tc$.
+
+Ainsi $\Tc$ vérifie les trois axiomes : c'est une tribu sur $\Omega$. Notons que la dénombrabilité de $I$ n'a jamais servi.
 \begin{resultat}
 Toute intersection (même non dénombrable) de tribus sur $\Omega$ est une tribu sur $\Omega$.
 \end{resultat}
 
-\question{2} \emph{Exemple de deux tribus $\Tc_1,\Tc_2$ telles que $\Tc_1\cup\Tc_2$ ne soit pas une tribu.}
+\question{2}{Deux tribus $\Tc_1,\Tc_2$ telles que $\Tc_1\cup\Tc_2$ ne soit pas une tribu.}
 
-Soit $\Omega=\{1,2,3\}$, $\Tc_1=\{\emptyset,\{1\},\{2,3\},\Omega\}$ et $\Tc_2=\{\emptyset,\{2\},\{1,3\},\Omega\}$.
-Ce sont des tribus : ce sont les tribus des partitions $\{\{1\},\{2,3\}\}$ et $\{\{2\},\{1,3\}\}$ (C1.3, point 3, et
-exercice 2 ci-dessous), c'est-à-dire $\Tc_1=\sigma(\{\{1\}\})$, $\Tc_2=\sigma(\{\{2\}\})$. Alors
-\[\Tc_1\cup\Tc_2=\bigl\{\emptyset,\{1\},\{2\},\{2,3\},\{1,3\},\Omega\bigr\}.\]
-On a $\{1\}\in\Tc_1\cup\Tc_2$ et $\{2\}\in\Tc_1\cup\Tc_2$, mais $\{1\}\cup\{2\}=\{1,2\}\notin\Tc_1\cup\Tc_2$.
-Or une tribu est stable par union finie (remarque suivant C1.1 : compléter la suite par des $\emptyset$ et appliquer (iii)).
-Donc $\Tc_1\cup\Tc_2$ n'est pas une tribu. (Elle contient $\emptyset$ et est stable par complémentaire : seul l'axiome (iii) échoue.)
+Prenons $\Omega=\{1,2,3\}$ et posons
+\[\Tc_1=\bigl\{\emptyset,\{1\},\{2,3\},\Omega\bigr\},\qquad\Tc_2=\bigl\{\emptyset,\{2\},\{1,3\},\Omega\bigr\}.\]
+La famille $\Tc_1$ est la tribu associée à la partition $\bigl\{\{1\},\{2,3\}\bigr\}$ de $\Omega$ (C1.3, point 3) : ses éléments
+sont exactement les unions de blocs de cette partition. C'est donc une tribu. De même, $\Tc_2$ est la tribu associée à la
+partition $\bigl\{\{2\},\{1,3\}\bigr\}$.
+
+Montrons de plus que $\Tc_1=\sigma(\{1\})$. D'une part, $\Tc_1$ est une tribu contenant $\{1\}$ ; par minimalité de la tribu
+engendrée (C1.4), on a donc $\sigma(\{1\})\subset\Tc_1$. Réciproquement, toute tribu contenant $\{1\}$ contient $\emptyset$
+(axiome (i)), $\{1\}^c=\{2,3\}$ (axiome (ii)) et $\Omega=\emptyset^c$. Elle contient donc $\Tc_1$ ; en particulier
+$\Tc_1\subset\sigma(\{1\})$. On montre de même que $\Tc_2=\sigma(\{2\})$.
+
+Montrons enfin que la famille
+\[\Tc_1\cup\Tc_2=\bigl\{\emptyset,\{1\},\{2\},\{2,3\},\{1,3\},\Omega\bigr\}\]
+n'est pas une tribu. Une tribu est stable par union finie (C1.2 : on complète une famille finie par des $\emptyset$ et on applique
+l'axiome (iii)). Or $\{1\}$ et $\{2\}$ appartiennent à $\Tc_1\cup\Tc_2$. Mais $\{1\}\cup\{2\}=\{1,2\}$ n'appartient pas à
+$\Tc_1\cup\Tc_2$, comme on le lit sur la liste ci-dessus. Par conséquent $\Tc_1\cup\Tc_2$ n'est pas stable par union finie, et ce
+n'est pas une tribu.
 \begin{resultat}
 $\Omega=\{1,2,3\}$, $\Tc_1=\sigma(\{1\})$, $\Tc_2=\sigma(\{2\})$ : $\{1,2\}\notin\Tc_1\cup\Tc_2$, donc $\Tc_1\cup\Tc_2$ n'est pas une tribu.
 \end{resultat}
 
 % À VÉRIFIER : interprétation de T1 x T2 comme famille des pavés.
-\question{3} \emph{Exemple de deux tribus $\Tc_1,\Tc_2$ telles que $\Tc_1\times\Tc_2$ ne soit pas une tribu.}
+\question{3}{Deux tribus $\Tc_1,\Tc_2$ telles que $\Tc_1\times\Tc_2$ ne soit pas une tribu.}
 
-\begin{alerte}
-L'énoncé ne précise pas les ensembles. On prend $\Tc_1$ tribu sur $\Omega_1$, $\Tc_2$ tribu sur $\Omega_2$, et on interprète
-$\Tc_1\times\Tc_2$ comme la famille des \emph{pavés} $\{A\times B,\ A\in\Tc_1,\ B\in\Tc_2\}\subset\Pc(\Omega_1\times\Omega_2)$
-(le produit cartésien des familles, ensemble de couples $(A,B)$, n'est pas une famille de parties d'un ensemble, donc la question
-n'aurait pas de sens). C'est l'interprétation de C3.12.
-\end{alerte}
+\emph{Remarque sur l'énoncé.} L'énoncé ne précise ni les ensembles sous-jacents ni le sens de $\Tc_1\times\Tc_2$. Or le produit
+cartésien des deux familles, ensemble de couples $(A,B)$, n'est pas une famille de parties d'un ensemble ; la question n'aurait
+alors pas de sens.
 
-Soit $\Omega_1=\Omega_2=\{0,1\}$ et $\Tc_1=\Tc_2=\Pc(\{0,1\})$ (tribus par C1.3, point 2). Le pavé $C=\{0\}\times\{0\}=\{(0,0)\}$
-appartient à $\Tc_1\times\Tc_2$. Son complémentaire dans $\Omega_1\times\Omega_2$ est
-\[C^c=\{(0,1),(1,0),(1,1)\}.\]
-Supposons $C^c=A\times B$ avec $A,B\subset\{0,1\}$. Comme $(0,1)\in A\times B$, on a $0\in A$ ; comme $(1,0)\in A\times B$, on a $0\in B$.
-Donc $(0,0)\in A\times B=C^c$, contradiction. Ainsi $C^c\notin\Tc_1\times\Tc_2$ : l'axiome (ii) de C1.1 est violé.
+On prend donc $\Tc_1$ tribu sur $\Omega_1$ et $\Tc_2$ tribu sur $\Omega_2$, et l'on interprète $\Tc_1\times\Tc_2$ comme la
+famille des \emph{pavés}
+\[\{A\times B,\ A\in\Tc_1,\ B\in\Tc_2\}\subset\Pc(\Omega_1\times\Omega_2),\]
+comme dans l'énoncé de la mesure produit (C3.12).
+
+Prenons $\Omega_1=\Omega_2=\{0,1\}$ et $\Tc_1=\Tc_2=\Pc(\{0,1\})$, qui sont des tribus (C1.3, point 2). Le pavé
+$C=\{0\}\times\{0\}=\{(0,0)\}$ appartient à $\Tc_1\times\Tc_2$, et son complémentaire dans $\Omega_1\times\Omega_2$ est
+\[C^c=\bigl\{(0,1),(1,0),(1,1)\bigr\}.\]
+
+Montrons que $C^c$ n'est pas un pavé. Supposons par l'absurde qu'il existe $A,B\subset\{0,1\}$ tels que $C^c=A\times B$.
+Comme $(0,1)\in A\times B$, on a $0\in A$. De même, comme $(1,0)\in A\times B$, on a $0\in B$. Il s'ensuit que
+$(0,0)\in A\times B=C^c$, ce qui contredit $(0,0)\in C$.
+
+Donc $C^c\notin\Tc_1\times\Tc_2$, bien que $C\in\Tc_1\times\Tc_2$. Ainsi la famille $\Tc_1\times\Tc_2$ n'est pas stable par
+complémentaire (axiome (ii) de C1.1), et ce n'est pas une tribu.
 \begin{resultat}
 Avec $\Tc_1=\Tc_2=\Pc(\{0,1\})$, le complémentaire de $\{(0,0)\}$ n'est pas un pavé : $\Tc_1\times\Tc_2$ n'est pas une tribu.
-C'est pourquoi la tribu produit est \emph{définie} par $\Tc_1\otimes\Tc_2:=\sigma(\Tc_1\times\Tc_2)$ (C3.12).
 \end{resultat}
-\textit{Remarque.} $\Tc_1\times\Tc_2$ est tout de même stable par intersection finie : $(A\times B)\cap(A'\times B')=(A\cap A')\times(B\cap B')$.
 
-\question{4} \emph{Pour $\Cc\subset\Pc(\Omega)$, montrer qu'il existe une plus petite tribu contenant $\Cc$.}
+\question{4}{Pour $\Cc\subset\Pc(\Omega)$, il existe une plus petite tribu contenant $\Cc$.}
 
-Soit $\mathcal S=\{\Tc\ \text{tribu sur }\Omega,\ \Cc\subset\Tc\}$.
-\begin{itemize}
-  \item $\mathcal S\neq\emptyset$ : $\Pc(\Omega)$ est une tribu (C1.3, point 2) et contient $\Cc$.
-  \item Posons $\sigma(\Cc):=\bigcap_{\Tc\in\mathcal S}\Tc$ (famille de tribus indexée par $I=\mathcal S\neq\emptyset$).
-  Par la question 1, $\sigma(\Cc)$ est une tribu.
-  \item Elle contient $\Cc$ : si $C\in\Cc$, alors $C\in\Tc$ pour tout $\Tc\in\mathcal S$, donc $C\in\sigma(\Cc)$. Ainsi $\sigma(\Cc)\in\mathcal S$.
-  \item Elle est la plus petite : si $\Tc'$ est une tribu contenant $\Cc$, alors $\Tc'\in\mathcal S$, donc $\sigma(\Cc)=\bigcap_{\Tc\in\mathcal S}\Tc\subset\Tc'$.
-  \item Unicité : si $\Tc^*$ et $\Tc^{**}$ sont deux plus petits éléments de $\mathcal S$, on a $\Tc^*\subset\Tc^{**}$ et $\Tc^{**}\subset\Tc^*$, donc $\Tc^*=\Tc^{**}$.
-\end{itemize}
+Soit $\Cc\subset\Pc(\Omega)$ et notons $\mathcal S$ l'ensemble des tribus sur $\Omega$ qui contiennent $\Cc$. Montrons que
+$\mathcal S$ admet un plus petit élément pour l'inclusion.
+
+D'abord, $\mathcal S$ est non vide : $\Pc(\Omega)$ est une tribu (C1.3, point 2) et contient $\Cc$. On peut donc poser
+\[\sigma(\Cc):=\bigcap_{\Tc\in\mathcal S}\Tc,\]
+intersection d'une famille de tribus indexée par l'ensemble non vide $\mathcal S$. D'après la question 1, $\sigma(\Cc)$ est une
+tribu sur $\Omega$.
+
+De plus, elle contient $\Cc$. En effet, si $C\in\Cc$, alors $C\in\Tc$ pour tout $\Tc\in\mathcal S$, donc $C\in\sigma(\Cc)$.
+Ainsi $\sigma(\Cc)\in\mathcal S$.
+
+C'est le plus petit élément de $\mathcal S$. En effet, si $\Tc'$ est une tribu contenant $\Cc$, alors $\Tc'\in\mathcal S$. Donc
+$\Tc'$ est l'un des termes de l'intersection, d'où $\sigma(\Cc)\subset\Tc'$.
+
+Enfin, ce plus petit élément est unique. Soient $\Tc^*$ et $\Tc^{**}$ deux plus petits éléments de $\mathcal S$. Par minimalité
+de $\Tc^*$, on a $\Tc^*\subset\Tc^{**}$ ; par minimalité de $\Tc^{**}$, on a $\Tc^{**}\subset\Tc^*$. Donc $\Tc^*=\Tc^{**}$.
+
+On a ainsi établi l'existence et l'unicité de la plus petite tribu contenant $\Cc$.
 \begin{resultat}
 $\sigma(\Cc)=\bigcap\{\Tc\ \text{tribu},\ \Cc\subset\Tc\}$ est l'unique plus petite tribu contenant $\Cc$ (C1.4).
 Conséquence utile : si $\Tc$ est une tribu et $\Cc\subset\Tc$, alors $\sigma(\Cc)\subset\Tc$.
 \end{resultat}
 
-\question{5} \emph{Contre-exemple à $\sigma(\Cc_1)\cap\sigma(\Cc_2)=\sigma(\Cc_1\cap\Cc_2)$.}
+\question{5}{Contre-exemple à $\sigma(\Cc_1)\cap\sigma(\Cc_2)=\sigma(\Cc_1\cap\Cc_2)$.}
 
-Soit $\Omega=\{1,2\}$ (ou tout $\Omega$ avec $A\notin\{\emptyset,\Omega\}$), $A=\{1\}$, $\Cc_1=\{A\}$ et $\Cc_2=\{A^c\}=\{\{2\}\}$.
-\begin{itemize}
-  \item $\sigma(\Cc_1)=\{\emptyset,A,A^c,\Omega\}$ : cette famille est une tribu (tribu de la partition $\{A,A^c\}$, C1.3, point 3),
-  elle contient $A$, et toute tribu contenant $A$ contient $A^c$ (axiome (ii)), $\emptyset$ (axiome (i)) et $\Omega=\emptyset^c$ ;
-  on conclut par la minimalité de C1.4. De même $\sigma(\Cc_2)=\{\emptyset,A^c,A,\Omega\}$. Donc
-  $\sigma(\Cc_1)\cap\sigma(\Cc_2)=\{\emptyset,A,A^c,\Omega\}$ ($=\Pc(\Omega)$ si $\Omega=\{1,2\}$).
-  \item $\Cc_1\cap\Cc_2=\emptyset$ (famille vide) car $A\neq A^c$. Or $\sigma(\emptyset)=\{\emptyset,\Omega\}$ :
-  la tribu triviale (C1.3, point 1) contient la famille vide, et toute tribu contient $\emptyset$ et $\Omega$, donc la contient.
-\end{itemize}
-Comme $A\notin\{\emptyset,\Omega\}$, les deux tribus diffèrent.
+Soit $\Omega$ un ensemble et soit $A\subset\Omega$ avec $A\notin\{\emptyset,\Omega\}$ (par exemple $\Omega=\{1,2\}$ et $A=\{1\}$).
+Posons $\Cc_1=\{A\}$ et $\Cc_2=\{A^c\}$. Calculons les deux membres.
+
+\emph{Membre de gauche.} La famille $\{\emptyset,A,A^c,\Omega\}$ est la tribu associée à la partition $\{A,A^c\}$
+(C1.3, point 3), et elle contient $A$. Réciproquement, toute tribu contenant $A$ contient $A^c$ (axiome (ii)), $\emptyset$
+(axiome (i)) et $\Omega=\emptyset^c$. Par minimalité (C1.4), comme à la question 2, on obtient donc
+$\sigma(\Cc_1)=\{\emptyset,A,A^c,\Omega\}$.
+
+Le même raisonnement, appliqué à $A^c$ dont le complémentaire est $A$, donne $\sigma(\Cc_2)=\{\emptyset,A^c,A,\Omega\}$.
+Par conséquent
+\[\sigma(\Cc_1)\cap\sigma(\Cc_2)=\{\emptyset,A,A^c,\Omega\}.\]
+
+\emph{Membre de droite.} Comme $A\neq\emptyset$, on a $A\neq A^c$. Donc $\Cc_1\cap\Cc_2=\emptyset$ est la famille vide. Or la
+tribu triviale $\{\emptyset,\Omega\}$ (C1.3, point 1) contient la famille vide. De plus, toute tribu contient $\emptyset$ et
+$\Omega$, donc contient $\{\emptyset,\Omega\}$. Par minimalité (C1.4), il vient
+\[\sigma(\Cc_1\cap\Cc_2)=\sigma(\emptyset)=\{\emptyset,\Omega\}.\]
+
+Enfin, comme $A\notin\{\emptyset,\Omega\}$, la tribu $\{\emptyset,A,A^c,\Omega\}$ contient $A$, alors que $\{\emptyset,\Omega\}$
+ne le contient pas. Les deux membres sont donc différents, et l'égalité proposée est fausse en général.
 \begin{resultat}
 $\Cc_1=\{A\}$, $\Cc_2=\{A^c\}$ avec $A\neq\emptyset,\Omega$ :
 $\sigma(\Cc_1)\cap\sigma(\Cc_2)=\{\emptyset,A,A^c,\Omega\}\neq\{\emptyset,\Omega\}=\sigma(\Cc_1\cap\Cc_2)$.
 \end{resultat}
-\textit{Remarque.} L'inclusion $\sigma(\Cc_1\cap\Cc_2)\subset\sigma(\Cc_1)\cap\sigma(\Cc_2)$ est, elle, toujours vraie :
-$\sigma(\Cc_1)\cap\sigma(\Cc_2)$ est une tribu (question 1) contenant $\Cc_1\cap\Cc_2$, puis minimalité (C1.4).
 \end{exo}
 
 % =====================================================================
 \begin{exo}[Tribu engendrée par une partition]
-Soit $(A_i)_{i\in I}$ une partition dénombrable de $\Omega$ : $I$ est au plus dénombrable, les $A_i$ sont deux à deux disjoints
-et $\bigcup_{i\in I}A_i=\Omega$. Ainsi tout $\omega\in\Omega$ appartient à \emph{exactement un} $A_i$ ; notons $i(\omega)$ cet indice.
-On note $A_J:=\bigcup_{j\in J}A_j$ pour $J\subset I$, de sorte que $\Tc=\{A_J,\ J\subset I\}$.
+Soit $(A_i)_{i\in I}$ une partition dénombrable de $\Omega$ : l'ensemble $I$ est au plus dénombrable, les $A_i$ sont deux à deux
+disjoints et $\bigcup_{i\in I}A_i=\Omega$. Ainsi tout $\omega\in\Omega$ appartient à exactement un $A_i$ ; notons $i(\omega)$ cet
+indice.
 
-\question{1} \emph{Montrer que $\Tc$ est une tribu.}
+Pour $J\subset I$, posons $A_J:=\bigcup_{j\in J}A_j$, de sorte que $\Tc=\{A_J,\ J\subset I\}$.
 
-Observation clé : pour $J\subset I$, $\omega\in A_J\iff i(\omega)\in J$ (si $\omega\in A_j$ avec $j\in J$, alors $j=i(\omega)$ par unicité).
-\begin{enumerate}[label=(\roman*)]
-  \item $J=\emptyset$ donne $A_\emptyset=\emptyset$ (union vide), donc $\emptyset\in\Tc$.
-  \item Pour $J\subset I$ : $\omega\in(A_J)^c\iff i(\omega)\notin J\iff i(\omega)\in I\setminus J\iff\omega\in A_{I\setminus J}$.
-  Donc $(A_J)^c=A_{I\setminus J}\in\Tc$.
-  \item Pour $(J_n)_{n\in\N}$ parties de $I$ : $\bigcup_nA_{J_n}=\bigcup_n\bigcup_{j\in J_n}A_j=\bigcup_{j\in J}A_j=A_J$ avec
-  $J:=\bigcup_nJ_n\subset I$. Donc $\bigcup_nA_{J_n}\in\Tc$.
-\end{enumerate}
+\question{1}{Montrer que $\Tc$ est une tribu.}
+
+Commençons par une observation. Soit $J\subset I$ et soit $\omega\in\Omega$. Si $i(\omega)\in J$, alors
+$\omega\in A_{i(\omega)}\subset A_J$. Réciproquement, si $\omega\in A_J$, il existe $j\in J$ tel que $\omega\in A_j$. Mais
+l'indice est unique, donc $j=i(\omega)$, d'où $i(\omega)\in J$. Ainsi
+\[\forall J\subset I,\quad\forall\omega\in\Omega,\qquad\omega\in A_J\iff i(\omega)\in J.\]
+Vérifions maintenant les trois axiomes de C1.1 ; par construction, $\Tc\subset\Pc(\Omega)$.
+
+\emph{Axiome (i).} Pour $J=\emptyset$, l'union vide donne $A_\emptyset=\emptyset$, donc $\emptyset\in\Tc$.
+
+\emph{Axiome (ii).} Soit $J\subset I$. D'après l'observation, pour tout $\omega\in\Omega$,
+\begin{align*}
+\omega\in(A_J)^c&\iff i(\omega)\notin J\\
+&\iff i(\omega)\in I\setminus J\\
+&\iff\omega\in A_{I\setminus J}.
+\end{align*}
+Donc $(A_J)^c=A_{I\setminus J}$, qui appartient à $\Tc$ puisque $I\setminus J\subset I$.
+
+\emph{Axiome (iii).} Soit $(J_n)_{n\in\N}$ une suite de parties de $I$, et posons $J:=\bigcup_{n\in\N}J_n\subset I$. Alors
+\begin{align*}
+\bigcup_{n\in\N}A_{J_n}&=\bigcup_{n\in\N}\ \bigcup_{j\in J_n}A_j\\
+&=\bigcup_{j\in J}A_j\\
+&=A_J.
+\end{align*}
+La deuxième égalité vient de ce qu'un point appartient au membre de gauche si et seulement s'il appartient à un $A_j$ avec $j$
+dans l'un des $J_n$. Ainsi $\bigcup_nA_{J_n}\in\Tc$.
+
+La famille $\Tc$ vérifie donc les trois axiomes : c'est une tribu.
 \begin{resultat}
 $\Tc=\bigl\{\bigcup_{j\in J}A_j,\ J\subset I\bigr\}$ est une tribu (c'est la tribu de partition de C1.3, point 3).
 \end{resultat}
-\textit{Remarque.} Cette question n'utilise pas la dénombrabilité de $I$ ; seule l'hypothèse de \emph{partition} sert (au point (ii)).
 
-\question{2} \emph{Montrer que $\Tc=\sigma(\{A_i,\ i\in I\})$.}
+\question{2}{Montrer que $\Tc=\sigma(\{A_i,\ i\in I\})$.}
 
-Par double inclusion.
-\begin{itemize}
-  \item $\sigma(\{A_i\})\subset\Tc$ : $\Tc$ est une tribu (question 1) qui contient chaque $A_i=A_{\{i\}}$. Par minimalité de la
-  tribu engendrée (C1.4, ex.~1 question 4), $\sigma(\{A_i,\ i\in I\})\subset\Tc$.
-  \item $\Tc\subset\sigma(\{A_i\})$ : soit $J\subset I$. Comme $I$ est au plus dénombrable, $J$ aussi. Si $J=\emptyset$, $A_J=\emptyset\in\sigma(\{A_i\})$.
-  Sinon, on énumère $J=\{j_0,j_1,\dots\}$ (en répétant un indice si $J$ est fini) ; $A_J=\bigcup_{n\in\N}A_{j_n}$ est une union
-  dénombrable d'éléments de $\sigma(\{A_i\})$, donc appartient à $\sigma(\{A_i\})$ (C1.1 (iii)).
-\end{itemize}
+Raisonnons par double inclusion.
+
+\emph{Inclusion $\sigma(\{A_i,\ i\in I\})\subset\Tc$.} D'après la question 1, $\Tc$ est une tribu. De plus, elle contient chaque
+$A_i$, puisque $A_i=A_{\{i\}}$. Par minimalité de la tribu engendrée (C1.4, établie à l'exercice 1, question 4), on a donc
+$\sigma(\{A_i,\ i\in I\})\subset\Tc$.
+
+\emph{Inclusion $\Tc\subset\sigma(\{A_i,\ i\in I\})$.} Soit $J\subset I$ ; montrons que $A_J\in\sigma(\{A_i,\ i\in I\})$. Si
+$J=\emptyset$, alors $A_J=\emptyset$, qui appartient à toute tribu.
+
+Sinon, $J$ est non vide et au plus dénombrable, puisque $I$ l'est. Il existe donc une suite $(j_n)_{n\in\N}$ d'éléments de $J$
+dont l'ensemble des valeurs est exactement $J$ (si $J$ est fini, on répète un indice). On a alors
+\[A_J=\bigcup_{n\in\N}A_{j_n},\]
+union dénombrable d'éléments de $\sigma(\{A_i,\ i\in I\})$. Par l'axiome (iii) de C1.1, on en déduit
+$A_J\in\sigma(\{A_i,\ i\in I\})$. C'est ici, et seulement ici, que sert la dénombrabilité de $I$.
+
+Les deux inclusions donnent l'égalité annoncée.
 \begin{resultat}
 $\Tc=\sigma(\{A_i,\ i\in I\})$ : les événements de la tribu engendrée par une partition dénombrable sont exactement les unions de blocs.
 \end{resultat}
-\textit{Remarque.} La dénombrabilité de $I$ est indispensable pour la seconde inclusion : pour la partition de $\R$ en singletons,
-$\sigma(\{\{x\},\ x\in\R\})$ est la tribu des parties dénombrables ou de complémentaire dénombrable, strictement plus petite que $\Tc=\Pc(\R)$
-(par exemple $[0,1]\notin\sigma(\{\{x\}\})$). \emph{Hors cours} : ce fait n'est pas démontré dans le cours.
 \end{exo}
 
 % =====================================================================
 \begin{exo}[Compatibilité de probabilités]
-\question{a} \emph{Peut-on construire une probabilité $\PP$ sur $(\Omega,\Tc)$ avec $\PP(A)=0{,}7$, $\PP(B)=0{,}9$, $\PP(A\cap B)=0{,}5$ ?}
+\question{a}{Existe-t-il une probabilité $\PP$ sur $(\Omega,\Tc)$ avec $\PP(A)=0{,}7$, $\PP(B)=0{,}9$, $\PP(A\cap B)=0{,}5$ ?}
 
-On a $A,B\in\Tc$, donc $A\cap B$ et $A\cup B$ sont dans $\Tc$ (remarque suivant C1.1), et $\PP(A\cup B)$ est défini.
-Supposons qu'une telle $\PP$ existe. Par C1.11, point 2 (formule d'inclusion--exclusion, conséquence de la $\sigma$-additivité appliquée à
-$A\cup B=A\sqcup(B\setminus A)$ et $B=(A\cap B)\sqcup(B\setminus A)$) :
-\[\PP(A\cup B)=\PP(A)+\PP(B)-\PP(A\cap B)=0{,}7+0{,}9-0{,}5=1{,}1.\]
-Or $A\cup B\subset\Omega$, donc par monotonie (C1.11, point 1) et C1.10 (i), $\PP(A\cup B)\le\PP(\Omega)=1$. Contradiction.
-(Les autres contraintes sont satisfaites : $\PP(A\cap B)=0{,}5\le\min(0{,}7;0{,}9)$ ; c'est uniquement la borne sur l'union qui échoue.)
+Montrons qu'une telle probabilité ne peut pas exister. Comme $A,B\in\Tc$ et qu'une tribu est stable par intersection et par union
+finies (C1.2), les ensembles $A\cap B$ et $A\cup B$ sont des événements. Ainsi $\PP(A\cap B)$ et $\PP(A\cup B)$ sont définis.
+
+Supposons par l'absurde qu'il existe une probabilité $\PP$ sur $(\Omega,\Tc)$ vérifiant les trois conditions. La formule de
+C1.11, point 2 donne alors
+\begin{align*}
+\PP(A\cup B)&=\PP(A)+\PP(B)-\PP(A\cap B)\\
+&=0{,}7+0{,}9-0{,}5\\
+&=1{,}1.
+\end{align*}
+Or $A\cup B\subset\Omega$. La croissance de $\PP$ (C1.11, point 1) et l'axiome $\PP(\Omega)=1$ (C1.10 (i)) imposent donc
+\[\PP(A\cup B)\le\PP(\Omega)=1.\]
+C'est une contradiction. Il n'existe donc aucune probabilité sur $(\Omega,\Tc)$ satisfaisant les trois conditions, et ce quels
+que soient $\Omega$, $\Tc$, $A$ et $B$.
+
+De façon équivalente, l'inégalité $\PP(A\cup B)\le1$ se réécrit
+\[\PP(A\cap B)\ge\PP(A)+\PP(B)-1=0{,}6,\]
+ce qui est incompatible avec $\PP(A\cap B)=0{,}5$.
 \begin{resultat}
 Impossible, quels que soient $\Omega$, $\Tc$, $A$, $B$ : on aurait $\PP(A\cup B)=1{,}1>1$.
 De façon équivalente, C1.11, point 2 impose $\PP(A\cap B)\ge\PP(A)+\PP(B)-1=0{,}6>0{,}5$.
 \end{resultat}
 
-\question{b} \emph{Minorer $\PP(A\cup B)$ à l'aide de $\PP(A)$ et $\PP(B)$, pour tous $A,B\in\Tc$.}
+\question{b}{Minorer $\PP(A\cup B)$ à l'aide de $\PP(A)$ et $\PP(B)$, pour tous $A,B\in\Tc$.}
 
-Comme $A\subset A\cup B$ et $B\subset A\cup B$, la monotonie (C1.11, point 1) donne $\PP(A\cup B)\ge\PP(A)$ et $\PP(A\cup B)\ge\PP(B)$.
+Soit $\PP$ une probabilité sur $(\Omega,\Tc)$ et soient $A,B\in\Tc$. On a $A\subset A\cup B$ et $B\subset A\cup B$, avec
+$A\cup B\in\Tc$. La croissance de $\PP$ (C1.11, point 1) donne donc $\PP(A\cup B)\ge\PP(A)$ et $\PP(A\cup B)\ge\PP(B)$, d'où
+\[\PP(A\cup B)\ge\max\bigl(\PP(A),\PP(B)\bigr).\]
 
-\emph{Cette borne est optimale.} Soient $a,b\in[0,1]$, disons $a\le b$. Sur $\Omega=\{1,2,3\}$, $\Tc=\Pc(\Omega)$, posons
-$\PP(\{1\})=a$, $\PP(\{2\})=b-a$, $\PP(\{3\})=1-b$ (poids $\ge0$ de somme $1$, la $\sigma$-additivité est immédiate sur $\Omega$ fini : c'est une probabilité au sens de C1.10), $A=\{1\}$, $B=\{1,2\}$.
-Alors $\PP(A)=a$, $\PP(B)=b$ et $\PP(A\cup B)=\PP(B)=b=\max(a,b)$ : aucune minoration meilleure, fonction de $\PP(A),\PP(B)$ seuls, n'est possible.
+Montrons que cette minoration est la meilleure possible parmi celles qui ne dépendent que de $\PP(A)$ et $\PP(B)$. Soient
+$a,b\in[0,1]$ ; quitte à échanger les rôles, supposons $a\le b$.
+
+Prenons $\Omega=\{1,2,3\}$ et $\Tc=\Pc(\Omega)$. Définissons $\PP$ par les poids
+\[\PP(\{1\})=a,\qquad\PP(\{2\})=b-a,\qquad\PP(\{3\})=1-b,\]
+c'est-à-dire $\PP(E)=\sum_{\omega\in E}\PP(\{\omega\})$ pour $E\subset\Omega$.
+
+Vérifions que c'est une probabilité. Ces poids sont positifs et de somme $1$, donc $\PP(\Omega)=1$ et $\PP\ge0$. De plus, si les
+$(E_n)_{n\in\N}$ sont deux à deux disjoints, chaque point de $\bigcup_nE_n$ appartient à un seul $E_n$. La sommation par paquets
+de termes positifs donne alors $\PP\bigl(\bigcup_nE_n\bigr)=\sum_n\PP(E_n)$. Ainsi $\PP$ est une probabilité au sens de C1.10.
+
+Posons enfin $A=\{1\}$ et $B=\{1,2\}$. Alors $\PP(A)=a$ et $\PP(B)=b$. Comme $A\subset B$, on obtient
+\begin{align*}
+\PP(A\cup B)&=\PP(B)\\
+&=b\\
+&=\max(a,b).
+\end{align*}
+La minoration est donc atteinte pour tout couple de valeurs $(a,b)$. Par conséquent, aucune minoration strictement meilleure ne
+peut valoir pour tous les événements.
 \begin{resultat}
-$\max\bigl(\PP(A),\PP(B)\bigr)\le\PP(A\cup B)\ \bigl(\le\min(1,\PP(A)+\PP(B))\bigr)$, et la minoration est atteinte (cas $A\subset B$ ou $B\subset A$).
+$\max\bigl(\PP(A),\PP(B)\bigr)\le\PP(A\cup B)$, et la minoration est atteinte (cas $A\subset B$ ou $B\subset A$).
 \end{resultat}
-\textit{À ne pas confondre :} la minoration de l'\emph{intersection} $\PP(A\cap B)\ge\PP(A)+\PP(B)-1$ (C1.11, point 2), qui découle de $\PP(A\cup B)\le1$.
 \end{exo}
 
 % =====================================================================
 \begin{exo}[Gérants bien ou mal informés]
-\emph{Un gérant pris au hasard achète un titre ; le cours monte. Probabilité que le gérant soit mal informé ?}
+\question{Question}{Un gérant pris au hasard achète un titre ; le cours monte. Probabilité que le gérant soit mal informé ?}
 
-\textbf{Modélisation.} On travaille sur un espace probabilisé $(\Omega,\F,\PP)$ avec les événements
-$I=$ « le gérant choisi est bien informé » et $H=$ « le cours du titre monte ». Les données se traduisent par
-(probabilités conditionnelles, C1.12) :
-\[\PP(I)=\tfrac1{10}=0{,}1,\qquad \PP(H\mid I)=0{,}8,\qquad \PP(H^c\mid I^c)=0{,}6.\]
-« Choisi au hasard » signifie que $\PP(I)$ est la proportion de gérants bien informés. On a $\PP(I)=0{,}1>0$ et $\PP(I^c)=0{,}9>0$
-(C1.11, point 1), donc les conditionnements par $I$ et $I^c$ sont licites.
-
-\begin{alerte}
-L'énoncé donne la probabilité de \emph{baisse} pour un gérant mal informé. On suppose implicitement que le cours
-\emph{monte ou baisse} (pas de cours inchangé), i.e.\ « baisse » $=H^c$. C'est l'interprétation retenue (et celle de la fiche TD1).
-Si un cours stable était possible, les données ne suffiraient pas à déterminer $\PP(H\mid I^c)$.
-\end{alerte}
 % À VÉRIFIER : hypothèse implicite « baisse » = complémentaire de « hausse ».
+\emph{Remarque sur l'énoncé.} L'énoncé donne la probabilité de \emph{baisse} du cours pour un gérant mal informé, alors que
+l'observation porte sur une \emph{hausse}. On suppose donc implicitement que le cours monte ou baisse, sans pouvoir rester
+inchangé. Ainsi « le cours baisse » est le complémentaire de « le cours monte » ; c'est l'interprétation retenue.
+Sans cette hypothèse, les données ne suffiraient pas à déterminer la probabilité de hausse pour un gérant mal informé.
 
-\textbf{Étape 1 : $\PP(H\mid I^c)$.} $I^c=(H\cap I^c)\sqcup(H^c\cap I^c)$ (union disjointe), donc par additivité (C1.10 (iii)),
-$\PP(H\cap I^c)+\PP(H^c\cap I^c)=\PP(I^c)$ ; en divisant par $\PP(I^c)>0$ (C1.12) :
-\[\PP(H\mid I^c)=1-\PP(H^c\mid I^c)=1-0{,}6=0{,}4.\]
+Modélisons l'expérience par un espace probabilisé $(\Omega,\F,\PP)$. Introduisons les événements $I=$ « le gérant choisi est
+bien informé » et $H=$ « le cours du titre monte », de sorte que $H^c=$ « le cours baisse ». Le gérant étant choisi au hasard,
+$\PP(I)$ est la proportion de gérants bien informés.
 
-\textbf{Étape 2 : $\PP(H)$ (probabilités totales).} $\{I,I^c\}$ est une partition de $\Omega$ en événements de probabilité $>0$.
-Comme $H=(H\cap I)\sqcup(H\cap I^c)$, l'additivité (C1.10 (iii)) puis la définition C1.12 ($\PP(H\cap I)=\PP(H\mid I)\PP(I)$) donnent
-\[\PP(H)=\PP(H\mid I)\PP(I)+\PP(H\mid I^c)\PP(I^c)=0{,}8\times0{,}1+0{,}4\times0{,}9=0{,}08+0{,}36=0{,}44.\]
-C'est la formule des probabilités totales (C1.13, \emph{Hors cours} : elle est redémontrée ici en une ligne).
+Or $\PP(I)=0{,}1>0$ et $\PP(I^c)=1-\PP(I)=0{,}9>0$ (C1.11, point 1). Les probabilités conditionnelles sachant $I$ et sachant
+$I^c$ sont donc bien définies (C1.12), et les données s'écrivent
+\[\PP(I)=\tfrac1{10}=0{,}1,\qquad \PP(H\mid I)=0{,}8,\qquad \PP(H^c\mid I^c)=0{,}6.\]
 
-\textbf{Étape 3 : Bayes.} Puisque $\PP(H)=0{,}44>0$, $\PP(I^c\mid H)$ est défini et, par C1.12 (deux fois),
-\[\PP(I^c\mid H)=\frac{\PP(I^c\cap H)}{\PP(H)}=\frac{\PP(H\mid I^c)\PP(I^c)}{\PP(H)}=\frac{0{,}36}{0{,}44}=\frac{9}{11}.\]
-(Formule de Bayes, C1.13 — \emph{Hors cours}, mais rien d'autre que la définition C1.12 n'est utilisé.)
-Vérification numérique (awk) : $0{,}36/0{,}44=0{,}818182$.
+Calculons d'abord $\PP(H\mid I^c)$. L'événement $I^c$ est la réunion disjointe de $H\cap I^c$ et de $H^c\cap I^c$. Par
+additivité (C1.10 (iii)), on a donc
+\[\PP(H\cap I^c)+\PP(H^c\cap I^c)=\PP(I^c).\]
+En divisant par $\PP(I^c)>0$ et en utilisant la définition C1.12, on obtient
+\begin{align*}
+\PP(H\mid I^c)&=1-\PP(H^c\mid I^c)\\
+&=1-0{,}6\\
+&=0{,}4.
+\end{align*}
+
+Calculons ensuite $\PP(H)$. L'événement $H$ est la réunion disjointe de $H\cap I$ et de $H\cap I^c$. Par ailleurs, la
+définition C1.12 s'écrit $\PP(H\cap I)=\PP(H\mid I)\PP(I)$ et $\PP(H\cap I^c)=\PP(H\mid I^c)\PP(I^c)$. Il vient
+\begin{align*}
+\PP(H)&=\PP(H\cap I)+\PP(H\cap I^c)&&\text{(additivité, C1.10 (iii))}\\
+&=\PP(H\mid I)\PP(I)+\PP(H\mid I^c)\PP(I^c)&&\text{(définition C1.12)}\\
+&=0{,}8\times0{,}1+0{,}4\times0{,}9\\
+&=0{,}08+0{,}36\\
+&=0{,}44.
+\end{align*}
+On vient de redémontrer, dans ce cas particulier, la formule des probabilités totales (C1.13, hors cours).
+
+Enfin, puisque $\PP(H)=0{,}44>0$, la probabilité conditionnelle $\PP(I^c\mid H)$ est définie. La définition C1.12, appliquée
+une fois sachant $H$ puis une fois sachant $I^c$, donne
+\begin{align*}
+\PP(I^c\mid H)&=\frac{\PP(I^c\cap H)}{\PP(H)}&&\text{(C1.12 sachant $H$)}\\
+&=\frac{\PP(H\mid I^c)\PP(I^c)}{\PP(H)}&&\text{(C1.12 sachant $I^c$)}\\
+&=\frac{0{,}36}{0{,}44}\\
+&=\frac{9}{11}.
+\end{align*}
+C'est la formule de Bayes (C1.13, hors cours), que l'on a obtenue ici à partir de la seule définition C1.12.
+
+Ainsi, sachant que le cours a monté, la probabilité que le gérant choisi soit mal informé vaut $\frac9{11}\approx0{,}818$.
 \begin{resultat}
 $\PP(\text{mal informé}\mid\text{le cours monte})=\PP(I^c\mid H)=\dfrac{9}{11}\approx0{,}818$.
 \end{resultat}
-\textit{Interprétation.} A priori $\PP(I^c)=0{,}9$ ; observer une hausse ne fait baisser cette probabilité que légèrement (à $0{,}818$),
-car les mal informés sont très majoritaires et font tout de même monter le titre dans $40\,\%$ des cas.
-Symétriquement, $\PP(I\mid H)=0{,}08/0{,}44=2/11\approx0{,}182$.
 \end{exo}
 
 \end{document}

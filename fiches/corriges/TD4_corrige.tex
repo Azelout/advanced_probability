@@ -2,7 +2,7 @@
 \input{../preambule.tex}
 
 % ---------- Macros locales au corrigé --------------------------
-\newtcolorbox{resultat}{fichebox,colback=blue!4,colframe=blue!50!black}
+\newtcolorbox{resultat}{enhanced,breakable,sharp corners,boxrule=0.5pt,colback=white,colframe=black,left=4pt,right=4pt,top=2pt,bottom=2pt}
 \newcommand{\question}[2]{\par\medskip\noindent\textbf{\ifx\relax#1\relax Question.\else Question~#1.\fi}~\textit{#2}\par\smallskip}
 \providecommand{\Z}{\mathbb{Z}}
 \newcommand{\Geo}{\mathcal{G}}
@@ -12,55 +12,89 @@
 \begin{document}
 \fiche{TD4}{Corrigé -- Espérance conditionnelle}{Conditional Expectation}
 
-\textit{Corrigé détaillé du TD4. Renvois : « C6.5, point 7 » = fiche C6, énoncé n°5, item 7. Fiche de rappels associée :
-\texttt{fiches/td/TD4\_esperance\_conditionnelle}. Sauf mention contraire, les paramètres de Poisson sont $>0$.}
+\textit{Les renvois de la forme « C6.5, point 7 » désignent l'énoncé n°5 de la fiche de cours C6, item 7.}
 
 % =================================================================
 \begin{exo}[Somme de variables de Poisson indépendantes]
 \question{}{$(X_n)$ indépendantes, $X_n\sim\Poi(\lambda_n)$. Montrer que $\sum_{n=1}^NX_n\sim\Poi\bigl(\sum_{n=1}^N\lambda_n\bigr)$ pour tout $N\ge1$.}
 
-\textbf{Étape 1 : deux variables.} Soient $U\sim\Poi(a)$ et $V\sim\Poi(b)$ indépendantes. $U+V$ est à valeurs dans $\N$ et, pour $k\in\N$,
-l'événement $\{U+V=k\}$ est la réunion \emph{disjointe} des $\{U=j,\,V=k-j\}$, $0\le j\le k$ (car $U,V\ge0$). Par additivité puis
-indépendance (C3.8, avec $A_1=\{j\}$, $A_2=\{k-j\}$) :
-\begin{align*}\PP(U+V=k)&=\sum_{j=0}^k\PP(U=j)\PP(V=k-j)=\sum_{j=0}^ke^{-a}\frac{a^j}{j!}\,e^{-b}\frac{b^{k-j}}{(k-j)!}\\
-&=\frac{e^{-(a+b)}}{k!}\sum_{j=0}^k\binom kja^jb^{k-j}=e^{-(a+b)}\frac{(a+b)^k}{k!}\end{align*}
-(binôme de Newton). Donc $U+V\sim\Poi(a+b)$ (C2.11).
+Notons, pour $N\ge1$, $S_N=\sum_{n=1}^NX_n$ et $\Lambda_N=\sum_{n=1}^N\lambda_n$. Nous établissons d'abord le résultat pour deux
+variables, puis nous concluons par récurrence sur $N$.
 
-\textbf{Étape 2 : récurrence sur $N$.} Notons $S_N=\sum_{n=1}^NX_n$ et $\Lambda_N=\sum_{n=1}^N\lambda_n$. Pour $N=1$ c'est l'hypothèse.
-Si $S_N\sim\Poi(\Lambda_N)$, alors $S_N$ est une fonction mesurable du paquet $(X_1,\dots,X_N)$, disjoint de $\{X_{N+1}\}$ : par
-regroupement par paquets (C3.11, hors cours), $S_N\indep X_{N+1}$. L'étape 1 avec $U=S_N$, $V=X_{N+1}$ donne
-$S_{N+1}=S_N+X_{N+1}\sim\Poi(\Lambda_N+\lambda_{N+1})=\Poi(\Lambda_{N+1})$.
+\emph{Cas de deux variables.} Soient $a,b\ge0$ et $U\sim\Poi(a)$, $V\sim\Poi(b)$ deux variables indépendantes. Montrons que
+$U+V\sim\Poi(a+b)$.
+
+La variable $U+V$ est à valeurs dans $\N$ ; fixons $k\in\N$. Comme $U$ et $V$ sont à valeurs positives, la réalisation de
+$\{U+V=k\}$ impose $U=j$ et $V=k-j$ pour un unique $j\in\{0,\dots,k\}$. L'événement $\{U+V=k\}$ est donc la réunion
+\emph{disjointe} des événements $\{U=j,\,V=k-j\}$, $0\le j\le k$.
+
+Par additivité de $\PP$, puis par définition de l'indépendance (C3.8, avec $A_1=\{j\}$ et $A_2=\{k-j\}$), il vient
+\begin{align*}
+\PP(U+V=k)&=\sum_{j=0}^k\PP(U=j,\,V=k-j)&&\text{(additivité)}\\
+&=\sum_{j=0}^k\PP(U=j)\,\PP(V=k-j)&&\text{(indépendance)}\\
+&=\sum_{j=0}^ke^{-a}\frac{a^j}{j!}\,e^{-b}\frac{b^{k-j}}{(k-j)!}\\
+&=\frac{e^{-(a+b)}}{k!}\sum_{j=0}^k\binom kja^jb^{k-j}\\
+&=e^{-(a+b)}\frac{(a+b)^k}{k!}&&\text{(formule du binôme de Newton)}.
+\end{align*}
+On reconnaît la loi de Poisson de paramètre $a+b$ (C2.11). Ainsi $U+V\sim\Poi(a+b)$.
+
+\emph{Récurrence.} Montrons par récurrence sur $N\ge1$ la propriété $\mathcal P(N)$ : « $S_N\sim\Poi(\Lambda_N)$ ».
+
+\emph{Initialisation.} Pour $N=1$, $S_1=X_1\sim\Poi(\lambda_1)=\Poi(\Lambda_1)$ par hypothèse.
+
+\emph{Hérédité.} Soit $N\ge1$ tel que $\mathcal P(N)$ soit vraie. La variable $S_N$ est une fonction mesurable du vecteur
+$(X_1,\dots,X_N)$. Or les $X_n$ sont mutuellement indépendantes, et les paquets $\{1,\dots,N\}$ et $\{N+1\}$ sont disjoints. Le
+lemme de regroupement par paquets (C3.11, hors cours) assure donc que $S_N$ et $X_{N+1}$ sont indépendantes.
+
+On peut ainsi appliquer le cas de deux variables à $U=S_N\sim\Poi(\Lambda_N)$ et $V=X_{N+1}\sim\Poi(\lambda_{N+1})$, d'où
+\[S_{N+1}=U+V\sim\Poi(\Lambda_N+\lambda_{N+1})=\Poi(\Lambda_{N+1}),\]
+c'est-à-dire $\mathcal P(N+1)$.
+
+\emph{Conclusion.} Par récurrence, $\mathcal P(N)$ est vraie pour tout $N\ge1$.
 
 \begin{resultat}
 Pour tout $N\ge1$ : $\displaystyle\sum_{n=1}^NX_n\sim\Poi\Bigl(\sum_{n=1}^N\lambda_n\Bigr)$.
 \end{resultat}
-
-\begin{remarque}[variantes]
-\emph{(a) Fonctions caractéristiques.} Par C4.2, point 3 (et récurrence avec C3.11, hors cours), $\varphi_{S_N}=\prod_n\varphi_{X_n}$ ; avec
-$\varphi_{X_n}(t)=e^{\lambda_n(e^{it}-1)}$ (C4.2, point 4, formule hors cours), $\varphi_{S_N}(t)=e^{\Lambda_N(e^{it}-1)}$, fonction caractéristique
-de $\Poi(\Lambda_N)$, et C4.2, point 1 conclut.
-\emph{(b) Fonction génératrice.} Pour $u\in[0,1]$, C3.14 (point 2, $h_n(x)=u^x\ge0$) donne $\E(u^{S_N})=\prod_n e^{\lambda_n(u-1)}=e^{\Lambda_N(u-1)}$
-(C2.11). Hors cours : la fonction génératrice caractérise la loi d'une v.a.\ à valeurs dans $\N$ (unicité des coefficients d'une série entière).
-\end{remarque}
 \end{exo}
 
 % =================================================================
 \begin{exo}[Loi conditionnelle multinomiale]
-Notations : $S=X_1+\dots+X_p$, $\Lambda=\lambda_1+\dots+\lambda_p>0$. Par l'exercice~1, $S\sim\Poi(\Lambda)$, donc
-$\PP(S=n)=e^{-\Lambda}\Lambda^n/n!>0$ pour tout $n\in\N$ : le conditionnement par $\{S=n\}$ est élémentaire (C1.12).
+Notons $S=X_1+\dots+X_p$ et $\Lambda=\lambda_1+\dots+\lambda_p$. Les paramètres $\lambda_i$ sont strictement positifs (convention
+de la loi de Poisson), donc $\Lambda>0$.
+
+D'après l'exercice~1, $S\sim\Poi(\Lambda)$, si bien que
+\[\forall n\in\N,\qquad\PP(S=n)=e^{-\Lambda}\frac{\Lambda^n}{n!}>0.\]
+Le conditionnement par l'événement $\{S=n\}$ relève donc de la définition élémentaire de la probabilité conditionnelle (C1.12).
 
 \question{1}{Calculer $\PP(X_1=n_1,\dots,X_{p-1}=n_{p-1}\mid S=n)$ et reconnaître la loi de $(X_1,\dots,X_{p-1})$ sachant $S=n$.}
 
-Posons $n_p:=n-\sum_{i=1}^{p-1}n_i\in\Z$.
+Soient $n,n_1,\dots,n_{p-1}\in\N$. Posons $n_p=n-\sum_{i=1}^{p-1}n_i\in\Z$ et notons
+$E=\{X_1=n_1,\dots,X_{p-1}=n_{p-1},\,S=n\}$.
+
+Sur $\{X_1=n_1,\dots,X_{p-1}=n_{p-1}\}$, on a l'équivalence $S=n\iff X_p=n_p$. Donc $E=\{X_1=n_1,\dots,X_p=n_p\}$.
+Distinguons deux cas.
 \begin{itemize}
-  \item Si $n_p<0$ : sur $\{X_1=n_1,\dots,X_{p-1}=n_{p-1},S=n\}$ on aurait $X_p=n_p<0$, impossible ; l'événement est vide et la probabilité
-  conditionnelle vaut $0$.
-  \item Si $n_p\ge0$ : $\{X_1=n_1,\dots,X_{p-1}=n_{p-1},S=n\}=\{X_1=n_1,\dots,X_{p-1}=n_{p-1},X_p=n_p\}$. Par indépendance (C3.8) :
-  \[\PP(X_1=n_1,\dots,X_p=n_p)=\prod_{i=1}^pe^{-\lambda_i}\frac{\lambda_i^{n_i}}{n_i!}=e^{-\Lambda}\prod_{i=1}^p\frac{\lambda_i^{n_i}}{n_i!}.\]
-  Par C1.12, et comme $\Lambda^n=\prod_i\Lambda^{n_i}$ (car $\sum_in_i=n$) :
-  \[\PP(X_1=n_1,\dots,X_{p-1}=n_{p-1}\mid S=n)=\frac{e^{-\Lambda}\prod_i\lambda_i^{n_i}/n_i!}{e^{-\Lambda}\Lambda^n/n!}
-  =\frac{n!}{n_1!\cdots n_p!}\prod_{i=1}^p\Bigl(\frac{\lambda_i}{\Lambda}\Bigr)^{n_i}.\]
+  \item Si $n_p<0$, l'événement $E$ est vide, car $X_p$ est à valeurs dans $\N$. La probabilité conditionnelle cherchée vaut
+  alors $0$.
+  \item Si $n_p\ge0$, l'indépendance des $X_i$ (C3.8) donne
+  \begin{align*}
+  \PP(E)&=\prod_{i=1}^p\PP(X_i=n_i)\\
+  &=\prod_{i=1}^pe^{-\lambda_i}\frac{\lambda_i^{n_i}}{n_i!}\\
+  &=e^{-\Lambda}\prod_{i=1}^p\frac{\lambda_i^{n_i}}{n_i!}.
+  \end{align*}
+  De plus $\sum_{i=1}^pn_i=n$, donc $\Lambda^n=\prod_{i=1}^p\Lambda^{n_i}$. Par définition de la probabilité conditionnelle
+  (C1.12), on obtient alors
+  \begin{align*}
+  \PP(X_1=n_1,\dots,X_{p-1}=n_{p-1}\mid S=n)&=\frac{\PP(E)}{\PP(S=n)}\\
+  &=\frac{e^{-\Lambda}\prod_i\lambda_i^{n_i}/n_i!}{e^{-\Lambda}\Lambda^n/n!}\\
+  &=\frac{n!}{n_1!\cdots n_p!}\prod_{i=1}^p\Bigl(\frac{\lambda_i}{\Lambda}\Bigr)^{n_i}.
+  \end{align*}
 \end{itemize}
+On reconnaît, dans le second cas, la probabilité qu'un vecteur de loi multinomiale de paramètres $n$ et
+$\bigl(\frac{\lambda_1}\Lambda,\dots,\frac{\lambda_p}\Lambda\bigr)$ prenne la valeur $(n_1,\dots,n_p)$.
+
+Or, sur $\{S=n\}$, la dernière coordonnée $X_p=n-\sum_{i<p}X_i$ est déterminée par les $p-1$ premières. La loi conditionnelle de
+$(X_1,\dots,X_{p-1})$ sachant $\{S=n\}$ est donc la marginale correspondante de cette loi multinomiale.
 
 \begin{resultat}
 Pour $n_1,\dots,n_{p-1}\in\N$ et $n_p=n-\sum_{i<p}n_i$ :
@@ -70,25 +104,34 @@ Sachant $\{S=n\}$, $(X_1,\dots,X_p)$ suit la loi \textbf{multinomiale} $\Mult\bi
 $(X_1,\dots,X_{p-1})$ en est la marginale des $p-1$ premières coordonnées (la dernière vaut $X_p=n-\sum_{i<p}X_i$).
 \end{resultat}
 
-Interprétation : on répartit $n$ boules indépendamment dans $p$ urnes, l'urne $i$ étant choisie avec probabilité $\lambda_i/\Lambda$.
-Cas $p=2$ : sachant $X_1+X_2=n$, $X_1\sim\Bin\bigl(n,\frac{\lambda_1}{\lambda_1+\lambda_2}\bigr)$ (C2.11), puisque
-$\frac{n!}{n_1!(n-n_1)!}q^{n_1}(1-q)^{n-n_1}$ avec $q=\frac{\lambda_1}{\lambda_1+\lambda_2}$.
-
 \question{2}{Calculer $\E(X_1\mid X_1+X_2)$.}
 
-Posons $T=X_1+X_2$ et $q=\frac{\lambda_1}{\lambda_1+\lambda_2}$. On a $X_1\in L^1$ ($\E X_1=\lambda_1$) et $T$ est discrète, à valeurs dans $\N$,
-avec $\PP(T=m)>0$ pour tout $m$ (exercice~1, $T\sim\Poi(\lambda_1+\lambda_2)$). On applique C6.2 :
-$\E(X_1\mid T)=\phi(T)$ avec, pour $m\in\N$,
-\[\phi(m)=\frac{\E(X_1\1_{\{T=m\}})}{\PP(T=m)}=\sum_{j=0}^m j\,\frac{\PP(X_1=j,T=m)}{\PP(T=m)}=\sum_{j=0}^mj\,\PP(X_1=j\mid T=m)=mq,\]
-car, d'après la question~1 (cas $p=2$), $\PP(X_1=\cdot\mid T=m)$ est la loi $\Bin(m,q)$, d'espérance $mq$ (C2.11).
-(On a écrit $X_1\1_{\{T=m\}}=\sum_{j=0}^mj\1_{\{X_1=j,T=m\}}$, somme finie.)
+Posons $T=X_1+X_2$ et $q=\frac{\lambda_1}{\lambda_1+\lambda_2}\in\,]0,1[$. Commençons par spécialiser la question~1 au cas $p=2$.
+Pour $m\in\N$ et $j\in\{0,\dots,m\}$, elle donne
+\[\PP(X_1=j\mid T=m)=\frac{m!}{j!\,(m-j)!}\,q^j(1-q)^{m-j},\]
+et $\PP(X_1=j\mid T=m)=0$ pour $j>m$. Ainsi, sachant $\{T=m\}$, $X_1$ suit la loi binomiale $\Bin(m,q)$, dont l'espérance vaut
+$mq$ (C2.11).
+
+Calculons maintenant l'espérance conditionnelle. La variable $X_1$ est intégrable, puisque $\E X_1=\lambda_1<\infty$. La variable
+$T$ est discrète, à valeurs dans $\N$. Enfin $\PP(T=m)>0$ pour tout $m\in\N$, car $T\sim\Poi(\lambda_1+\lambda_2)$ (exercice~1).
+
+On peut donc appliquer la définition de l'espérance conditionnelle sachant une variable discrète (C6.2) :
+\[\E(X_1\mid T)=\phi(T),\qquad\text{où}\qquad\phi(m)=\frac{\E(X_1\1_{\{T=m\}})}{\PP(T=m)}\quad(m\in\N).\]
+
+Fixons $m\in\N$. Sur $\{T=m\}$ on a $0\le X_1\le m$, donc (somme finie)
+\[X_1\1_{\{T=m\}}=\sum_{j=0}^mj\,\1_{\{X_1=j,\,T=m\}}.\]
+Par linéarité de l'espérance, il vient
+\begin{align*}
+\phi(m)&=\sum_{j=0}^mj\,\frac{\PP(X_1=j,\,T=m)}{\PP(T=m)}\\
+&=\sum_{j=0}^mj\,\PP(X_1=j\mid T=m)\\
+&=mq,
+\end{align*}
+la dernière égalité exprimant que $\sum_jj\,\PP(X_1=j\mid T=m)$ est l'espérance de la loi $\Bin(m,q)$. Par conséquent
+$\E(X_1\mid T)=qT$.
 
 \begin{resultat}
 $\displaystyle\E(X_1\mid X_1+X_2)=\frac{\lambda_1}{\lambda_1+\lambda_2}\,(X_1+X_2)$ \quad p.s.\ (ici même partout, par la définition C6.2).
 \end{resultat}
-
-\textbf{Vérifications.} Espérance totale (C6.5, point 1) : $\E\bigl(q(X_1+X_2)\bigr)=q(\lambda_1+\lambda_2)=\lambda_1=\E X_1$.
-De même $\E(X_2\mid T)=(1-q)T$, et la somme vaut $T=\E(T\mid T)$, conformément à C6.5, points 2 et 4.
 \end{exo}
 
 % =================================================================
@@ -96,67 +139,127 @@ De même $\E(X_2\mid T)=(1-q)T$, et la somme vaut $T=\E(T\mid T)$, conformément
 \question{}{$X$ à valeurs dans $\N$, $Y\sim\Expo(1)$, et la loi de $X$ sachant $\{Y=y\}$ est $\Poi(y)$. Lois de $(X,Y)$, de $X$, et
 de $Y$ sachant $\{X=k\}$.}
 
-\textbf{Sens de l'hypothèse.} Comme $\PP(Y=y)=0$, « sachant $\{Y=y\}$ » ne relève pas de C1.12 ; par analogie avec C6.9 (loi jointe
-$=$ loi conditionnelle $\times$ loi marginale, cas mixte non traité dans le cours), l'hypothèse signifie :
+\emph{Remarque sur l'énoncé.} Comme $\PP(Y=y)=0$ pour tout $y$, l'expression « sachant $\{Y=y\}$ » ne relève pas de la probabilité
+conditionnelle élémentaire (C1.12). De plus, le cours ne traite pas ce cas mixte (variable discrète, variable à densité).
+
+Par analogie avec le cas à densité (C6.9), où la loi jointe s'obtient comme produit de la loi conditionnelle par la loi marginale,
+nous retenons l'interprétation suivante de l'hypothèse (la notion générale de loi conditionnelle, ou de noyau de transition, est
+hors cours) :
 \begin{equation}\label{eq:td4-melange}
 \forall k\in\N,\ \forall B\in\Bc(\R),\qquad \PP(X=k,\,Y\in B)=\int_B e^{-y}\frac{y^k}{k!}\;\underbrace{e^{-y}\1_{y>0}}_{f_Y(y)}\dd y .
 \end{equation}
-(Hors cours : notion de loi conditionnelle / noyau de transition.)
 
-\textbf{Loi du couple.} Posons $g(k,y)=e^{-2y}\dfrac{y^k}{k!}\1_{y>0}$ sur $\N\times\R$. Par \eqref{eq:td4-melange},
-$\PP\bigl((X,Y)\in\{k\}\times B\bigr)=\sum_{j\in\N}\int\1_{\{k\}\times B}(j,y)\,g(j,y)\dd y$ : la loi de $(X,Y)$ et la mesure de densité $g$
-par rapport à (comptage $\otimes$ Lebesgue) (C2.6, C3.16 : mesure de référence produit) coïncident sur les pavés $\{k\}\times B$, qui forment un $\pi$-système
-engendrant $\mathcal P(\N)\otimes\Bc(\R)$ ; elles sont donc égales (unicité, argument de classe monotone, hors cours).
+\emph{Loi du couple.} Posons $g(k,y)=e^{-2y}\dfrac{y^k}{k!}\1_{y>0}$ pour $(k,y)\in\N\times\R$. Notons $\nu$ la mesure de densité
+$g$ par rapport à la mesure produit (comptage sur $\N$)$\,\otimes\,$(Lebesgue sur $\R$) (C2.6 ; C3.16 pour l'emploi d'une mesure de
+référence produit).
+
+La mesure $\nu$ est une probabilité. En effet, en sommant terme à terme une série de fonctions positives (théorème de
+Fubini--Tonelli pour les séries, hors cours), on obtient
+\begin{align*}
+\nu(\N\times\R)&=\int_\R\sum_{k\ge0}e^{-2y}\frac{y^k}{k!}\1_{y>0}\dd y\\
+&=\int_0^{\infty}e^{-y}\dd y\\
+&=1.
+\end{align*}
+
+Montrons que la loi de $(X,Y)$ est $\nu$. Pour $k\in\N$ et $B\in\Bc(\R)$, la relation~\eqref{eq:td4-melange} s'écrit
+\begin{align*}
+\PP\bigl((X,Y)\in\{k\}\times B\bigr)&=\int_Bg(k,y)\dd y\\
+&=\sum_{j\in\N}\int_\R\1_{\{k\}\times B}(j,y)\,g(j,y)\dd y\\
+&=\nu\bigl(\{k\}\times B\bigr).
+\end{align*}
+Les deux probabilités $\PP_{(X,Y)}$ et $\nu$ coïncident donc sur les pavés $\{k\}\times B$. Or ces pavés, auxquels on adjoint
+l'ensemble vide, forment une classe stable par intersection finie qui engendre la tribu produit $\mathcal P(\N)\otimes\Bc(\R)$.
+
+On utilise alors le résultat classique d'unicité suivant, que l'on admet (argument de classe monotone, hors cours) : deux
+probabilités qui coïncident sur une classe stable par intersection finie engendrant la tribu sont égales. Ainsi
+$\PP_{(X,Y)}=\nu$.
 
 \begin{resultat}
 $(X,Y)$ a pour densité $g(k,y)=e^{-2y}\dfrac{y^k}{k!}\1_{y>0}$ par rapport à (comptage sur $\N$) $\otimes$ (Lebesgue sur $\R$) :
 $\PP(X=k,\,Y\in B)=\displaystyle\int_B e^{-2y}\frac{y^k}{k!}\1_{y>0}\dd y$.
 \end{resultat}
 
-Cohérence : $\sum_{k\ge0}g(k,y)=e^{-2y}e^{y}\1_{y>0}=e^{-y}\1_{y>0}$, on retrouve bien $Y\sim\Expo(1)$ (sommation terme à terme d'une série positive).
+\emph{Loi de $X$.} Rappelons que la densité d'Erlang d'ordre $k+1$ et de paramètre $\lambda=2$ est
+\[f_{k+1}(y)=2^{k+1}e^{-2y}\frac{y^k}{k!}\1_{y>0},\]
+et qu'elle est d'intégrale $1$ sur $\R$.
 
-\textbf{Loi de $X$.} Avec $B=\R$ dans \eqref{eq:td4-melange}, et en reconnaissant la densité d'Erlang $f_{k+1}$ de paramètre $\lambda=2$,
-$f_{k+1}(y)=2^{k+1}e^{-2y}\frac{y^k}{k!}\1_{y>0}$, d'intégrale $1$ :
-\[\PP(X=k)=\int_0^{\infty}e^{-2y}\frac{y^k}{k!}\dd y=\frac1{2^{k+1}}\int_\R f_{k+1}(y)\dd y=\frac1{2^{k+1}},\qquad k\in\N.\]
-Ainsi $\PP(X+1=j)=\bigl(1-\tfrac12\bigr)^{j-1}\tfrac12$ pour $j\ge1$ : $X+1$ suit la loi géométrique sur $\N^*$ de paramètre $\frac12$ (C2.11).
-(Contrôle numérique par intégration au point milieu sous \texttt{awk}, $k=0,\dots,4$ : $0{,}500$ ; $0{,}250$ ; $0{,}125$ ; $0{,}0625$ ; $0{,}0313$.)
+Soit $k\in\N$. En prenant $B=\R$ dans \eqref{eq:td4-melange}, il vient
+\begin{align*}
+\PP(X=k)&=\int_0^{\infty}e^{-2y}\frac{y^k}{k!}\dd y\\
+&=\frac1{2^{k+1}}\int_\R f_{k+1}(y)\dd y\\
+&=\frac1{2^{k+1}}.
+\end{align*}
+Par conséquent, pour tout $j\in\N^*$,
+\[\PP(X+1=j)=\PP(X=j-1)=\bigl(1-\tfrac12\bigr)^{j-1}\tfrac12 .\]
+Ainsi la variable $X+1$ suit la loi géométrique sur $\N^*$ de paramètre $\frac12$ (C2.11).
+
+Or l'espérance de cette loi vaut $1/\tfrac12=2$ (C2.11). Donc, par linéarité, $\E X=\E(X+1)-1=1$.
 
 \begin{resultat}
 $\PP(X=k)=\dfrac1{2^{k+1}}$, $k\in\N$ : $X+1\sim\Geo(\tfrac12)$ (géométrique sur $\N^*$), $\E X=1$.
 \end{resultat}
 
-\textbf{Loi de $Y$ sachant $\{X=k\}$.} Ici $\PP(X=k)=2^{-(k+1)}>0$ : conditionnement élémentaire (C1.12). Pour $B\in\Bc(\R)$,
-\[\PP(Y\in B\mid X=k)=\frac{\PP(X=k,Y\in B)}{\PP(X=k)}=\int_B2^{k+1}e^{-2y}\frac{y^k}{k!}\1_{y>0}\dd y=\int_Bf_{k+1}(y)\dd y .\]
+\emph{Loi de $Y$ sachant $\{X=k\}$.} Soit $k\in\N$. D'après ce qui précède, $\PP(X=k)=2^{-(k+1)}>0$ ; le conditionnement par
+$\{X=k\}$ est donc élémentaire (C1.12).
+
+Pour tout $B\in\Bc(\R)$, la relation~\eqref{eq:td4-melange} donne alors
+\begin{align*}
+\PP(Y\in B\mid X=k)&=\frac{\PP(X=k,\,Y\in B)}{\PP(X=k)}\\
+&=\int_B2^{k+1}e^{-2y}\frac{y^k}{k!}\1_{y>0}\dd y\\
+&=\int_Bf_{k+1}(y)\dd y .
+\end{align*}
+La loi conditionnelle de $Y$ sachant $\{X=k\}$ admet donc la densité $f_{k+1}$.
 
 \begin{resultat}
 Sachant $\{X=k\}$, $Y$ a pour densité $2^{k+1}\dfrac{y^k}{k!}e^{-2y}\1_{y>0}$ : loi d'\textbf{Erlang d'ordre $k+1$ et de paramètre $2$}.
 \end{resultat}
-
-\begin{remarque}
-En conséquence (C6.2, Erlang$(k+1,2)$ d'espérance $\frac{k+1}2$, C2.11) : $\E(Y\mid X)=\frac{X+1}2$ p.s. ; et
-$\E\bigl(\frac{X+1}2\bigr)=1=\E Y$ (C6.5, point 1). Lecture bayésienne : loi a priori $\Expo(1)=$ Erlang$(1,1)$, observation $\Poi(y)$,
-loi a posteriori Erlang$(k+1,2)$.
-\end{remarque}
 \end{exo}
 
 % =================================================================
 \begin{exo}[Maximum et minimum]
-Notations : $X=\max_iX_i$, $Y=\min_iX_i$, $F(t)=\PP(X_1\le t)=\int_{-\infty}^tf(s)\dd s$. On prend $n\ge2$ (pour $n=1$, $X=Y=X_1$).
+Notons $X=\max_iX_i$, $Y=\min_iX_i$ et $F(t)=\PP(X_1\le t)=\int_{-\infty}^tf(s)\dd s$ pour $t\in\R$. On suppose $n\ge2$ (pour $n=1$,
+on a simplement $X=Y=X_1$).
 
-\textbf{Préliminaire : pas d'ex \ae quo.} Pour $i\ne j$, $(X_i,X_j)$ a pour densité $f(u)f(v)$ (C3.16, point 1), donc
-$\PP(X_i=X_j)=\iint\1_{\{u=v\}}f(u)f(v)\dd u\dd v=0$ (la diagonale est Lebesgue-négligeable ; Fubini--Tonelli, hors cours).
-Ainsi, p.s., les $X_i$ sont deux à deux distincts.
+\emph{Résultat préliminaire : p.s., les $X_i$ sont deux à deux distincts.} Soient $i\ne j$. Les variables $X_i$ et $X_j$ sont
+indépendantes et de densité $f$ ; le couple $(X_i,X_j)$ a donc pour densité $(u,v)\mapsto f(u)f(v)$ (C3.16, point 1). Par
+conséquent
+\begin{align*}
+\PP(X_i=X_j)&=\iint_{\R^2}\1_{\{u=v\}}f(u)f(v)\dd u\dd v\\
+&=\int_\R\Bigl(\int_\R\1_{\{u=v\}}\dd u\Bigr)f(v)\dd v\\
+&=0.
+\end{align*}
+La deuxième égalité vient du théorème de Fubini--Tonelli (hors cours), appliqué à une fonction positive. La troisième vient de ce
+que le singleton $\{v\}$ est de mesure de Lebesgue nulle.
+
+Enfin, une réunion finie d'événements négligeables étant négligeable, les $X_i$ sont p.s.\ deux à deux distincts.
 
 \question{1}{Calculer $F_X$, $F_Y$ et $F_{(X,Y)}(x,y)$ pour $x\le y$ et $x>y$.}
 
-Par indépendance (C3.8, ou C3.9) :
-\[F_X(x)=\PP\Bigl(\bigcap_{i=1}^n\{X_i\le x\}\Bigr)=\prod_{i=1}^n\PP(X_i\le x)=F(x)^n,\qquad
-\PP(Y>y)=\PP\Bigl(\bigcap_{i=1}^n\{X_i>y\}\Bigr)=(1-F(y))^n .\]
-Pour le couple, $F_{(X,Y)}(x,y)=\PP(X\le x,Y\le y)$.
+Soit $x\in\R$. Le maximum des $X_i$ est inférieur ou égal à $x$ si et seulement si chaque $X_i$ l'est. Par indépendance des $X_i$
+(C3.8), on obtient
+\begin{align*}
+F_X(x)&=\PP\Bigl(\bigcap_{i=1}^n\{X_i\le x\}\Bigr)\\
+&=\prod_{i=1}^n\PP(X_i\le x)\\
+&=F(x)^n .
+\end{align*}
+
+De même, pour $y\in\R$, le minimum est strictement supérieur à $y$ si et seulement si chaque $X_i$ l'est. Donc
+\begin{align*}
+\PP(Y>y)&=\PP\Bigl(\bigcap_{i=1}^n\{X_i>y\}\Bigr)\\
+&=\prod_{i=1}^n\PP(X_i>y)\\
+&=\bigl(1-F(y)\bigr)^n,
+\end{align*}
+d'où $F_Y(y)=1-(1-F(y))^n$.
+
+Calculons enfin $F_{(X,Y)}(x,y)=\PP(X\le x,\,Y\le y)$ pour $(x,y)\in\R^2$, en distinguant deux cas.
 \begin{itemize}
-  \item Si $x\le y$ : $Y\le X$, donc $\{X\le x\}\subset\{Y\le y\}$ et $F_{(X,Y)}(x,y)=\PP(X\le x)=F(x)^n$.
-  \item Si $x>y$ : $\PP(X\le x,Y\le y)=\PP(X\le x)-\PP(X\le x,Y>y)$ et
-  $\{X\le x,Y>y\}=\bigcap_i\{y<X_i\le x\}$, de probabilité $\prod_i\PP(y<X_i\le x)=(F(x)-F(y))^n$ (C3.8).
+  \item Si $x\le y$ : comme $Y\le X$, la réalisation de $\{X\le x\}$ entraîne $Y\le X\le x\le y$. Donc $\{X\le x\}\subset\{Y\le y\}$,
+  et $F_{(X,Y)}(x,y)=\PP(X\le x)=F(x)^n$.
+  \item Si $x>y$ : on écrit
+  \[\PP(X\le x,\,Y\le y)=\PP(X\le x)-\PP(X\le x,\,Y>y).\]
+  Or $\{X\le x,\,Y>y\}=\bigcap_{i=1}^n\{y<X_i\le x\}$. Par indépendance (C3.8), sa probabilité vaut donc
+  \[\prod_{i=1}^n\PP(y<X_i\le x)=\bigl(F(x)-F(y)\bigr)^n.\]
+  Ainsi $F_{(X,Y)}(x,y)=F(x)^n-(F(x)-F(y))^n$.
 \end{itemize}
 
 \begin{resultat}
@@ -166,87 +269,154 @@ $F_{(X,Y)}(x,y)=\begin{cases}F(x)^n&\text{si }x\le y,\\F(x)^n-\bigl(F(x)-F(y)\bi
 
 \question{2}{Montrer que $f_X=nf\,F^{n-1}$ ; densité de $Y$.}
 
-Méthode de la fonction muette (C2.13, C2.7). Soit $h\ge0$ mesurable. Notons $A_i=\{X_k<X_i\ \forall k\ne i\}$ (« le maximum est atteint
-en $i$ ») : les $A_i$ sont disjoints et, d'après le préliminaire, $\PP\bigl(\bigcup_iA_i\bigr)=1$. Sur $A_i$, $X=X_i$, donc
-$h(X)=\sum_ih(X_i)\1_{A_i}$ p.s. Le vecteur $(X_1,\dots,X_n)$ a pour densité $\prod_kf(x_k)$ (C3.16, point 1) ; par transfert (C2.8,
-C2.9) et Fubini--Tonelli (hors cours) en intégrant d'abord en $x_k$, $k\ne i$ :
-\[\E\bigl(h(X_i)\1_{A_i}\bigr)=\int_{\R^n}h(x_i)\prod_{k\ne i}\1_{\{x_k<x_i\}}\prod_{k=1}^nf(x_k)\dd x
-=\int_\R h(t)f(t)F(t)^{n-1}\dd t .\]
-En sommant sur $i$ : $\E(h(X))=\int_\R h(t)\,nf(t)F(t)^{n-1}\dd t$, ce qui identifie la densité de $X$. De même, avec
-$A'_i=\{X_k>X_i\ \forall k\ne i\}$ et $\PP(X_k>t)=1-F(t)$ : $\E(h(Y))=\int_\R h(t)\,nf(t)(1-F(t))^{n-1}\dd t$.
+Nous utilisons la méthode de la fonction muette (C2.13). Il suffit de trouver une fonction $\rho\ge0$ telle que
+\[\E(h(X))=\int_\R h(t)\rho(t)\dd t\qquad\text{pour toute fonction }h:\R\to\R_+\text{ mesurable} ;\]
+$\rho$ est alors une densité de $X$ (C2.7).
+
+Soit donc $h:\R\to\R_+$ mesurable. Pour $i\in\{1,\dots,n\}$, notons $A_i=\{X_k<X_i\ \text{pour tout }k\ne i\}$ l'événement « le
+maximum est atteint en $i$, et seulement en $i$ ». Les $A_i$ sont deux à deux disjoints. De plus, leur réunion est de
+probabilité $1$ d'après le résultat préliminaire.
+
+Or, sur $A_i$, on a $X=X_i$. Par conséquent $h(X)=\sum_{i=1}^nh(X_i)\1_{A_i}$ p.s., et, par linéarité de l'espérance pour des
+variables positives,
+\[\E(h(X))=\sum_{i=1}^n\E\bigl(h(X_i)\1_{A_i}\bigr).\]
+
+Fixons $i$. Le vecteur $(X_1,\dots,X_n)$ a pour densité $(x_1,\dots,x_n)\mapsto\prod_{k=1}^nf(x_k)$ (C3.16, point 1). On applique
+le théorème de transfert (C2.8, C2.9) à une fonction positive, puis le théorème de Fubini--Tonelli (hors cours), en intégrant
+d'abord par rapport aux $x_k$, $k\ne i$ :
+\begin{align*}
+\E\bigl(h(X_i)\1_{A_i}\bigr)&=\int_{\R^n}h(x_i)\prod_{k\ne i}\1_{\{x_k<x_i\}}\prod_{k=1}^nf(x_k)\dd x\\
+&=\int_\R h(t)f(t)\prod_{k\ne i}\Bigl(\int_{-\infty}^tf(x_k)\dd x_k\Bigr)\dd t\\
+&=\int_\R h(t)f(t)F(t)^{n-1}\dd t .
+\end{align*}
+En sommant sur $i$, il vient
+\[\E(h(X))=\int_\R h(t)\,nf(t)F(t)^{n-1}\dd t.\]
+Ainsi $nfF^{n-1}$ est une densité de $X$.
+
+Le même raisonnement s'applique au minimum. On remplace $A_i$ par $A'_i=\{X_k>X_i\ \text{pour tout }k\ne i\}$, et $F(t)$ par
+$\int_t^{+\infty}f(s)\dd s=1-F(t)$. On obtient, pour toute $h\ge0$ mesurable,
+\[\E(h(Y))=\int_\R h(t)\,nf(t)\bigl(1-F(t)\bigr)^{n-1}\dd t .\]
+Donc $nf(1-F)^{n-1}$ est une densité de $Y$.
 
 \begin{resultat}
 $f_X(x)=nf(x)F(x)^{n-1}$, \qquad $f_Y(y)=nf(y)\bigl(1-F(y)\bigr)^{n-1}$.
 \end{resultat}
-Cohérence avec la question 1 : aux points où $f$ est continue, $F'=f$ et $(F^n)'=nfF^{n-1}$, $(1-(1-F)^n)'=nf(1-F)^{n-1}$
-(c'est l'alternative « dériver la fonction de répartition » de C2.13).
 
 \question{3}{Montrer que $f_{(Y,X)}(y,x)=n(n-1)f(y)f(x)(F(x)-F(y))^{n-2}\1_{y<x}$.}
 
-Même méthode. Pour $i\ne j$, soit $B_{ij}=\{X_i<X_k<X_j\ \forall k\notin\{i,j\}\}$ (« le min est en $i$, le max en $j$ »). Les $n(n-1)$
-événements $B_{ij}$ sont disjoints et, p.s.\ (préliminaire), l'un d'eux est réalisé ; sur $B_{ij}$, $(Y,X)=(X_i,X_j)$ et $X_i<X_j$. Pour
-$h:\R^2\to\R_+$ mesurable, avec C3.16, C2.8 et Fubini--Tonelli (hors cours), en intégrant d'abord les $n-2$ autres coordonnées :
-\[\E\bigl(h(Y,X)\bigr)=\sum_{i\ne j}\E\bigl(h(X_i,X_j)\1_{B_{ij}}\bigr)
-=n(n-1)\iint_{\R^2}h(y,x)\1_{\{y<x\}}f(y)f(x)\bigl(F(x)-F(y)\bigr)^{n-2}\dd y\dd x,\]
-car $\int_\R\1_{\{y<t<x\}}f(t)\dd t=F(x)-F(y)$ pour chacune des $n-2$ coordonnées restantes (convention $0^0=1$ si $n=2$). D'où la densité
-annoncée (C2.7).
+Nous reprenons la méthode de la fonction muette, en dimension $2$. Pour $i\ne j$, notons
+\[B_{ij}=\{X_i<X_k<X_j\ \text{pour tout }k\notin\{i,j\}\}\cap\{X_i<X_j\},\]
+l'événement « le minimum est atteint en $i$ et le maximum en $j$ ». Les $n(n-1)$ événements $B_{ij}$ sont deux à deux disjoints.
+D'après le résultat préliminaire, leur réunion est de probabilité $1$ ; de plus, sur $B_{ij}$, on a $(Y,X)=(X_i,X_j)$.
+
+Soit $h:\R^2\to\R_+$ mesurable. Comme à la question~2, on a donc
+\[\E\bigl(h(Y,X)\bigr)=\sum_{i\ne j}\E\bigl(h(X_i,X_j)\1_{B_{ij}}\bigr).\]
+
+Fixons $i\ne j$. On applique le théorème de transfert (C2.8) au vecteur $(X_1,\dots,X_n)$, de densité $\prod_kf(x_k)$ (C3.16).
+Puis on applique le théorème de Fubini--Tonelli (hors cours), en intégrant d'abord par rapport aux $n-2$ coordonnées $x_k$,
+$k\notin\{i,j\}$. On obtient
+\[\E\bigl(h(X_i,X_j)\1_{B_{ij}}\bigr)=\iint_{\R^2}h(y,x)\1_{\{y<x\}}f(y)f(x)\bigl(F(x)-F(y)\bigr)^{n-2}\dd y\dd x.\]
+En effet, pour $y<x$, chacune des $n-2$ intégrales vaut $\int_\R\1_{\{y<t<x\}}f(t)\dd t=F(x)-F(y)$ (avec la convention $0^0=1$
+lorsque $n=2$).
+
+Ce terme ne dépend pas de $(i,j)$. En sommant sur les $n(n-1)$ couples, il vient
+\[\E\bigl(h(Y,X)\bigr)=n(n-1)\iint_{\R^2}h(y,x)\1_{\{y<x\}}f(y)f(x)\bigl(F(x)-F(y)\bigr)^{n-2}\dd y\dd x .\]
+Cette égalité étant vraie pour toute $h\ge0$ mesurable, la fonction annoncée est une densité de $(Y,X)$ (C2.7).
 
 \begin{resultat}
 $f_{(Y,X)}(y,x)=n(n-1)f(y)f(x)\bigl(F(x)-F(y)\bigr)^{n-2}\1_{y<x}$.
 \end{resultat}
-Cohérence avec la question~1 : pour $x>y$, $\frac{\partial^2}{\partial x\,\partial y}\bigl[F(x)^n-(F(x)-F(y))^n\bigr]=n(n-1)f(x)f(y)(F(x)-F(y))^{n-2}$
-(points de continuité de $f$), et la dérivée croisée est nulle pour $x\le y$.
 
 \question{4}{Loi conditionnelle de $Y$ sachant $\{X=x\}$ et $\E(Y\mid X)$.}
 
-On applique C6.9 au couple $(X,Y)$ (de densité $(x,y)\mapsto f_{(Y,X)}(y,x)$). La marginale $\int_\R f_{(Y,X)}(y,x)\dd y$ est une densité de $X$ ;
-elle coïncide avec celle de la question 2 (Lebesgue-p.p.\ par unicité de la densité, et même partout puisque $y\mapsto-(F(x)-F(y))^{n-1}/(n-1)$ est une primitive de l'intégrande sur $]-\infty,x[$), et l'on peut prendre la version $f_X(x)=nf(x)F(x)^{n-1}$ (la loi
-conditionnelle n'est définie que pour $\PP_X$-presque tout $x$). Pour $x$ tel que $f_X(x)>0$ (i.e.\ $f(x)>0$ et $F(x)>0$) :
-\begin{align*}f_Y^{X=x}(y)&=\frac{f_{(Y,X)}(y,x)}{f_X(x)}=\frac{n(n-1)f(y)f(x)(F(x)-F(y))^{n-2}}{nf(x)F(x)^{n-1}}\1_{y<x}\\
-&=(n-1)\frac{f(y)\bigl(F(x)-F(y)\bigr)^{n-2}}{F(x)^{n-1}}\1_{y<x}.\end{align*}
-\textbf{Espérance conditionnelle.} Hypothèse : $X_1\in L^1$ ; alors $Y\in L^1$ car $|Y|\le\sum_i|X_i|$. C6.9 s'applique à $g(x,y)=y^+$
-et $g(x,y)=y^-$ (positives) ; par linéarité (C6.5, point 2), $\E(Y\mid X)=\psi(X)$ p.s.\ avec
-$\psi(x)=\int_\R y\,f_Y^{X=x}(y)\dd y$, fini pour $\PP_X$-presque tout $x$ (car $\int_\R\bigl(\int_\R|y|\,f_Y^{X=x}(y)\dd y\bigr)f_X(x)\dd x=\E|Y|<\infty$).
+\emph{Loi conditionnelle.} Le couple $(X,Y)$ admet la densité $(x,y)\mapsto f_{(Y,X)}(y,x)$ par rapport à la mesure de Lebesgue sur
+$\R^2$ (question~3). Nous pouvons donc appliquer le théorème du cas à densité (C6.9).
+
+La fonction $x\mapsto\int_\R f_{(Y,X)}(y,x)\dd y$ est une densité de $X$. Par unicité de la densité à un ensemble
+Lebesgue-négligeable près, elle coïncide donc presque partout avec $f_X=nfF^{n-1}$ (question~2). Comme la loi conditionnelle n'est
+déterminée que pour $\PP_X$-presque tout $x$, on peut utiliser la version $f_X(x)=nf(x)F(x)^{n-1}$.
+
+Soit $x\in\R$ tel que $f_X(x)>0$, c'est-à-dire $f(x)>0$ et $F(x)>0$. Alors
+\begin{align*}
+f_Y^{X=x}(y)&=\frac{f_{(Y,X)}(y,x)}{f_X(x)}\\
+&=\frac{n(n-1)f(y)f(x)\bigl(F(x)-F(y)\bigr)^{n-2}}{nf(x)F(x)^{n-1}}\1_{y<x}\\
+&=(n-1)\frac{f(y)\bigl(F(x)-F(y)\bigr)^{n-2}}{F(x)^{n-1}}\1_{y<x}.
+\end{align*}
+
+\emph{Espérance conditionnelle.} L'énoncé ne le précise pas, mais pour que $\E(Y\mid X)$ ait un sens nous supposons $X_1$ intégrable.
+Alors $Y$ est intégrable, car $|Y|\le\sum_{i=1}^n|X_i|$.
+
+Les fonctions $(x,y)\mapsto y^+$ et $(x,y)\mapsto y^-$ sont mesurables et positives. Le théorème C6.9 s'applique donc à chacune
+d'elles et donne
+\[\E(Y^\pm\mid X)=\psi_\pm(X)\ \text{p.s.},\qquad\text{avec}\qquad\psi_\pm(x)=\int_\R y^\pm f_Y^{X=x}(y)\dd y.\]
+
+Or les variables $Y^+$ et $Y^-$ sont intégrables puisque $Y$ l'est. La propriété d'espérance totale (C6.5, point 1) donne alors
+\[\E\bigl(\psi_\pm(X)\bigr)=\E(Y^\pm)<\infty.\]
+Donc $\psi_+(X)$ et $\psi_-(X)$ sont finies p.s. ; autrement dit, $\psi_+$ et $\psi_-$ sont finies pour $\PP_X$-presque tout $x$.
+
+Enfin, par linéarité de l'espérance conditionnelle (C6.5, point 2), il s'ensuit que
+\[\E(Y\mid X)=\psi_+(X)-\psi_-(X)=\psi(X)\ \text{p.s.},\qquad\text{où}\qquad\psi(x)=\int_\R y\,f_Y^{X=x}(y)\dd y.\]
 
 \begin{resultat}
 Sachant $\{X=x\}$, $Y$ a pour densité $\displaystyle f_Y^{X=x}(y)=(n-1)\frac{f(y)\bigl(F(x)-F(y)\bigr)^{n-2}}{F(x)^{n-1}}\1_{y<x}$, et
 \[\E(Y\mid X)=\psi(X)\ \text{p.s.},\qquad \psi(x)=\frac{n-1}{F(x)^{n-1}}\int_{-\infty}^{x}y\,f(y)\bigl(F(x)-F(y)\bigr)^{n-2}\dd y .\]
 \end{resultat}
-Cas $n=2$ : $f_Y^{X=x}(y)=\frac{f(y)}{F(x)}\1_{y<x}$, i.e.\ sachant que le max vaut $x$, l'autre variable suit la loi de $X_1$ conditionnée à
-$\{X_1<x\}$ ; $\psi(x)=\E(X_1\1_{\{X_1<x\}})/F(x)$.
 
 \question{5}{Cas uniforme sur $[0,1]$.}
 
-Ici $f=\1_{[0,1]}$ et $F(t)=t$ sur $[0,1]$ ($0$ avant, $1$ après). Pour $x,y\in[0,1]$, les questions 1 à 3 donnent :
+Ici $f=\1_{[0,1]}$, et $F(t)=0$ pour $t<0$, $F(t)=t$ pour $t\in[0,1]$, $F(t)=1$ pour $t>1$. Les variables $X_i$ étant bornées, elles
+sont intégrables ; les résultats de la question~4 s'appliquent donc.
+
+Pour $x,y\in[0,1]$, les questions~1 à~3 donnent
 \[F_X(x)=x^n,\quad F_Y(y)=1-(1-y)^n,\quad F_{(X,Y)}(x,y)=\begin{cases}x^n&x\le y\\x^n-(x-y)^n&x>y\end{cases},\]
 \[f_X(x)=nx^{n-1}\1_{[0,1]}(x),\quad f_Y(y)=n(1-y)^{n-1}\1_{[0,1]}(y),\quad f_{(Y,X)}(y,x)=n(n-1)(x-y)^{n-2}\1_{0\le y<x\le1}.\]
-Pour $x\in\,]0,1]$ (on a bien $f_X(x)>0$) : $f_Y^{X=x}(y)=(n-1)\dfrac{(x-y)^{n-2}}{x^{n-1}}\1_{0\le y<x}$. Puis, par intégration par parties,
-\[\int_0^xy\,(n-1)(x-y)^{n-2}\dd y=\Bigl[-y(x-y)^{n-1}\Bigr]_0^x+\int_0^x(x-y)^{n-1}\dd y=\frac{x^n}n,
-\qquad\text{donc}\qquad\psi(x)=\frac{x^n/n}{x^{n-1}}=\frac xn .\]
-(Contrôle \texttt{awk} par point milieu : $n=3$, $x=0{,}6$ : $\psi=0{,}200$ ; $n=5$, $x=0{,}9$ : $\psi=0{,}180$.)
+
+Soit $x\in\,]0,1]$. On a bien $f_X(x)=nx^{n-1}>0$, et la question~4 donne
+\[f_Y^{X=x}(y)=(n-1)\frac{(x-y)^{n-2}}{x^{n-1}}\1_{0\le y<x}.\]
+Pour $n=2$, c'est la densité $\frac1x\1_{0\le y<x}$ de la loi uniforme sur $[0,x]$.
+
+Calculons $\psi(x)$ par une intégration par parties. On dérive $y\mapsto y$ et on intègre $y\mapsto(n-1)(x-y)^{n-2}$, dont une
+primitive est $y\mapsto-(x-y)^{n-1}$ :
+\begin{align*}
+\int_0^xy\,(n-1)(x-y)^{n-2}\dd y&=\Bigl[-y(x-y)^{n-1}\Bigr]_0^x+\int_0^x(x-y)^{n-1}\dd y\\
+&=0+\frac{x^n}n,
+\end{align*}
+le crochet étant nul car $n-1\ge1$. Par conséquent, pour tout $x\in\,]0,1]$,
+\[\psi(x)=\frac{x^n/n}{x^{n-1}}=\frac xn.\]
+Or $\PP\bigl(X\in\,]0,1]\bigr)=\int_0^1nx^{n-1}\dd x=1$. On conclut que $\E(Y\mid X)=\psi(X)=X/n$ p.s.
 
 \begin{resultat}
 Uniforme : sachant $\{X=x\}$ ($0<x\le1$), $Y$ a pour densité $(n-1)\dfrac{(x-y)^{n-2}}{x^{n-1}}\1_{0\le y<x}$ (uniforme sur $[0,x]$ si $n=2$), et
 \[\E(Y\mid X)=\frac Xn\quad\text{p.s.}\]
 \end{resultat}
-\textbf{Vérification} (C6.5, point 1) : $\E\bigl(\frac Xn\bigr)=\frac1n\int_0^1x\,nx^{n-1}\dd x=\frac1{n+1}$ et
-$\E Y=\int_0^1y\,n(1-y)^{n-1}\dd y=\int_0^1(1-y)^n\dd y=\frac1{n+1}$ : cohérent.
 \end{exo}
 
 % =================================================================
 \begin{exo}[Régression gaussienne]
-Le vecteur $(X,Y_1,Y_2)$ est gaussien centré, de covariance $K=\begin{pmatrix}4&1&2\\1&9&-3\\2&-3&4\end{pmatrix}$. On lit
-$\Var X=4$, $C=\begin{pmatrix}\Cov(X,Y_1)\\\Cov(X,Y_2)\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$,
-$\Sigma_Y=\begin{pmatrix}9&-3\\-3&4\end{pmatrix}$.
-$K$ est bien une matrice de covariance : symétrique, de mineurs principaux dominants $4$, $35$, $\det K=56$, tous $>0$ (définie positive par le critère de Sylvester, hors cours).
+Le vecteur $(X,Y_1,Y_2)$ est gaussien centré, de matrice de covariance
+\[K=\begin{pmatrix}4&1&2\\1&9&-3\\2&-3&4\end{pmatrix}.\]
+On y lit $\Var X=4$, le vecteur $C$ des covariances de $X$ avec $Y=(Y_1,Y_2)$ et la matrice de covariance $\Sigma_Y$ de $Y$ :
+\[C=\begin{pmatrix}\Cov(X,Y_1)\\\Cov(X,Y_2)\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix},\qquad
+\Sigma_Y=\begin{pmatrix}9&-3\\-3&4\end{pmatrix}.\]
+La matrice $K$ est bien une matrice de covariance. En effet, elle est symétrique, et ses mineurs principaux dominants valent $4$,
+$35$ et $\det K=56$, tous strictement positifs. Elle est donc définie positive par le critère de Sylvester, que l'on admet (hors
+cours).
 
 \question{1}{Calculer $\E(X\mid Y_1,Y_2)$.}
 
-Hypothèses de C6.10 : $(Y_1,Y_2,X)$ est un vecteur gaussien (image de $(X,Y_1,Y_2)$ par une permutation des coordonnées, C5.5) et
-$\det\Sigma_Y=36-9=27\ne0$. Donc, avec $\E X=\E Y_j=0$,
-\[\Sigma_Y^{-1}=\frac1{27}\begin{pmatrix}4&3\\3&9\end{pmatrix},\qquad
-\Lambda=\Sigma_Y^{-1}C=\frac1{27}\begin{pmatrix}4+6\\3+18\end{pmatrix}=\begin{pmatrix}10/27\\21/27\end{pmatrix},\qquad
-\E(X\mid Y_1,Y_2)=\Lambda^tY\ \text{p.s.}\]
+Vérifions les hypothèses du théorème de régression gaussienne (C6.10). Le vecteur $(Y_1,Y_2,X)$ est gaussien : c'est l'image du
+vecteur gaussien $(X,Y_1,Y_2)$ par une permutation des coordonnées, qui est linéaire (C5.5). De plus $\det\Sigma_Y=36-9=27\ne0$,
+donc $\Sigma_Y$ est inversible. Les hypothèses du théorème sont donc vérifiées.
+
+Comme $\E X=\E Y_1=\E Y_2=0$, le théorème donne alors
+\[\E(X\mid Y_1,Y_2)=\Lambda^tY\ \text{p.s.},\qquad\text{où}\qquad\Lambda=\Sigma_Y^{-1}C .\]
+Or la formule de l'inverse d'une matrice $2\times2$ donne $\Sigma_Y^{-1}=\frac1{27}\begin{pmatrix}4&3\\3&9\end{pmatrix}$, d'où
+\begin{align*}
+\Lambda&=\frac1{27}\begin{pmatrix}4&3\\3&9\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix}\\
+&=\frac1{27}\begin{pmatrix}4\cdot1+3\cdot2\\3\cdot1+9\cdot2\end{pmatrix}\\
+&=\frac1{27}\begin{pmatrix}10\\21\end{pmatrix}.
+\end{align*}
+Ainsi $\E(X\mid Y_1,Y_2)=\frac{10}{27}Y_1+\frac{21}{27}Y_2$ p.s.
 
 \begin{resultat}
 $\displaystyle\E(X\mid Y_1,Y_2)=\frac{10Y_1+21Y_2}{27}=\frac{10}{27}Y_1+\frac79Y_2\approx0{,}370\,Y_1+0{,}778\,Y_2$ \quad p.s.
@@ -254,12 +424,28 @@ $\displaystyle\E(X\mid Y_1,Y_2)=\frac{10Y_1+21Y_2}{27}=\frac{10}{27}Y_1+\frac79Y
 
 \question{2}{Vérifier que $X-\E(X\mid Y_1,Y_2)\perp(Y_1,Y_2)$.}
 
-Soit $R=X-\frac{10Y_1+21Y_2}{27}$. Par bilinéarité de la covariance :
-\[\Cov(R,Y_1)=1-\frac{10\cdot9+21\cdot(-3)}{27}=1-\frac{27}{27}=0,\qquad
-\Cov(R,Y_2)=2-\frac{10\cdot(-3)+21\cdot4}{27}=2-\frac{54}{27}=0 .\]
-Tout est centré, donc $\E(RY_1)=\E(RY_2)=0$ : $R$ est \textbf{orthogonal} dans $L^2$ à $Y_1$, $Y_2$ (et à toute combinaison linéaire). Mieux :
-$(R,Y_1,Y_2)$ est l'image de $(X,Y_1,Y_2)$ par une application linéaire, donc un vecteur gaussien (C5.5) ; ses blocs $R$ et $(Y_1,Y_2)$
-étant non corrélés, ils sont \textbf{indépendants} (C5.12, $2\Rightarrow1$).
+Posons $R=X-\frac{10Y_1+21Y_2}{27}$ et calculons ses covariances avec $Y_1$ et $Y_2$. Par bilinéarité de la covariance, en lisant les
+coefficients dans $K$, on a d'une part
+\begin{align*}
+\Cov(R,Y_1)&=\Cov(X,Y_1)-\frac{10\Var Y_1+21\Cov(Y_2,Y_1)}{27}\\
+&=1-\frac{10\cdot9+21\cdot(-3)}{27}\\
+&=1-\frac{27}{27}\\
+&=0,
+\end{align*}
+et d'autre part
+\begin{align*}
+\Cov(R,Y_2)&=\Cov(X,Y_2)-\frac{10\Cov(Y_1,Y_2)+21\Var Y_2}{27}\\
+&=2-\frac{10\cdot(-3)+21\cdot4}{27}\\
+&=2-\frac{54}{27}\\
+&=0 .
+\end{align*}
+Toutes ces variables étant centrées, on en déduit $\E(RY_1)=\E(RY_2)=0$. Ainsi $R$ est orthogonal dans $L^2$ à $Y_1$ et à $Y_2$,
+donc à toute combinaison linéaire de $Y_1$ et $Y_2$.
+
+On a même davantage, ce qui servira aux questions suivantes. Le vecteur $(R,Y_1,Y_2)$ est l'image de $(X,Y_1,Y_2)$ par une
+application linéaire ; c'est donc un vecteur gaussien (C5.5). Or ses blocs $R$ et $(Y_1,Y_2)$ sont non corrélés d'après le calcul
+précédent. Le théorème sur les blocs d'un vecteur gaussien (C5.12, implication $2\Rightarrow1$) assure donc que $R$ et $(Y_1,Y_2)$
+sont indépendants.
 
 \begin{resultat}
 $\Cov(R,Y_1)=\Cov(R,Y_2)=0$ : $R=X-\E(X\mid Y_1,Y_2)$ est orthogonal à $(Y_1,Y_2)$ dans $L^2$, et même indépendant de $(Y_1,Y_2)$.
@@ -267,10 +453,26 @@ $\Cov(R,Y_1)=\Cov(R,Y_2)=0$ : $R=X-\E(X\mid Y_1,Y_2)$ est orthogonal à $(Y_1,Y_
 
 \question{3}{Calculer $\E\bigl((X-\E(X\mid Y_1,Y_2))^2\mid Y_1,Y_2\bigr)$.}
 
-$R^2$ est intégrable ($R$ gaussienne, C5.3) et $\sigma(R^2)\subset\sigma(R)$ est indépendante de $\sigma(Y_1,Y_2)$ (question 2). Par C6.5,
-point 7 (indépendance) : $\E(R^2\mid Y_1,Y_2)=\E(R^2)=\Var R$ (car $\E R=0$). Or, avec $\Sigma_Y\Lambda=C$,
-\[\Var R=\Var X-2\Lambda^tC+\Lambda^t\Sigma_Y\Lambda=\Var X-\Lambda^tC=4-\frac{10\cdot1+21\cdot2}{27}=4-\frac{52}{27}=\frac{56}{27}.\]
-(Contrôle : $\det K/\det\Sigma_Y=56/27$, formule du complément de Schur, hors cours.)
+Avec les notations de la question~2, il s'agit de calculer $\E(R^2\mid Y_1,Y_2)$.
+
+La variable $R$ est une combinaison linéaire des composantes du vecteur gaussien $(X,Y_1,Y_2)$, donc une gaussienne réelle (C5.3).
+Elle admet un moment d'ordre $2$, si bien que $R^2$ est intégrable. De plus $\sigma(R^2)\subset\sigma(R)$, et $\sigma(R)$ est
+indépendante de $\sigma(Y_1,Y_2)$ d'après la question~2.
+
+On peut donc appliquer la propriété d'indépendance de l'espérance conditionnelle (C6.5, point 7) :
+\[\E(R^2\mid Y_1,Y_2)=\E(R^2)=\Var R\quad\text{p.s.},\]
+la seconde égalité venant de $\E R=0$.
+
+Calculons $\Var R$ avec $R=X-\Lambda^tY$. Par bilinéarité de la covariance,
+\begin{align*}
+\Var R&=\Var X-2\Lambda^tC+\Lambda^t\Sigma_Y\Lambda\\
+&=\Var X-\Lambda^tC\\
+&=4-\frac{10\cdot1+21\cdot2}{27}\\
+&=4-\frac{52}{27}\\
+&=\frac{56}{27}.
+\end{align*}
+La deuxième égalité vient de $\Sigma_Y\Lambda=C$, qui donne $\Lambda^t\Sigma_Y\Lambda=\Lambda^tC$. Par conséquent l'espérance
+conditionnelle cherchée est la constante $\frac{56}{27}\approx2{,}07$.
 
 \begin{resultat}
 $\E\bigl((X-\E(X\mid Y_1,Y_2))^2\mid Y_1,Y_2\bigr)=\dfrac{56}{27}\approx2{,}07$ \quad p.s.\ (une constante).
@@ -278,18 +480,34 @@ $\E\bigl((X-\E(X\mid Y_1,Y_2))^2\mid Y_1,Y_2\bigr)=\dfrac{56}{27}\approx2{,}07$ 
 
 \question{4}{Loi de $X$ sachant $(Y_1,Y_2)$.}
 
-Écrivons $X=M+R$ avec $M=\frac{10Y_1+21Y_2}{27}$, réelle et $\sigma(Y_1,Y_2)$-mesurable, et $R\sim\Nc\bigl(0,\frac{56}{27}\bigr)$ (combinaison
-linéaire d'un vecteur gaussien centré, C5.3, variance de la question~3), indépendante de $\G=\sigma(Y_1,Y_2)$ (question 2). Pour
-$h:\R\to\R$ mesurable bornée, le lemme de gel (C6.6, avec $\Psi(m,r)=h(m+r)$ bornée) donne
-\[\E\bigl(h(X)\mid Y_1,Y_2\bigr)=\varphi(M)\ \text{p.s.},\qquad \varphi(m)=\E\,h(m+R)=\int_\R h(t)\,\frac{1}{\sqrt{2\pi s^2}}e^{-\frac{(t-m)^2}{2s^2}}\dd t,\quad s^2=\frac{56}{27},\]
-i.e.\ $\varphi(m)$ est l'intégrale de $h$ contre la loi $\Nc(m,s^2)$. C'est exactement C6.11 (hors cours).
+Notons $\G=\sigma(Y_1,Y_2)$, $M=\frac{10Y_1+21Y_2}{27}$ et $s^2=\frac{56}{27}$, et écrivons $X=M+R$. La variable $M$ est réelle et
+$\G$-mesurable. La variable $R$ est gaussienne centrée (C5.3), de variance $s^2$ (question~3) ; donc $R\sim\Nc(0,s^2)$. De plus,
+elle est indépendante de $\G$ (question~2).
+
+Montrons que, sachant $\G$, $X$ suit la loi $\Nc(M,s^2)$, au sens où
+\[\E(h(X)\mid\G)=\int_\R h\dd\Nc(M,s^2)\ \text{p.s.}\qquad\text{pour toute fonction $h$ mesurable bornée.}\]
+
+Soit $h:\R\to\R$ mesurable bornée. La fonction $\Psi:(m,r)\mapsto h(m+r)$ est mesurable et bornée sur $\R^2$. De plus $M$ est
+$\G$-mesurable, et $R$ est indépendante de $\G$. Les hypothèses du lemme de gel (C6.6) sont donc satisfaites, et il donne
+\[\E\bigl(h(X)\mid Y_1,Y_2\bigr)=\E\bigl(\Psi(M,R)\mid\G\bigr)=\varphi(M)\ \text{p.s.},\]
+où, pour $m\in\R$,
+\begin{align*}
+\varphi(m)&=\E\,h(m+R)\\
+&=\int_\R h(t)\,\frac{1}{\sqrt{2\pi s^2}}e^{-\frac{(t-m)^2}{2s^2}}\dd t.
+\end{align*}
+La dernière égalité vient du théorème de transfert et du fait que $m+R\sim\Nc(m,s^2)$.
+
+Ainsi $\varphi(m)$ est l'intégrale de $h$ contre la loi $\Nc(m,s^2)$ : c'est exactement l'énoncé de la loi conditionnelle gaussienne
+(C6.11, hors cours), que l'on vient de redémontrer. En particulier, l'écart-type conditionnel vaut $s=\sqrt{56/27}\approx1{,}44$.
+
+Enfin, pour $t\in\R$, le choix $h=\1_{]-\infty,t]}$ donne
+\[\varphi(m)=\PP(m+R\le t)=\Phi\Bigl(\frac{t-m}s\Bigr),\]
+où $\Phi$ est la fonction de répartition de la loi $\Nc(0,1)$. D'où la formule encadrée ci-dessous.
 
 \begin{resultat}
 Sachant $(Y_1,Y_2)$, $X\sim\Nc\Bigl(\dfrac{10Y_1+21Y_2}{27},\ \dfrac{56}{27}\Bigr)$ ; écart-type conditionnel $\sqrt{56/27}\approx1{,}44$.
 En particulier $\PP(X\le t\mid Y_1,Y_2)=\Phi\Bigl(\dfrac{t-(10Y_1+21Y_2)/27}{\sqrt{56/27}}\Bigr)$ p.s.
 \end{resultat}
-\textbf{Remarque.} La variance conditionnelle ne dépend pas de $(Y_1,Y_2)$ et $\frac{56}{27}<4=\Var X$ : l'observation de $(Y_1,Y_2)$ réduit
-l'incertitude sur $X$ de $\frac{52}{27}$ (part de variance « expliquée » $\frac{52}{108}\approx48{,}1\,\%$).
 \end{exo}
 
 \end{document}
