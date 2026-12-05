@@ -52,7 +52,7 @@ latexmk -c      # nettoie les fichiers auxiliaires (garde les PDF)
 
 | Fiche | Fichier | Contenu | Source |
 |---|---|---|---|
-| M8 | `methodes/M8_martingales.tex` | Méthodes martingales : vérifier une martingale (modèle de rédaction), catalogue des martingales types, sub/supermartingales (drift, Jensen), stopping times, optional stopping (τ borné, schéma en 4 étapes pour τ non borné), τ < ∞ p.s., résultats sur la random walk (sortie, durée, ruine, transformée de Laplace), convergence, inégalités de Doob ; synthèse type de question → méthode | slides ch. 9, C8, C6, TD5, TD6 |
+| M8 | `methodes/M8_martingales.tex` | Méthodes martingales : vérifier une martingale (modèle de rédaction), catalogue des martingales types, sub/supermartingales (drift, Jensen), stopping times, optional stopping (τ borné, schéma en 4 étapes pour τ non borné), τ < ∞ p.s., modèles à loi conditionnelle (urne de Pólya, Wright–Fisher), résultats sur la random walk (sortie, durée, ruine, transformée de Laplace), temps d'attente d'un mot (singe, casino de joueurs), convergence et loi de la limite (Beta de Pólya, fixation), inégalités de Doob ; synthèse type de question → méthode | slides ch. 9, C8, C6, TD5, TD6 ; `lectures/Martingale1–3` |
 | M9 | `methodes/M9_poisson_process.tex` | Méthodes Poisson process : trois réflexes (traduire en N, increments disjoints, relancer le processus), toolkit et formulaire ; 11 méthodes numérotées M9.1–M9.11 (dictionary T ↔ N, waiting times, plusieurs instants, memoryless / strong Markov property, compensated Poisson process, densité des arrival times, conditionnement par {N_t = n} et order statistics, somme et conditionnement de Poisson indépendantes, mixed Poisson, théorèmes limites, bus paradox) ; synthèse type de question → méthode | slides ch. 10, poly (Déf. 33, Thm 34–39), C9, TD2 ex. 2, TD3 ex. 4–5, TD4 ex. 1–3, TD5 ex. 8–11 |
 
 Fiche rédigée en français avec les **termes mathématiques anglais** (martingale, stopping time, optional stopping,
@@ -145,5 +145,9 @@ Avant l'examen : relire tous les encadrés **« Pièges classiques »** et les t
 - TD5, ex. 3 : « {τ = i} indépendant de 𝓕ᵢ » combiné à « τ temps d'arrêt » force τ déterministe ;
   la fiche propose deux lectures non dégénérées.
 - TD6, ex. 1 : l'indépendance des Z_i n'est pas écrite dans l'énoncé.
+- Notes manuscrites (`lectures/Martingale3_1.pdf`, ex. 1) : elles écrivent 1 ≤ B_n ≤ n+1, alors que B_0 = 0 ; la bonne borne
+  est 0 ≤ B_n ≤ n (signalé dans M8).
+- Notes Pólya (`lectures/Martingale2.pdf`, §5) : la formule des moments factoriels est fausse avec la factorielle montante
+  définie au §2 ; elle est juste avec des factorielles décroissantes pour K_n et n (vérifié numériquement, signalé dans M8).
 - TD6, ex. 2 : l'énoncé affirme P(X_T = 150) = p. C'est faux en général : (X_n) n'est une martingale que si p = 1/2,
   et alors P(X_T = 150) = 2/3.
