@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preambule.tex}
+% Encadré de méthode numéroté sur le compteur de la fiche (« Méthode M8.3 »)
+\newenvironment{methodeN}[1]{\refstepcounter{definition}\begin{methode}[Méthode~\thedefinition~-- #1]}{\end{methode}}
+\begin{document}
+\fiche{M8}{Fiche méthode : martingales et stopping times}{Martingales and stopping times: methods}
+
+\textit{Sources : slides, ch.~9 (Déf.~60--66, Thm~18--20) ; fiches C8 et C6 ; TD5 (ex.~1--8) et TD6 (ex.~1--3) et leurs corrigés.
+Fiche méthode : on ne refait pas le cours (voir C8), on dit \emph{comment} traiter chaque type de question.
+Termes mathématiques en anglais ; le terme français des fiches de cours est donné entre parenthèses à la première occurrence.
+Renvois : « C8.10 » = fiche C8, énoncé n°10 ; « M8.4 » = cette fiche.}
+
+\section*{0. Boîte à outils : les cinq règles de conditional expectation}
+
+Presque tout calcul de martingale se ramène à ces règles (C6.5), à appliquer une par ligne en les nommant :
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\toprule
+Règle (nom anglais) & Énoncé & Réf.\\\midrule
+\emph{taking out what is known} & $Y$ $\G$-mesurable, $XY\in L^1$ : $\E(XY\mid\G)=Y\,\E(X\mid\G)$ ; et $\E(Y\mid\G)=Y$ & C6.5, pt 4\\
+\emph{independence} & $\sigma(X)\indep\G$ : $\E(X\mid\G)=\E(X)$ & C6.5, pt 7\\
+\emph{freezing} & $Y$ $\G$-mesurable, $X\indep\G$ : $\E(\Phi(Y,X)\mid\G)=\varphi(Y)$ avec $\varphi(y)=\E\,\Phi(y,X)$ & C6.6\\
+\emph{tower property} & $\Hc\subset\G$ : $\E(\E(X\mid\G)\mid\Hc)=\E(X\mid\Hc)$ ; en particulier $\E(\E(X\mid\G))=\E(X)$ & C6.5, pts 1, 6\\
+\emph{conditional Jensen} & $\Phi$ convexe, $\Phi(X)\in L^1$ : $\Phi(\E(X\mid\G))\le\E(\Phi(X)\mid\G)$ & C6.5, pt 8\\\bottomrule
+\end{tabularx}
+\end{center}
+Le cadre type : $X_{n+1}=g(A_n,\xi_{n+1})$ avec $A_n$ \emph{$\F_n$-measurable} (le passé) et $\xi_{n+1}$ \emph{independent of $\F_n$} (l'innovation).
+Pour une suite i.i.d.\ $(Z_i)$ et $\F_n=\sigma(Z_1,\dots,Z_n)$, l'indépendance $Z_{n+1}\indep\F_n$ vient du regroupement par paquets (C3.11, hors cours) :
+à justifier en une phrase dans une copie.
+
+\section*{1. Montrer qu'un processus est une martingale}
+
+\begin{methodeN}{les trois vérifications}\label{M8:mart}
+Pour $(X_n)_{n\in\N}$ et une filtration (filtration) $\Ff=(\F_n)$ donnée, vérifier dans cet ordre (C8.2) :
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{adapted} (adapté) : $X_n$ est $\F_n$-mesurable. Typiquement $X_n=f(Z_1,\dots,Z_n)$ avec $f$ mesurable (continue suffit).
+  \item \textbf{integrable} : $\E|X_n|<\infty$ pour tout $n$. Majorer $|X_n|$ par une constante (dépendant de $n$) ou par une v.a.\ intégrable.
+  \item \textbf{one-step martingale property} : $\E(X_{n+1}\mid\F_n)=X_n$ p.s.\ pour tout $n$. En temps discret, une seule étape suffit
+  (C8.4, hors cours : par la tower property, elle entraîne $\E(X_{n+k}\mid\F_n)=X_n$).
+\end{enumerate}
+Pour (iii) : écrire $X_{n+1}$ en fonction de $X_n$ (ou d'une quantité $\F_n$-mesurable) et de l'innovation $Z_{n+1}$, sortir le connu,
+remplacer l'indépendant par son espérance. Pour une submartingale (sous-martingale) / supermartingale (sur-martingale) : même schéma avec $\ge$ / $\le$.
+\end{methodeN}
+
+\textbf{Astuces pour l'integrability.}
+\begin{itemize}
+  \item $|X_n|\le C_n$ déterministe (cosinus, marche simple : $|S_n|\le n$) ; somme finie de v.a.\ intégrables ;
+  \item produit de v.a.\ indépendantes intégrables (C3.15) ;
+  \item $|\E(Y\mid\F_n)|\le\E(|Y|\mid\F_n)$ (conditional Jensen), d'où $\E|X_n|\le\E|Y|$.
+\end{itemize}
+
+\begin{methodeN}{modèle de rédaction pour (iii)}\label{M8:redac}
+« Soit $n\ge0$. On a $X_{n+1}=A_n\,g(Z_{n+1})$, où $A_n$ est $\F_n$-mesurable et $Z_{n+1}$ est indépendante de $\F_n$. Donc, p.s.,
+\begin{align*}
+\E(X_{n+1}\mid\F_n)
+  &=\E\bigl(A_n\,g(Z_{n+1})\bigm|\F_n\bigr)\\
+  &=A_n\,\E\bigl(g(Z_{n+1})\bigm|\F_n\bigr) &&\text{(taking out what is known, C6.5)}\\
+  &=A_n\,\E\bigl(g(Z_{n+1})\bigr) &&\text{(independence, C6.5)}\\
+  &=X_n. &&\text{(calcul de l'espérance)}
+\end{align*}
+Ainsi $(X_n)$ est adapté, intégrable et vérifie la propriété de martingale : c'est une $\Ff$-martingale. »
+\end{methodeN}
+
+\subsection*{1.1 Les martingales types (à reconnaître)}
+
+$(Z_i)_{i\ge1}$ i.i.d., $S_n=Z_1+\dots+Z_n$, $\F_n=\sigma(Z_1,\dots,Z_n)$, $\F_0$ triviale. L'idée commune : \textbf{recentrer} (additif)
+ou \textbf{renormaliser} (multiplicatif).
+
+\begin{proposition}[catalogue]\label{M8:catalogue}\leavevmode\par\smallskip\noindent
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Type & Martingale & Hypothèse, clé du calcul, où\\\midrule
+additive (recentrée) & $S_n-n\mu$ & $\mu=\E Z_1$ ; $\E(Z_{n+1}\mid\F_n)=\mu$. Poisson compensé $N_n-\lambda n$ (TD5 ex.~8), $\ln P_n-an$ (TD5 ex.~2.1).\\
+quadratic & $S_n^2-n\sigma^2$ & $\E Z_1=0$, $\sigma^2=\E Z_1^2$ ; $S_{n+1}^2=S_n^2+2S_nZ_{n+1}+Z_{n+1}^2$ (C8.12).\\
+multiplicative & $\dfrac{\prod_{k\le n}Y_k}{b^n}$ & $Y_k$ i.i.d.\ intégrables, $b=\E Y_1\neq0$ (TD5 ex.~2.2 avec $Y_k=1+X_k$).\\
+exponential (hors cours) & $\dfrac{e^{\theta S_n}}{\varphi(\theta)^n}$ & $\varphi(\theta)=\E e^{\theta Z_1}<\infty$ : cas multiplicatif avec $Y_k=e^{\theta Z_k}$.\\
+trigonometric & $\dfrac{\cos(\lambda S_n+c)}{(\cos\lambda)^n}$ & $Z=\pm1$ équiprobable, $\cos\lambda\neq0$ ;
+$\E\cos(x+\lambda Z)=\cos x\cos\lambda$ (TD6 ex.~1 et 3).\\
+gambler's ruin (hors cours) & $r^{S_n}$, $r=\frac{1-p}p$ & $Z=+1$ w.p.\ $p$, $-1$ w.p.\ $1-p$ : $pr+(1-p)r^{-1}=1$ (TD6 ex.~2, $p\neq\frac12$).\\
+closed (fermée) & $\E(Y\mid\F_n)$ & $Y\in L^1$ ; tower property (TD5 ex.~7).\\
+martingale transform & $\sum_{k\le n}H_k(X_k-X_{k-1})$ & $X$ martingale, $H_k$ \emph{predictable} ($\F_{k-1}$-mesurable) et bornée (TD5 ex.~3).\\\bottomrule
+\end{tabularx}
+\end{proposition}
+\begin{idee}
+Trigonometric : $\cos(x+\lambda Z)=\cos x\cos(\lambda Z)-\sin x\sin(\lambda Z)$, et pour $Z=\pm1$ : $\E\cos(\lambda Z)=\cos\lambda$, $\E\sin(\lambda Z)=0$.
+On gèle $x=\lambda S_n+c$ (freezing, C6.6). C'est la partie réelle de $e^{i\lambda S_n}/\varphi_Z(\lambda)^n$ avec $\varphi_Z(\lambda)=\cos\lambda$ la characteristic function (C4.1).
+Martingale transform : $\E(H_{n+1}(X_{n+1}-X_n)\mid\F_n)=H_{n+1}\E(X_{n+1}-X_n\mid\F_n)=0$ ; la bornitude de $H$ donne l'intégrabilité.
+\end{idee}
+
+\begin{methodeN}{trouver la constante qui rend une suite martingale}\label{M8:constante}
+Calculer $\E(X_{n+1}\mid\F_n)$ en laissant le paramètre ($a$, $b$, $\lambda$\dots) libre, puis identifier pour obtenir $X_n$.
+Exemples : $\E(\ln P_{n+1}-a(n+1)\mid\F_n)=\ln P_n-an+\E\ln(1+X_1)-a$, d'où $a=\E\ln(1+X_1)$ ;
+$\E(P_{n+1}/b^{n+1}\mid\F_n)=\frac{P_n}{b^n}\cdot\frac{\E(1+X_1)}b$, d'où $b=1+\E X_1$ (TD5 ex.~2).
+\end{methodeN}
+
+\begin{remarque}[compensateur, Doob decomposition, hors cours]\label{M8:doobdec}
+Pour $X$ adapté intégrable, $M_n=X_n-\sum_{k=1}^n\E(X_k-X_{k-1}\mid\F_{k-1})$ est toujours une martingale.
+C'est la méthode générale du « recentrage » : le terme retranché (\emph{compensator}) est predictable.
+Exemples : $\lambda n$ pour Poisson, $n$ pour $S_n^2$ ($\E(S_{k}^2-S_{k-1}^2\mid\F_{k-1})=1$).
+\end{remarque}
+
+\subsection*{1.2 Submartingales, supermartingales}
+
+\begin{methodeN}{signe du drift}\label{M8:drift}
+Écrire $\E(X_{n+1}\mid\F_n)=X_n+D_n$ ; le \emph{drift} $D_n$ décide : $D_n\ge0$ p.s.\ $\Rightarrow$ submartingale ; $D_n\le0$ $\Rightarrow$ supermartingale ;
+$D_n=0$ $\Rightarrow$ martingale.
+Ex.\ : pas $\pm d$ avec probabilités $p$, $1-p$ (TD6 ex.~2) : $D_n=d(2p-1)$, martingale ssi $p=\frac12$.
+\end{methodeN}
+
+\begin{methodeN}{fonction convexe d'une martingale (Jensen)}\label{M8:jensen}
+\begin{itemize}
+  \item $X$ martingale, $\Phi$ \textbf{convexe}, $\Phi(X_n)\in L^1$ $\Rightarrow$ $\Phi(X)$ submartingale :
+  $\E(\Phi(X_t)\mid\F_s)\ge\Phi(\E(X_t\mid\F_s))=\Phi(X_s)$. Ex.\ : $|X|$, $X^2$ (si $L^2$), $X^+$, $e^{X}$.
+  \item $X$ \emph{sub}martingale : il faut $\Phi$ convexe \textbf{et croissante} :
+  $\E(\Phi(X_t)\mid\F_s)\ge\Phi(\E(X_t\mid\F_s))\ge\Phi(X_s)$ (Jensen, puis croissance). TD5 ex.~6.
+  \item Submartingale \emph{positive} et $x\mapsto x^2$ : croissante sur $\R_+$ seulement, c'est suffisant car $\E(M_t\mid\F_s)\ge M_s\ge0$ (TD5 ex.~5).
+\end{itemize}
+\end{methodeN}
+
+\section*{2. Montrer qu'un temps aléatoire est un stopping time}
+
+\begin{methodeN}{écrire l'événement avec le passé}\label{M8:ta}
+$\tau$ est un $\Ff$-stopping time (temps d'arrêt) si $\{\tau\le t\}\in\F_t$ pour tout $t$ (C8.6) ; en temps discret,
+il suffit que $\{\tau=n\}\in\F_n$ pour tout $n$ (équivalent). Méthode : exprimer l'événement à partir d'événements de $\F_t$ par des opérations
+\textbf{dénombrables} (C1.1).
+\begin{itemize}
+  \item constante $t_0$ : $\{t_0\le t\}\in\{\emptyset,\Omega\}$ ;
+  \item $\{\tau_1\vee\tau_2\le t\}=\{\tau_1\le t\}\cap\{\tau_2\le t\}$, $\{\tau_1\wedge\tau_2\le t\}=\{\tau_1\le t\}\cup\{\tau_2\le t\}$ ;
+  \item \emph{hitting time} (temps d'entrée) en temps discret : $\{\tau_A\le n\}=\bigcup_{k\le n}\{X_k\in A\}$ ;
+  \item hitting time d'un fermé $F$ par un processus continu : $\{\tau\le t\}=\bigl\{\inf_{s\in([0,t]\cap\Q)\cup\{t\}}d(X_s,F)=0\bigr\}$,
+  infimum dénombrable (TD5 ex.~1). L'énoncé général (C8.7) demande des hypothèses non écrites dans les slides (voir C8.8).
+\end{itemize}
+\end{methodeN}
+
+\begin{remarque}[\(\{\tau\ge n\}\) est predictable]\label{M8:pred}
+$\{\tau\ge n\}=\{\tau\le n-1\}^c\in\F_{n-1}$. C'est \emph{le} fait qui sert dans toutes les preuves d'optional stopping en temps discret :
+on peut sortir $\1_{\{\tau\ge n\}}$ d'une espérance conditionnelle sachant $\F_{n-1}$.
+Contre-exemple type : le \emph{last exit time} (dernier passage) n'est pas un stopping time (il dépend du futur).
+\end{remarque}
+
+\section*{3. Appliquer l'Optional Stopping Theorem (théorème d'arrêt de Doob)}
+
+\begin{methodeN}{$\tau$ bornée : application directe}\label{M8:ost-borne}
+Si $X$ est une martingale et $\tau\le N$ p.s.\ (stopping time borné), alors $\E(X_\tau\mid\F_t)=X_{t\wedge\tau}$ et
+\[
+\E(X_\tau)=\E(X_0)\qquad\text{(C8.10).}
+\]
+Supermartingale : $\E(X_\tau)\le\E(X_0)$ ; submartingale : $\ge$. Les slides supposent $X$ continu (temps continu) ; en temps discret c'est inutile.
+\end{methodeN}
+\begin{idee}
+(Temps discret, à savoir refaire, TD5 ex.~3.) $X_\tau=X_0+\sum_{k=1}^N\1_{\{\tau\ge k\}}(X_k-X_{k-1})$, somme finie. Pour chaque $k$,
+par la tower property, puis taking out what is known (\ref{M8:pred}) :
+$\E\bigl(\1_{\{\tau\ge k\}}(X_k-X_{k-1})\bigr)=\E\bigl(\1_{\{\tau\ge k\}}\E(X_k-X_{k-1}\mid\F_{k-1})\bigr)=0$.
+Interprétation : « on ne bat pas un jeu équitable » avec une règle d'arrêt bornée.
+\end{idee}
+
+\begin{methodeN}{$\tau$ non bornée : le schéma en 4 étapes (hors cours, C8.11)}\label{M8:ost}
+C'est la méthode de tout le TD6. Soit $X$ une martingale et $\tau$ un stopping time non borné.
+\begin{enumerate}
+  \item \textbf{Stopped process} (processus arrêté). $n\wedge\tau$ est un stopping time borné par $n$, donc (C8.10)
+  \[\E(X_{n\wedge\tau})=\E(X_0)\quad\text{pour tout }n.\]
+  (Équivalent : $(X_{n\wedge\tau})_n$ est une martingale.)
+  \item \textbf{$\tau<\infty$ p.s.} Voir la méthode \ref{M8:fini}.
+  \item \textbf{Domination.} Trouver $Y\in L^1$ avec $|X_{n\wedge\tau}|\le Y$ pour tout $n$. Le plus souvent : avant la sortie,
+  le processus reste dans une zone bornée, donc $|X_{n\wedge\tau}|\le C$. Une martingale arrêtée dominée est uniformément intégrable
+  (\emph{uniformly integrable}, « régulière », TD6 ex.~1.4).
+  \item \textbf{Passage à la limite.} Sur $\{\tau<\infty\}$, $X_{n\wedge\tau}=X_\tau$ dès que $n\ge\tau$, donc $X_{n\wedge\tau}\to X_\tau$ p.s. ;
+  par dominated convergence (DCT),
+  \[\E(X_\tau)=\E(X_0).\]
+  Pour une quantité positive et croissante en $n$ (comme $n\wedge\tau$ ou $c^{-(n\wedge\tau)}$ avec $0<c\le1$) : monotone convergence (MCT).
+\end{enumerate}
+Puis \textbf{exploiter} : si $X_\tau$ ne prend que deux valeurs (sortie par le bas ou par le haut), $\E(X_\tau)=\E(X_0)$ est une équation linéaire en
+$\PP(\text{sortie par le haut})$.
+\end{methodeN}
+
+\begin{methodeN}{montrer que $\tau<\infty$ p.s.\ (et plus)}\label{M8:fini}
+\begin{itemize}
+  \item \textbf{Par une martingale qui « compte le temps ».} Si $M_n=f(X_n)-g(n)$ est une martingale avec $g\uparrow+\infty$ et $f(X_{n\wedge\tau})$
+  bornée par $C$ : $\E(g(n\wedge\tau))=\E f(X_{n\wedge\tau})-\E(M_0)\le C'$, puis MCT : $\E(g(\tau))\le C'$, donc $\tau<\infty$ p.s.
+  Ex.\ : $S_n^2-n$ donne $\E(\tau)\le\max(a,b)^2$ (C8.13).
+  \item \textbf{Version multiplicative.} TD6 ex.~1 : $1=\E(X_{n\wedge\tau})\ge\cos(\lambda a)\,\E\bigl((\cos\lambda)^{-(n\wedge\tau)}\bigr)$, MCT, puis
+  $\E\bigl((\cos\lambda)^{-\tau}\bigr)\le\frac1{\cos(\lambda a)}<\infty$ ; comme $(\cos\lambda)^{-\tau}=+\infty$ sur $\{\tau=\infty\}$, $\PP(\tau=\infty)=0$.
+  \item \textbf{Argument de blocs (hors cours).} Pour la marche simple dans $\mathopen]-a,b\mathclose[$ : sur tout bloc de $a+b$ pas, la probabilité que tous les pas
+  soient $+1$ vaut $2^{-(a+b)}>0$, et ceci fait sortir ; les blocs sont indépendants, donc $\PP(\tau>k(a+b))\le(1-2^{-(a+b)})^k\to0$.
+\end{itemize}
+\textbf{Moments de $\tau$.} Un moment exponentiel fini, $\E(e^{c\tau})<\infty$ avec $c>0$, donne $\tau\in L^p$ pour tout $p$,
+car $\tau^p\le C_pe^{c\tau}$ (TD6 ex.~1.6, avec $c=-\ln\cos\lambda$).
+\end{methodeN}
+
+\begin{methodeN}{choisir la bonne martingale selon la question}\label{M8:choix}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{0.95\linewidth}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}X@{}}
+\toprule
+On cherche\dots & On arrête\dots\\\midrule
+$\PP(\text{sortie par le haut})$, jeu équitable & $S_n$ (ou $X_n$ lui-même)\\
+$\PP(\text{sortie par le haut})$, jeu biaisé & $r^{S_n}$, $r=\frac{1-p}p$\\
+$\E(\tau)$, jeu équitable & $S_n^2-n\sigma^2$\\
+$\E(\tau)$, jeu biaisé & $S_n-n\mu$ (Wald)\\
+transformée de Laplace de $\tau$ & exponential / trigonometric : $\cos(\lambda S_n+c)/(\cos\lambda)^n$\\\bottomrule
+\end{tabularx}
+\end{center}
+Pour la version trigonométrique, choisir $c$ pour que $\cos(\lambda S_\tau+c)$ prenne \emph{la même valeur} aux deux bords (TD6 ex.~3 :
+centrer en $\frac{b-a}2$), afin de la sortir de l'espérance.
+\end{methodeN}
+
+\subsection*{3.1 Résultats à connaître sur la random walk (vérifiés numériquement)}
+
+$S$ random walk partant de $0$, pas $+1$ w.p.\ $p$ et $-1$ w.p.\ $q=1-p$ ; $a,b\in\N^*$ ; $\tau=\inf\{n\ge0,\ S_n\in\{-a,b\}\}$.
+
+\begin{proposition}[symmetric random walk, $p=\frac12$ ; C8.13]\label{M8:sym}
+\[
+\PP(S_\tau=b)=\frac a{a+b},\qquad \E(\tau)=ab.
+\]
+\end{proposition}
+\begin{idee}
+$\E(S_\tau)=0$ (\ref{M8:ost} avec $|S_{n\wedge\tau}|\le\max(a,b)$) : $b\,P_b-a(1-P_b)=0$.
+Puis $\E(n\wedge\tau)=\E(S_{n\wedge\tau}^2)$ : MCT à gauche, DCT à droite, $\E(\tau)=\E(S_\tau^2)=b^2P_b+a^2(1-P_b)=ab$.
+\end{idee}
+
+\begin{horscours}[gambler's ruin, $p\neq\frac12$]\label{M8:ruine}
+Avec $r=\frac qp\neq1$ et $P_b=\PP(S_\tau=b)$ :
+\[
+P_b=\frac{1-r^a}{1-r^{a+b}},\qquad
+\E(\tau)=\frac{\E(S_\tau)}{p-q}=\frac{b\,P_b-a(1-P_b)}{p-q}.
+\]
+\end{horscours}
+\begin{idee}
+$r^{S_{n\wedge\tau}}$ est une martingale à valeurs dans $[\min(r^b,r^{-a}),\max(r^b,r^{-a})]$, donc bornée : $P_br^b+(1-P_b)r^{-a}=1$.
+Puis $S_n-n(p-q)$ martingale (recentrage, \ref{M8:catalogue}) : $\E(S_{n\wedge\tau})=(p-q)\E(n\wedge\tau)$, DCT et MCT.
+TD6 ex.~2 : départ à $10$ pas de $0$, cible à $15$ pas, donc $a=10$, $b=5$ après translation : $\PP(X_T=150)=\frac{1-r^{10}}{1-r^{15}}$.
+\end{idee}
+
+\begin{proposition}[Laplace transform of the exit time ; TD6 ex.~1 et 3]\label{M8:laplace}
+$p=\frac12$. Pour $0<\lambda<\frac\pi{a+b}$ :
+\[
+\E\bigl((\cos\lambda)^{-\tau}\bigr)=\frac{\cos\bigl(\frac\lambda2(b-a)\bigr)}{\cos\bigl(\frac\lambda2(a+b)\bigr)}
+\qquad\Bigl(\text{intervalle symétrique } a=b : \ \frac1{\cos(\lambda a)}\Bigr).
+\]
+\end{proposition}
+\begin{idee}
+$Y_n=\cos\bigl(\lambda(S_n-\frac{b-a}2)\bigr)/(\cos\lambda)^n$ est une martingale (catalogue). Avant la sortie, $|S_{n\wedge\tau}-\frac{b-a}2|\le\frac{a+b}2$,
+donc $\cos(\dots)\ge\cos\frac{\lambda(a+b)}2>0$ : schéma \ref{M8:ost} avec la domination $|Y_{n\wedge\tau}|\le(\cos\lambda)^{-\tau}$ (intégrable par
+\ref{M8:fini}). Aux deux bords, $\cos(\lambda(S_\tau-\frac{b-a}2))=\cos\frac{\lambda(a+b)}2$.
+\end{idee}
+
+\section*{4. Martingale convergence : identifier la limite (hors cours)}
+
+\begin{methodeN}{martingale bornée}\label{M8:conv}
+Une martingale bornée (ex.\ à valeurs dans $[0,1]$) converge p.s.\ et dans $L^1$ vers une v.a.\ $Z$ (C8.11, point 4). Pour identifier la loi de $Z$
+(TD5 ex.~4) :
+\begin{enumerate}
+  \item écrire des relations sur les moments, $\E(X_n)=\E(X_0)$ et une récurrence sur $\E(X_n^2)$ (prendre l'espérance de $\E(f(X_{n+1})\mid\F_n)$) ;
+  \item passer à la limite par DCT (bornitude) : $\E(Z)=\E(X_0)$, $\E(Z^2)=\dots$ ;
+  \item conclure par un argument de positivité : si $Z\in[0,1]$ et $\E(Z(1-Z))=0$, alors $Z(1-Z)=0$ p.s., donc $Z\sim\mathcal B(\E Z)$.
+\end{enumerate}
+Une suite à valeurs dans $\{0,1\}$ qui converge est stationnaire. Pour réfuter une indépendance, confronter à Borel--Cantelli 2 (C3.6).
+\end{methodeN}
+
+\section*{5. Doob's maximal inequalities (C8.5)}
+
+\begin{methodeN}{contrôler le maximum}\label{M8:max}
+Pour borner $\PP(\sup_{s\le t}|X_s|\ge\lambda)$ ou $\E(\sup_{s\le t}|X_s|^2)$ : vérifier que $X$ est une martingale \textbf{continue} et
+\textbf{de carré intégrable}, puis
+\[
+\PP(X_t^*\ge\lambda)\le\frac{\E(X_t^2)}{\lambda^2},\qquad \E\bigl((X_t^*)^2\bigr)\le4\,\E(X_t^2),\qquad X_t^*=\sup_{0\le s\le t}|X_s|.
+\]
+On ne contrôle que $X_t$ (la valeur finale) pour borner tout le chemin : c'est l'intérêt par rapport à Bienaymé--Tchebychev appliqué à chaque $s$.
+Non utilisé dans les TD.
+\end{methodeN}
+
+\begin{piege}
+\begin{itemize}
+  \item Oublier (i) adapted ou (ii) integrable : la vérification (iii) seule ne suffit pas. Ne pas oublier $n=0$ (avec $\F_0$ triviale).
+  \item « $\E(X_n)$ constante » n'implique \textbf{pas} martingale (contre-exemple $X_n=n\varepsilon$, C8, encadré « Liens »).
+  \item Martingale \emph{pour quelle filtration et quelle probabilité} ? Elle le reste pour une filtration plus petite à laquelle elle est adaptée
+  (C8.3), pas forcément pour une plus grosse ; changer $\PP$ (C7) peut tout casser.
+  \item Appliquer $\E(X_\tau)=\E(X_0)$ avec $\tau$ non bornée sans justification : faux pour $\tau=\inf\{n,\ S_n=1\}$ ($S_\tau=1$ mais $S_0=0$).
+  Toujours passer par $n\wedge\tau$ + domination.
+  \item Sortir de l'espérance une quantité qui n'est pas $\F_n$-mesurable (ex.\ $H_{n+1}$ non predictable, ou $\1_{\{\tau\ge n+1\}}$ confondu avec $\1_{\{\tau\ge n+2\}}$).
+  \item Jensen pour une submartingale avec $\Phi$ convexe \emph{non croissante} ; et Jensen va dans le sens $\Phi(\E(X\mid\G))\le\E(\Phi(X)\mid\G)$.
+  \item « Martingale avant $T$ » (TD6 ex.~2) : la bonne formulation est que le stopped process $(X_{n\wedge T})$ est une martingale.
+  L'énoncé du TD6 affirme $\PP(X_T=150)=p$ : c'est faux (voir l'alerte de la fiche TD6) ; la bonne valeur pour $p=\frac12$ est $\frac23$.
+  \item Trigonometric martingale : vérifier $\cos\lambda\neq0$ et, pour la domination, $\cos(\cdot)>0$ sur la zone avant sortie (condition sur $\lambda$).
+\end{itemize}
+\end{piege}
+
+\begin{liens}
+\begin{itemize}
+  \item C6 (conditional expectation) : toutes les vérifications passent par C6.5 et C6.6 ; la martingale fermée $\E(Y\mid\F_n)$ est la tower property.
+  \item C3 : l'indépendance de l'innovation $Z_{n+1}$ vis-à-vis de $\F_n$ (C3.11) ; Borel--Cantelli (C3.6) dans TD5 ex.~4.
+  \item C4 : la martingale trigonometric est la partie réelle de $e^{i\lambda S_n}/\varphi_Z(\lambda)^n$ (characteristic function, C4.1).
+  \item C7 : « martingale » dépend de $\PP$ ; sous la probabilité risque-neutre (\emph{risk-neutral}), les prix actualisés sont des martingales (Bayes conditionnel, C7.6).
+  \item C9 : Poisson compensé $N_t-\lambda t$ (TD5 ex.~8).
+\end{itemize}
+\end{liens}
+
+\section*{Synthèse : type de question $\to$ méthode}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}X>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+Type de question & Méthode & Où\\\midrule
+Montrer que $(X_n)$ est une martingale & adapted + integrable + $\E(X_{n+1}\mid\F_n)=X_n$ ; sortir le connu, l'indépendant devient une espérance (\ref{M8:mart}, \ref{M8:redac}) & TD5 ex.~2, 3, 7, 8 ; TD6 ex.~1, 3\\
+Trouver $a$, $b$ qui rendent martingale & calculer $\E(X_{n+1}\mid\F_n)$ avec le paramètre libre, identifier (\ref{M8:constante}) & TD5 ex.~2\\
+Submartingale / supermartingale & signe du drift (\ref{M8:drift}) ou Jensen + croissance (\ref{M8:jensen}) & TD5 ex.~5, 6 ; TD6 ex.~2\\
+Montrer que $\tau$ est un stopping time & $\{\tau\le t\}$ ou $\{\tau=n\}$ par opérations dénombrables (\ref{M8:ta}) & TD5 ex.~1\\
+Stratégie de mise, « on ne bat pas le casino » & martingale transform avec $H$ predictable bornée ; OST borné (\ref{M8:ost-borne}) & TD5 ex.~3\\
+$\E(X_\tau)$ avec $\tau$ non bornée & $n\wedge\tau$, $\tau<\infty$ p.s., domination, DCT (\ref{M8:ost}) & TD6 ex.~1--3\\
+Montrer $\tau<\infty$ p.s., moments de $\tau$ & borne uniforme sur $\E g(n\wedge\tau)$ + MCT (\ref{M8:fini}) & TD6 ex.~1.3, 1.6\\
+Probabilité de sortie, durée moyenne & bonne martingale (\ref{M8:choix}) ; résultats \ref{M8:sym}, \ref{M8:ruine} & TD6 ex.~2 ; C8.13\\
+Transformée de Laplace de $\tau$ & trigonometric martingale centrée (\ref{M8:laplace}) & TD6 ex.~1, 3\\
+Limite d'une martingale bornée & convergence p.s.\ + DCT sur les moments + positivité (\ref{M8:conv}) & TD5 ex.~4\\
+Contrôler $\sup_s|X_s|$ & Doob's inequalities (\ref{M8:max}) & C8.5\\\bottomrule
+\end{tabularx}
+
+\end{document}

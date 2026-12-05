@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preambule.tex}
+
+% ---------- Local : une « recette » = encadré méthode numéroté sur le compteur de la fiche
+\newenvironment{recette}[2][]{\par\refstepcounter{definition}\ifx\relax#1\relax\else\label{#1}\fi
+  \begin{methode}[Méthode~\thedefinition~-- #2]}{\end{methode}}
+\newcommand{\Quand}{\textbf{Quand ?}~}
+\newcommand{\Etapes}{\textbf{Recette.}~}
+\newcommand{\Ex}{\textbf{Exemple.}~}
+\newcommand{\VuTD}{\textbf{Vu en TD :}~}
+\newcommand{\Attn}{\textbf{Attention.}~}
+\newcommand{\Erl}{\mathrm{Erlang}}
+\newcommand{\Bin}{\mathcal B}
+
+\begin{document}
+\fiche{M9}{Fiche méthode -- Poisson process}{Poisson process: methods}
+
+\textit{Sources : slides, ch.~10 (Thm~21) ; poly « Gaussian vector » (Déf.~33, Thm~34--39) ; exercices : TD2 ex.~2, TD3 ex.~4--5,
+TD4 ex.~1--3, TD5 ex.~8--11. À lire après la fiche de cours C9. Renvois : « C9.3 » = fiche C9, énoncé n°3 ; « M9.4 » = méthode n°4
+de cette fiche. Termes mathématiques en anglais, comme dans le cours ; le terme français des fiches de cours est donné entre parenthèses à la première occurrence. Les solutions complètes sont dans les corrigés.}
+
+\begin{methode}[Les trois réflexes]
+\begin{enumerate}
+  \item \textbf{Traduire en $N$.} Un événement sur les arrival times $T_n$ se réécrit en événement sur le counting process $N_t$
+  (dictionary C9.3), dont la loi est connue : $N_t-N_s\sim\Poi(\lambda(t-s))$.
+  \item \textbf{Découper en increments disjoints.} Seuls les increments sur des intervalles \emph{disjoints} sont indépendants.
+  \item \textbf{Relancer le processus.} Après un instant fixe $s$ ou une arrival time $T_n$ (stopping times), le processus repart à zéro,
+  indépendamment du passé (strong Markov property C9.7, memoryless property C9.12).
+\end{enumerate}
+\end{methode}
+
+\section*{1. Toolkit}
+
+\textbf{Notations.} $0=T_0<T_1<T_2<\dots$ : arrival times (instants d'arrivée) ; $\tau_n=T_n-T_{n-1}$ : inter-arrival times
+(inter-arrivées) ; $N_t=\sum_{j\ge1}\1_{\{T_j\le t\}}$ : counting process (processus de comptage, C9.1, C9.2) ;
+$\F^N_t=\sigma(N_u,\ u\le t)$ : natural filtration (filtration naturelle) ; $\lambda>0$ : intensity (intensité, nombre moyen
+d'arrivées par unité de temps). Increments (accroissements) : $N_t-N_s$ ; waiting time (temps d'attente) ; stopping time (temps
+d'arrêt) ; memoryless property (absence de mémoire).
+
+\textbf{Les résultats du cours à mobiliser.}
+\begin{itemize}
+  \item \emph{Définition} (C9.4) : $N_0=0$, independent increments, stationary increments, $N_t\sim\Poi(\lambda t)$.
+  D'où, pour $0\le s<t$, $N_t-N_s\sim\Poi(\lambda(t-s))$ (C9.5).
+  \item \emph{Dictionary} (C9.3) : $\{N_t\ge n\}=\{T_n\le t\}$, $\{N_t\le n\}=\{T_{n+1}>t\}$, $\{N_t=n\}=\{T_n\le t<T_{n+1}\}$,
+  $\{N_t=0\}=\{T_1>t\}$.
+  \item \emph{Inter-arrival times} (C9.9) : les $\tau_n$ sont i.i.d.\ de loi $\Expo(\lambda)$ ; réciproquement, des $\tau_n$ i.i.d.\
+  $\Expo(\lambda)$ construisent un Poisson process (C9.10).
+  \item \emph{Residual waiting time} (C9.6) : $T_{N_s+1}-s\sim\Expo(\lambda)$ pour tout $s\ge0$ ; en particulier $T_1\sim\Expo(\lambda)$.
+  \item \emph{Strong Markov property} (C9.7) : si $S$ est un $\Ff^N$-stopping time fini p.s., $(N_{S+t}-N_S)_{t\ge0}$ est un Poisson
+  process d'intensité $\lambda$, indépendant de $\F^N_S$.
+  \item \emph{Comportement en temps long} (C9.11) : $N_t/t\to\lambda$ p.s.\ et $(N_t-\lambda t)/\sqrt{\lambda t}\to\Nc(0,1)$ en loi.
+\end{itemize}
+
+\textbf{Formulaire} (C2.11, C4.2, C9.12 ; les formules marquées $^*$ sont hors cours, standard).
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lXll@{}}
+\toprule
+Loi & Masse / densité & $\E$ & $\Var$\\\midrule
+$\Poi(\mu)$ & $e^{-\mu}\mu^k/k!$, $k\in\N$ ; generating function $\E(u^X)=e^{\mu(u-1)}$ ;
+characteristic function $\varphi_X(u)=e^{\mu(e^{iu}-1)}$ & $\mu$ & $\mu$\\
+$\Expo(\lambda)$ & $\lambda e^{-\lambda x}\1_{x>0}$ ; survival function $\PP(X>x)=e^{-\lambda x}$ ($x\ge0$) ;
+memoryless : $\PP(X>s+t\mid X>s)=\PP(X>t)$ & $1/\lambda$ & $1/\lambda^2$\\
+$\Erl(n,\lambda)$ (loi de $T_n$) & $\lambda^n\frac{t^{n-1}}{(n-1)!}e^{-\lambda t}\1_{t>0}$ ; CDF $1-e^{-\lambda t}\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}$ ($t\ge0$)
+& $n/\lambda$ & $n/\lambda^2$\\\bottomrule
+\end{tabularx}}
+\par\smallskip
+Intégrale Gamma$^*$ : $\displaystyle\int_0^{+\infty}y^ke^{-ay}\dd y=\frac{k!}{a^{k+1}}$ pour $k\in\N$, $a>0$.
+\quad Somme : $X\sim\Poi(\lambda)\indep Y\sim\Poi(\mu)\Rightarrow X+Y\sim\Poi(\lambda+\mu)$ (C9.12, TD4 ex.~1).
+
+\section*{2. Lois et probabilités : traduire, découper}
+
+\begin{recette}[M9:dico]{Traduire un événement sur $T_n$ en événement sur $N_t$ (dictionary)}
+\Quand probabilité ou loi d'une arrival time $T_n$ ; événement « au moins / au plus $n$ arrivées avant $t$ ».
+
+\Etapes
+\begin{enumerate}
+  \item Écrire l'événement sous la forme $\{T_n\le t\}$, $\{T_{n+1}>t\}$ ou $\{T_n\le t<T_{n+1}\}$.
+  \item Le traduire par le dictionary (C9.3) en $\{N_t\ge n\}$, $\{N_t\le n\}$ ou $\{N_t=n\}$.
+  \item Conclure avec $N_t\sim\Poi(\lambda t)$ (C9.4).
+\end{enumerate}
+On obtient ainsi la CDF de $T_n$ sans calculer de convolution :
+\[\PP(T_n\le t)=\PP(N_t\ge n)=1-e^{-\lambda t}\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!},\qquad t\ge0.\]
+En dérivant (la somme est télescopique), on retrouve la densité $\Erl(n,\lambda)$ ; pour $n=1$, $\PP(T_1>t)=\PP(N_t=0)=e^{-\lambda t}$.
+
+\Ex $\lambda=3$ arrivées par heure. Probabilité que la 2\textsuperscript{e} arrivée ait lieu dans la première heure :
+$\PP(T_2\le1)=\PP(N_1\ge2)=1-e^{-3}(1+3)=1-4e^{-3}\approx0{,}801$.
+
+\VuTD TD2 ex.~2 (loi de $T_1$), TD5 ex.~9 et 11. Exemple C9.13.
+
+\Attn le sens des inégalités s'inverse, et l'indice se décale : $\{N_t\le n\}=\{T_{n+1}>t\}$.
+\end{recette}
+
+\begin{recette}[M9:attente]{Waiting times : « aucune arrivée dans un intervalle »}
+\Quand loi du residual waiting time $W_s=T_{N_s+1}-s$ (attente de la prochaine arrivée après $s$), du temps écoulé depuis la
+dernière arrivée $Z_t=t-T_{N_t}$ (avec $T_0=0$), de $T_1$.
+
+\Etapes
+\begin{enumerate}
+  \item Réécrire l'événement comme « aucune arrivée dans un intervalle », en décomposant si besoin selon la valeur de $N_s$ :
+  \[\{W_s>w\}=\{N_{s+w}-N_s=0\},\qquad \{Z_t\ge z\}=\{N_t-N_{t-z}=0\}\quad(0\le z\le t).\]
+  \item Calculer la probabilité par stationary increments : $\PP(N_{s+w}-N_s=0)=\PP(N_w=0)=e^{-\lambda w}$.
+  \item Reconnaître la survival function d'une $\Expo(\lambda)$ ; la CDF caractérise la loi.
+  \item Pour deux attentes portant sur des intervalles disjoints, la probabilité jointe se factorise (independent increments) :
+  c'est ainsi qu'on montre une indépendance.
+\end{enumerate}
+\textbf{Résultats.} $W_s\sim\Expo(\lambda)$ pour tout $s$ (C9.6), indépendant de $\F^N_s$ (C9.7 avec $S=s$) ;
+$\PP(Z_t\ge z,\ W_t>w)=e^{-\lambda z}e^{-\lambda w}$ pour $0\le z\le t$, $w\ge0$, d'où $Z_t\indep W_t$ et
+$Z_t\overset{\text{loi}}{=}\min(T_1,t)$ (atome $e^{-\lambda t}$ en $t$).
+
+\VuTD TD5 ex.~9 et 11 ; TD2 ex.~2. Exemple C9.14.
+
+\Attn $W_s>0$ et $Z_t\le t$ : traiter à part les valeurs hors de $[0,t]$ dans la CDF de $Z_t$.
+\end{recette}
+
+\begin{recette}[M9:incr]{Plusieurs instants : découper en increments disjoints}
+\Quand loi jointe de $(N_s,N_t)$, probabilité du type $\PP(N_1=1,N_3=4)$, covariance, loi de $N_s$ sachant $N_t$.
+
+\Etapes
+\begin{enumerate}
+  \item Pour $0<s<t$, écrire $N_t=N_s+(N_t-N_s)$ : les increments sur $]0,s]$ et $]s,t]$ sont indépendants (independent increments)
+  et de lois $\Poi(\lambda s)$ et $\Poi(\lambda(t-s))$ (stationary increments, C9.5).
+  \item Factoriser : pour $0\le j\le k$,
+  \[\PP(N_s=j,\ N_t=k)=\PP(N_s=j)\,\PP(N_t-N_s=k-j)=e^{-\lambda t}\frac{(\lambda s)^j}{j!}\,\frac{(\lambda(t-s))^{k-j}}{(k-j)!}.\]
+  \item Avec plus d'instants $t_1<\dots<t_n$, même principe : on passe au vecteur des increments
+  $(N_{t_1},N_{t_2}-N_{t_1},\dots)$, dont les coordonnées sont indépendantes.
+\end{enumerate}
+\textbf{Conséquences} (standard, à redémontrer avec cette recette) : pour $s\le t$,
+\[\Cov(N_s,N_t)=\Var(N_s)=\lambda s ;\qquad \text{sachant }\{N_t=n\},\ N_s\sim\Bin\Bigl(n,\frac st\Bigr) ;\qquad
+\E(N_s\mid N_t)=\frac st\,N_t.\]
+
+\Ex $\lambda=1$ : $\PP(N_1=1,\ N_3=4)=\PP(N_1=1)\,\PP(N_2=3)=e^{-1}\cdot e^{-2}\frac{2^3}{3!}=\frac43e^{-3}\approx0{,}066$.
+
+\VuTD TD5 ex.~8 (indépendance de $N_{n+1}-N_n$ et de $\F_n$) ; TD4 ex.~2 (même structure binomiale, voir \ref{M9:somme}).
+
+\Attn $N_1$ et $N_3$ ne sont \emph{pas} indépendants : $\PP(N_1=1,N_3=4)\ne\PP(N_1=1)\PP(N_3=4)$.
+\end{recette}
+
+\section*{3. Conditionner par le passé}
+
+\begin{recette}[M9:markov]{Memoryless property et strong Markov property}
+\Quand « sachant que la dernière arrivée date de\dots », « sachant qu'il ne s'est rien passé depuis\dots », « quel que soit le passé »,
+loi de $\tau_{n+1}$ ou de $T_{n+k}-T_n$.
+
+\Etapes
+\begin{enumerate}
+  \item Identifier l'instant de relance $S$ : un instant fixe $s$, ou une arrival time $T_n$. Vérifier que c'est un stopping time fini p.s. :
+  $\{T_n\le t\}=\{N_t\ge n\}\in\F^N_t$ (C9.3), et $\PP(T_n<\infty)=1$ car $T_n\sim\Erl(n,\lambda)$, ou par C9.1.
+  \item Appliquer la strong Markov property (C9.7) : $N^S_t=N_{S+t}-N_S$ est un Poisson process d'intensité $\lambda$ indépendant de
+  $\F^N_S$. Toute question sur le futur après $S$ se ramène à une question sur un Poisson process neuf.
+  \item Si l'on conditionne par $\{\tau>s\}$ (« rien depuis $s$ unités de temps »), utiliser la memoryless property (C9.12) :
+  \[\PP(\tau>s+t\mid\tau>s)=\frac{\PP(\tau>s+t)}{\PP(\tau>s)}=e^{-\lambda t}=\PP(\tau>t).\]
+\end{enumerate}
+
+\Ex (TD2 ex.~2) Crashs aériens : Poisson process d'intensité $\lambda=0{,}2$ par an. La probabilité qu'aucun crash n'ait lieu dans
+l'année vaut $e^{-0{,}2}\approx0{,}819$, que le dernier crash date d'un an ou de onze ans : un événement n'est jamais « en retard ».
+
+\VuTD TD2 ex.~2 ; TD5 ex.~11.4 (RER A : attente indépendante du passé).
+
+\Attn
+\begin{itemize}
+  \item Conditionner par la date exacte de la dernière arrivée revient à conditionner par un événement de probabilité nulle :
+  conditionner plutôt par « aucune arrivée depuis ».
+  \item La dernière arrivée avant $t$, $T_{N_t}$, n'est \emph{pas} un stopping time (savoir si $T_{N_t}\le u$ demande de connaître
+  le processus jusqu'en $t>u$) : on ne relance pas le processus en $T_{N_t}$, mais en $t$ ou en $T_n$.
+\end{itemize}
+\end{recette}
+
+\begin{recette}[M9:mart]{Martingales construites sur $N$ : le compensated Poisson process}
+\Quand « montrer que $(N_t-\lambda t)$ est une martingale », calcul de $\E(N_t\mid\F^N_s)$ ou de $\E(f(N_t)\mid\F^N_s)$.
+
+\Etapes (définition C8.2, critère en temps discret C8.4)
+\begin{enumerate}
+  \item Adaptedness : $N_t-\lambda t$ est fonction de $N_t$, donc $\F^N_t$-mesurable.
+  \item Integrability : $\E|N_t-\lambda t|\le\E(N_t)+\lambda t=2\lambda t<\infty$.
+  \item Décomposer $N_t=N_s+(N_t-N_s)$. D'une part $N_s$ est $\F^N_s$-mesurable (C6.5, point 4). D'autre part l'increment
+  $N_t-N_s$ est indépendant de $\F^N_s$ (independent increments + regroupement par paquets C3.11), donc
+  $\E(N_t-N_s\mid\F^N_s)=\E(N_t-N_s)=\lambda(t-s)$ (C6.5, point 7). D'où
+  \[\E(N_t\mid\F^N_s)=N_s+\lambda(t-s)\quad\text{p.s.},\qquad\text{donc}\quad \E(N_t-\lambda t\mid\F^N_s)=N_s-\lambda s.\]
+\end{enumerate}
+La même recette (« mesurable $+$ increment indépendant ») donne, hors cours, deux autres martingales :
+\[(N_t-\lambda t)^2-\lambda t\qquad\text{et}\qquad\exp\bigl(\theta N_t-\lambda t(e^\theta-1)\bigr),\ \theta\in\R,\]
+la seconde grâce à $\E\bigl(e^{\theta(N_t-N_s)}\bigr)=e^{\lambda(t-s)(e^\theta-1)}$ (generating function en $u=e^\theta$).
+
+\VuTD TD5 ex.~8 (version à temps entiers $N_n-\lambda n$) ; TD6 pour les martingales exponentielles.
+
+\Attn l'indépendance de l'increment doit être établie vis-à-vis de toute la tribu $\F^N_s$, pas seulement de $N_s$ : en temps discret,
+écrire $\F_n=\sigma(N_1-N_0,\dots,N_n-N_{n-1})$ puis invoquer le regroupement par paquets (C3.11).
+\end{recette}
+
+\section*{4. Densités des arrival times}
+
+\begin{recette}[M9:densite]{Densité jointe de $(T_1,\dots,T_n)$}
+\Quand densité de $(T_1,\dots,T_n)$, de $T_n$, ou d'une fonction de ces variables.
+
+\Etapes
+\begin{enumerate}
+  \item Partir des inter-arrival times : $(\tau_1,\dots,\tau_n)$ i.i.d.\ $\Expo(\lambda)$ (C9.9 ou C9.10), de densité jointe
+  $\prod_{i=1}^n\lambda e^{-\lambda x_i}\1_{x_i>0}$ (C3.16).
+  \item Change of variables linéaire $t_k=x_1+\dots+x_k$ : bijection de $]0,+\infty[^n$ sur $\{0<t_1<\dots<t_n\}$, de réciproque
+  $x_1=t_1$, $x_k=t_k-t_{k-1}$, et de Jacobian $1$ (C2.10, version en dimension $d$, hors cours).
+  \item Télescopage : $\sum_{i=1}^nx_i=t_n$. D'où
+  \[f_{(T_1,\dots,T_n)}(t_1,\dots,t_n)=\lambda^ne^{-\lambda t_n}\,\1_{\{0<t_1<\dots<t_n\}}.\]
+  \item Pour la marginale de $T_n$, intégrer en $t_1,\dots,t_{n-1}$ : le volume de $\{0<t_1<\dots<t_{n-1}<t_n\}$ vaut
+  $t_n^{n-1}/(n-1)!$, ce qui redonne la densité $\Erl(n,\lambda)$.
+\end{enumerate}
+
+\VuTD TD5 ex.~10.1 ($n=4$).
+
+\Attn ne pas oublier l'indicatrice d'ordre $\1_{\{0<t_1<\dots<t_n\}}$ : la densité n'est pas un produit, les $T_k$ ne sont pas
+indépendants (contrairement aux $\tau_k$).
+\end{recette}
+
+\begin{recette}[M9:ordre]{Conditionner par $\{N_t=n\}$ : order statistics}
+\Quand loi de $(T_1,\dots,T_n)$ sachant $\{N_t=n\}$, ou $\E\bigl(h(T_1,\dots,T_n)\mid N_t=n\bigr)$.
+
+\Etapes
+\begin{enumerate}
+  \item $\{N_t=n\}=\{T_n\le t<T_{n+1}\}$ (C9.3), de probabilité $e^{-\lambda t}(\lambda t)^n/n!>0$ : conditionnement élémentaire (C1.12).
+  \item Pour $h\ge0$ borélienne, calculer $\E\bigl(h(T_1,\dots,T_n)\1_{\{T_n\le t<T_{n+1}\}}\bigr)$ avec la densité de
+  $(T_1,\dots,T_{n+1})$ (\ref{M9:densite}), en intégrant d'abord en $t_{n+1}$ sur $]t,+\infty[$ (Tonelli, hors cours) :
+  \[\int_t^{+\infty}\lambda^{n+1}e^{-\lambda t_{n+1}}\dd t_{n+1}=\lambda^ne^{-\lambda t}.\]
+  \item Diviser par $\PP(N_t=n)$ et lire la densité :
+  \[f_{(T_1,\dots,T_n)\mid N_t=n}(t_1,\dots,t_n)=\frac{n!}{t^n}\,\1_{\{0<t_1<\dots<t_n<t\}}.\]
+\end{enumerate}
+\textbf{Interprétation} (hors cours) : c'est la loi des order statistics de $n$ variables i.i.d.\ $\mathcal U([0,t])$ ; sachant
+qu'il y a eu $n$ arrivées, elles sont « réparties uniformément » sur $[0,t]$, et $\lambda$ a disparu.
+
+\Ex Sachant $\{N_t=1\}$, $T_1\sim\mathcal U([0,t])$. Sachant $\{N_t=n\}$, $T_1$ a la loi du minimum de $n$ uniformes sur $[0,t]$,
+de densité $\frac{n}{t}\bigl(1-\frac st\bigr)^{n-1}\1_{0<s<t}$, d'où $\E(T_1\mid N_t=n)=\frac t{n+1}$.
+
+\VuTD TD5 ex.~10.2 ($n=3$ : densité $6/t^3$).
+\end{recette}
+
+\section*{5. Variables de Poisson indépendantes, mélanges, limites}
+
+\begin{recette}[M9:somme]{Somme et conditionnement de Poisson indépendantes (superposition)}
+\Quand $X_i\sim\Poi(\lambda_i)$ indépendantes : loi de la somme, loi de $X_1$ sachant la somme, $\E(X_1\mid X_1+X_2)$.
+
+\Etapes
+\begin{enumerate}
+  \item \emph{Somme.} Convolution : $\PP(X+Y=k)=\sum_{j=0}^k\PP(X=j)\PP(Y=k-j)$ (indépendance, C3.8), puis binôme de Newton ;
+  récurrence sur le nombre de termes avec le regroupement par paquets (C3.11). Variante : produit des generating functions ou des
+  characteristic functions (C3.14), qui caractérisent la loi (C4.2). Résultat : $S=\sum_iX_i\sim\Poi(\Lambda)$, $\Lambda=\sum_i\lambda_i$.
+  \item \emph{Conditionnement.} $\PP(S=n)>0$, donc conditionnement élémentaire (C1.12) ; pour $n_1+\dots+n_p=n$,
+  \[\PP(X_1=n_1,\dots,X_p=n_p\mid S=n)=\frac{\prod_i\PP(X_i=n_i)}{\PP(S=n)}=\frac{n!}{n_1!\cdots n_p!}\prod_{i=1}^p\Bigl(\frac{\lambda_i}\Lambda\Bigr)^{n_i} :\]
+  loi multinomiale ; pour $p=2$, sachant $\{X_1+X_2=n\}$, $X_1\sim\Bin\bigl(n,\frac{\lambda_1}{\lambda_1+\lambda_2}\bigr)$.
+  \item \emph{Conditional expectation.} $X_1+X_2$ est discrète : $\E(X_1\mid X_1+X_2)=\varphi(X_1+X_2)$ avec
+  $\varphi(n)=\E(X_1\mid X_1+X_2=n)$ (C6.2), d'où
+  \[\E(X_1\mid X_1+X_2)=\frac{\lambda_1}{\lambda_1+\lambda_2}\,(X_1+X_2).\]
+\end{enumerate}
+\textbf{Interprétation} (hors cours) : la superposition de Poisson processes indépendants d'intensités $\lambda_i$ est un Poisson
+process d'intensité $\Lambda$, et chaque arrivée est « de type $i$ » avec probabilité $\lambda_i/\Lambda$. Avec $X_1=N_s$ et
+$X_2=N_t-N_s$, on retrouve la loi binomiale de $N_s$ sachant $N_t$ (\ref{M9:incr}).
+
+\VuTD TD4 ex.~1 et 2.
+\end{recette}
+
+\begin{recette}[M9:melange]{Mixed Poisson : paramètre aléatoire}
+\Quand « sachant $\{Y=y\}$, $X\sim\Poi(y)$ », avec $Y$ à densité $f_Y$.
+
+\Etapes
+\begin{enumerate}
+  \item Densité jointe par rapport à (comptage sur $\N$) $\otimes$ (Lebesgue), par analogie avec le cas à densité (C6.9) :
+  $g(k,y)=e^{-y}\frac{y^k}{k!}f_Y(y)$.
+  \item Loi de $X$ : $\PP(X=k)=\int_\R g(k,y)\dd y$, souvent une intégrale Gamma.
+  \item Loi conditionnelle de $Y$ sachant $\{X=k\}$ (événement de probabilité $>0$) : densité $y\mapsto g(k,y)/\PP(X=k)$, à reconnaître.
+\end{enumerate}
+
+\Ex (TD4 ex.~3) $Y\sim\Expo(1)$ : $g(k,y)=e^{-2y}\frac{y^k}{k!}\1_{y>0}$, donc $\PP(X=k)=\frac1{k!}\cdot\frac{k!}{2^{k+1}}=\frac1{2^{k+1}}$
+($X+1$ géométrique de paramètre $\frac12$ sur $\N^*$), et sachant $\{X=k\}$, $Y\sim\Erl(k+1,2)$.
+
+\Attn $\{Y=y\}$ est de probabilité nulle : le conditionnement est défini par les densités, le cours ne traite pas ce cas mixte.
+Le Poisson process « mélangé » (intensité aléatoire) a des stationary increments mais pas des independent increments (C9, encadré
+« Liens entre notions »).
+\end{recette}
+
+\begin{recette}[M9:limites]{Théorèmes limites : Binomial $\to$ Poisson, Poisson $\to$ Gaussian}
+\Quand convergence en loi vers $\Poi(\lambda)$ ou vers $\Nc(0,1)$.
+
+\Etapes
+\begin{itemize}
+  \item \emph{Law of rare events.} $X_n\sim\Bin(n,p_n)$ avec $np_n\to\lambda$ : montrer $\PP(X_n=k)\to e^{-\lambda}\lambda^k/k!$ pour tout
+  $k$ (critère pour les variables à valeurs dans $\N$, C4.7, point 2), en utilisant $(1-p_n)^n\to e^{-\lambda}$ ;
+  ou passer par la characteristic function et le théorème de Lévy (C4.5, exemple C4.12).
+  \item \emph{Normalisation.} $X_\lambda\sim\Poi(\lambda)$, $\lambda\to+\infty$ : la characteristic function de
+  $\frac{X_\lambda-\lambda}{\sqrt\lambda}$ vaut
+  \[\varphi(u)=\exp\Bigl(\lambda\bigl(e^{iu/\sqrt\lambda}-1-\tfrac{iu}{\sqrt\lambda}\bigr)\Bigr)
+  =\exp\Bigl(-\frac{u^2}2+O\bigl(\lambda^{-1/2}\bigr)\Bigr)\longrightarrow e^{-u^2/2},\]
+  puis Lévy (C4.5) le long de toute suite $\lambda_n\to+\infty$.
+  \item \emph{Poisson process.} $N_n=\sum_{i=1}^n(N_i-N_{i-1})$ est une somme de v.a.\ i.i.d.\ $\Poi(\lambda)$ : LLN et CLT (C4.8, C4.9)
+  aux temps entiers, d'où C9.11.
+\end{itemize}
+
+\VuTD TD3 ex.~4 et 5.
+
+\Attn le théorème de Lévy est énoncé pour des suites : pour un paramètre continu ($\lambda\to\infty$, $t\to\infty$), raisonner le long
+d'une suite quelconque.
+\end{recette}
+
+\section*{6. Le bus paradox}
+
+\begin{recette}[M9:paradoxe]{Inspection paradox : l'intervalle qui contient $t$}
+\Quand longueur de l'intervalle entre deux arrivées qui contient un instant fixé $t$, attente moyenne à un arrêt de bus.
+
+\Etapes
+\begin{enumerate}
+  \item Écrire cet intervalle comme $T_{N_t+1}-T_{N_t}=Z_t+W_t$ (age $+$ residual waiting time).
+  \item Utiliser \ref{M9:attente} : $W_t\sim\Expo(\lambda)$, $Z_t\overset{\text{loi}}{=}\min(T_1,t)$.
+  \item Calculer par transfert (C2.9) et intégration par parties :
+  \[\E(Z_t)=\frac{1-e^{-\lambda t}}\lambda,\qquad \E(Z_t+W_t)=\frac{2-e^{-\lambda t}}\lambda\xrightarrow[t\to+\infty]{}\frac2\lambda.\]
+\end{enumerate}
+\textbf{Interprétation.} L'intervalle observé est en moyenne deux fois plus long qu'une inter-arrival time ($\E\tau_n=\frac1\lambda$) :
+un instant fixé tombe plus souvent dans un long intervalle. L'attente moyenne à l'arrêt est $\E(W_t)=\frac1\lambda$, et non $\frac1{2\lambda}$.
+
+\VuTD TD5 ex.~11.
+\end{recette}
+
+\section*{Synthèse : type de question $\to$ méthode}
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}Xl@{}}
+\toprule
+Question & Méthode & TD, ex.\\\midrule
+$\PP(T_n\le t)$, loi de $T_n$ & Dictionary $\{T_n\le t\}=\{N_t\ge n\}$, puis $\Poi(\lambda t)$ (\ref{M9:dico}) & TD2.2, TD5.9\\
+Loi d'un waiting time après $s$ & $\{W_s>w\}=\{N_{s+w}-N_s=0\}$, stationary increments (\ref{M9:attente}) & TD5.9, 5.11\\
+Loi jointe de $(N_s,N_t)$, $N_s$ sachant $N_t$ & Increments disjoints indépendants (\ref{M9:incr}) & TD5.8\\
+« Sachant que rien ne s'est passé depuis\dots » & Memoryless property, strong Markov en $s$ ou $T_n$ (\ref{M9:markov}) & TD2.2\\
+Loi de $\tau_{n+1}$, indépendance du passé & Strong Markov property en $S=T_n$ (\ref{M9:markov}) & TD2.2\\
+$(N_t-\lambda t)$ martingale, $\E(N_t\mid\F_s)$ & Mesurable $+$ increment indépendant de $\F_s$ (\ref{M9:mart}) & TD5.8\\
+Densité de $(T_1,\dots,T_n)$ & Change of variables à partir des $\tau_i$ i.i.d.\ (\ref{M9:densite}) & TD5.10\\
+Loi de $(T_1,\dots,T_n)$ sachant $N_t=n$ & Intégrer $t_{n+1}$ sur $]t,\infty[$, diviser (\ref{M9:ordre}) & TD5.10\\
+Somme de Poisson indépendantes & Convolution ou generating function (\ref{M9:somme}) & TD4.1\\
+$X_1$ sachant $X_1+\dots+X_p$ & Conditionnement élémentaire $\to$ multinomiale (\ref{M9:somme}) & TD4.2\\
+Poisson de paramètre aléatoire & Densité jointe, intégrale Gamma (\ref{M9:melange}) & TD4.3\\
+Convergence vers Poisson ou gaussienne & Masses ponctuelles ou characteristic function $+$ Lévy (\ref{M9:limites}) & TD3.4, 3.5\\
+Intervalle contenant $t$, attente au bus & $Z_t+W_t$, $\E\to2/\lambda$ (\ref{M9:paradoxe}) & TD5.11\\\bottomrule
+\end{tabularx}}
+
+\begin{piege}
+\begin{itemize}
+  \item $\Expo(\lambda)$ est paramétrée par le taux : moyenne $1/\lambda$. L'intensité $\lambda$ est un nombre d'arrivées par unité de
+  temps ; convertir dans l'unité de la question (par an, par minute\dots).
+  \item $N_s$ et $N_t$ ne sont pas indépendants ; seuls les increments sur des intervalles disjoints le sont.
+  \item $\{N_t\le n\}=\{T_{n+1}>t\}$ : attention au décalage d'indice.
+  \item Les $\tau_k$ sont indépendants, les $T_k$ ne le sont pas.
+  \item $T_n$ et $s$ sont des stopping times, $T_{N_t}$ n'en est pas un.
+  \item L'intervalle $T_{N_t+1}-T_{N_t}$ qui contient $t$ n'est pas de loi $\Expo(\lambda)$ ; l'attente résiduelle $W_t$, si.
+  \item « $N_t\sim\Poi(\lambda t)$ pour tout $t$ » ne suffit pas à définir un Poisson process : il faut les hypothèses sur les
+  increments (TD2 ex.~2, remarque sur l'énoncé).
+  \item Ne pas conditionner par un événement de probabilité nulle (« le dernier crash a eu lieu le 01/01/2008 », $\{Y=y\}$) sans le dire.
+\end{itemize}
+\end{piege}
+
+\begin{liens}
+\begin{itemize}
+  \item C9 : tous les énoncés utilisés ici ; C2.11 : lois usuelles ; C3.8, C3.11, C3.16 : indépendance, regroupement, densités produit.
+  \item C6.2, C6.5 : conditional expectation (cas discret, propriétés) pour \ref{M9:mart} et \ref{M9:somme} ;
+  C8.2, C8.4, C8.6 : martingales et stopping times pour \ref{M9:markov} et \ref{M9:mart}.
+  \item C4.5, C4.7, C4.8, C4.9 : Lévy, critères de convergence, LLN, CLT pour \ref{M9:limites}.
+  \item Fiches de lois LD (Poisson, géométrique, multinomiale) et LC (exponentielle, Gamma) : cartes d'identité et graphes.
+\end{itemize}
+\end{liens}
+
+\end{document}
