@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\input{../preambule.tex}
+% ---------- Macros locales au corrigé ----------
+\newtcolorbox{resultat}{enhanced,breakable,sharp corners,boxrule=0.5pt,colback=white,colframe=black,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newcommand{\question}[2]{\par\medskip\noindent\textbf{\ifx\relax#1\relax Question.\else Question~#1.\fi}~\textit{#2}\par\smallskip}
+\newcommand{\Fb}{\mathbf{F}}
+\newcommand{\Hb}{\mathbf{H}}
+\begin{document}
+\fiche{CMO}{Corrigé -- Last CMO 2026}{Advanced Probabilities -- Last CMO (ADVP 2026)}
+
+\textit{Énoncé : \texttt{exercices/last\_cmo\_advp26/LAST\_CMo\_Exercise\_ADVP26.tex}. Le texte est en français, les termes
+mathématiques sont laissés en anglais. Les renvois « C6.5, point 4 » désignent l'énoncé n°5 de la fiche de cours C6, item 4.}
+
+% =====================================================================
+\begin{exo}[CDF, convergence in distribution, Borel--Cantelli]
+Dans tout l'exercice, $(X_n)_{n\ge1}$ sont independent, de loi $\mathcal U([0,1])$, $Y\sim\Expo(1)$ et
+$T_n=n\inf(X_1,\dots,X_n)$. On note $F_Z(x)=\PP(Z\le x)$ la cumulative distribution function (CDF) d'une variable réelle $Z$.
+
+\question{1}{Calculer les CDF de $X_n$, $Y$ et $T_n$.}
+\emph{CDF de $X_n$.} La variable $X_n$ a pour densité $\1_{[0,1]}$ (C2.11). Pour $x\in\R$, on a donc
+\[F_{X_n}(x)=\int_{-\infty}^x\1_{[0,1]}(s)\dd s.\]
+Cette intégrale vaut $0$ si $x<0$, $x$ si $0\le x\le1$, et $1$ si $x>1$.
+
+\emph{CDF de $Y$.} La variable $Y$ a pour densité $s\mapsto e^{-s}\1_{s>0}$ (C2.11). Donc $F_Y(x)=0$ si $x<0$, et pour $x\ge0$ :
+\begin{align*}
+F_Y(x)&=\int_0^xe^{-s}\dd s\\
+&=\bigl[-e^{-s}\bigr]_0^x\\
+&=1-e^{-x}.
+\end{align*}
+
+\emph{CDF de $T_n$.} Fixons $n\ge1$ et $t\in\R$, et posons $s=t/n$. Le minimum de $n$ réels est strictement supérieur à $s$ si et
+seulement si chacun d'eux l'est, donc
+\[\{T_n>t\}=\{\inf(X_1,\dots,X_n)>s\}=\bigcap_{i=1}^n\{X_i>s\}.\]
+Or les $X_i$ sont independent : la définition C3.8, appliquée aux boréliens $A_i=\,]s,+\infty[$, donne
+\begin{align*}
+\PP(T_n>t)&=\prod_{i=1}^n\PP(X_i>s)\\
+&=\prod_{i=1}^n\bigl(1-F_{X_i}(s)\bigr)\\
+&=\bigl(1-F_{X_1}(s)\bigr)^n &&\text{(même loi)}.
+\end{align*}
+D'où $F_{T_n}(t)=1-\bigl(1-F_{X_1}(t/n)\bigr)^n$. En distinguant les cas selon la position de $t/n$ par rapport à $0$ et $1$ :
+\begin{resultat}
+\[F_{X_n}(x)=\begin{cases}0&x<0\\x&0\le x\le1\\1&x>1\end{cases}\qquad
+F_Y(x)=\begin{cases}0&x<0\\1-e^{-x}&x\ge0\end{cases}\qquad
+F_{T_n}(t)=\begin{cases}0&t<0\\1-\bigl(1-\frac tn\bigr)^n&0\le t\le n\\1&t>n\end{cases}\]
+\end{resultat}
+
+\question{2}{Montrer que $(T_n)$ converges in distribution et donner la loi limite.}
+Montrons que $T_n\tendloi Y$. On utilise le critère par les CDF (C4.7, point 1, hors cours) : il suffit d'établir que
+$F_{T_n}(t)\to F_Y(t)$ en tout point $t$ où $F_Y$ est continue. Or $F_Y$ est continue sur $\R$ ; il faut donc montrer la convergence
+en tout $t\in\R$.
+
+\emph{Cas $t<0$.} Pour tout $n\ge1$, $F_{T_n}(t)=0=F_Y(t)$.
+
+\emph{Cas $t\ge0$.} Pour tout entier $n\ge t$, on a $0\le t\le n$, donc d'après la question 1 :
+\[F_{T_n}(t)=1-\Bigl(1+\frac{-t}n\Bigr)^n.\]
+Or, d'après C4.7, point 3 (hors cours), appliqué à la suite constante $z_n=-t$, on a $\bigl(1+\frac{-t}n\bigr)^n\to e^{-t}$. Par conséquent
+\[F_{T_n}(t)\tend1-e^{-t}=F_Y(t).\]
+Ainsi $F_{T_n}(t)\to F_Y(t)$ pour tout $t\in\R$, et le critère C4.7 donne la convergence in distribution.
+\begin{resultat}$T_n\tendloi Y$ : $(T_n)$ converges in distribution vers la loi exponentielle $\Expo(1)$.\end{resultat}
+
+\question{3}{$(Y_n)$ independent de loi $\Expo(1)$ : calculer $\PP(\limsup_n\{Y_n\ge\pi\})$.}
+Posons $A_n=\{Y_n\ge\pi\}$ pour $n\ge1$, et appliquons le Borel--Cantelli lemma (C3.6).
+
+\emph{Indépendance des $A_n$.} On a $A_n=Y_n^{-1}([\pi,+\infty[)\in\sigma(Y_n)$. Or les $Y_n$ sont independent, c'est-à-dire que les
+tribus $\sigma(Y_n)$ le sont (C3.8). Donc les événements $A_n$ sont mutuellement indépendants (C3.3, C3.7).
+
+\emph{Divergence de la série.} D'après la question 1, pour tout $n\ge1$,
+\begin{align*}
+\PP(A_n)&=1-\PP(Y_n<\pi)\\
+&=1-F_{Y_n}(\pi) &&\text{($F_{Y_n}$ continue)}\\
+&=e^{-\pi}.
+\end{align*}
+La série $\sum_n\PP(A_n)=\sum_ne^{-\pi}$ a un terme général constant strictement positif, donc elle diverge.
+
+Les $A_n$ étant independent et $\sum\PP(A_n)=+\infty$, le second Borel--Cantelli lemma (C3.6, point 2) s'applique.
+\begin{resultat}$\PP\bigl(\limsup_n\{Y_n\ge\pi\}\bigr)=1$ : presque sûrement, $Y_n\ge\pi$ pour une infinité d'indices $n$.\end{resultat}
+
+% =====================================================================
+\end{exo}
+
+\begin{exo}[Gaussian vector, conditional expectation]
+Soit $X=(X_1,X_2,X_3)$ un centered Gaussian vector de covariance matrix
+\[\Sigma_X=\begin{pmatrix}1&1&1\\1&2&3\\1&3&5\end{pmatrix}.\]
+
+\question{1}{Pour quelles valeurs de $\alpha\in\R$ les variables $X_1+\alpha X_2$ et $X_1-\alpha X_2$ sont-elles independent ?}
+Soit $\alpha\in\R$ ; posons $U=X_1+\alpha X_2$ et $V=X_1-\alpha X_2$. On a
+\[\begin{pmatrix}U\\V\end{pmatrix}=AX,\qquad A=\begin{pmatrix}1&\alpha&0\\1&-\alpha&0\end{pmatrix}.\]
+Comme $X$ est un Gaussian vector, $(U,V)$ en est un aussi, par le lemme de transformation affine (C5.5). On peut donc appliquer le
+théorème des blocs (C5.12) au Gaussian vector $(U,V)$ : $U$ et $V$ sont independent si et seulement si $\Cov(U,V)=0$.
+
+Calculons cette covariance par bilinéarité :
+\begin{align*}
+\Cov(U,V)&=\Cov(X_1+\alpha X_2,\ X_1-\alpha X_2)\\
+&=\Var X_1-\alpha\Cov(X_1,X_2)+\alpha\Cov(X_2,X_1)-\alpha^2\Var X_2\\
+&=\Var X_1-\alpha^2\Var X_2 &&\text{(symétrie de $\Cov$)}\\
+&=1-2\alpha^2.
+\end{align*}
+Ainsi $\Cov(U,V)=0$ si et seulement si $\alpha^2=\frac12$.
+\begin{resultat}$X_1+\alpha X_2$ et $X_1-\alpha X_2$ sont independent si et seulement si $\alpha=\frac1{\sqrt2}$ ou $\alpha=-\frac1{\sqrt2}$.\end{resultat}
+
+\question{2}{Calculer $\E(X_3\mid X_1,X_2)$.}
+Appliquons le théorème de régression gaussienne (C6.10) avec $Y=(X_1,X_2)$ et la variable $X_3$. Vérifions ses hypothèses.
+\begin{itemize}
+  \item Le vecteur $(X_1,X_2,X_3)$ est un Gaussian vector, par hypothèse.
+  \item La covariance matrix de $Y$ est le bloc supérieur gauche de $\Sigma_X$ :
+  \[\Sigma_Y=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad\det\Sigma_Y=2-1=1\neq0.\]
+  Elle est donc inversible, d'inverse
+  \[\Sigma_Y^{-1}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}.\]
+\end{itemize}
+Le vecteur des covariances de $X_3$ avec $Y$ se lit sur la troisième colonne de $\Sigma_X$ :
+\[C=\begin{pmatrix}\Cov(X_3,X_1)\\\Cov(X_3,X_2)\end{pmatrix}=\begin{pmatrix}1\\3\end{pmatrix}.\]
+D'où
+\begin{align*}
+\Lambda&=\Sigma_Y^{-1}C\\
+&=\begin{pmatrix}2\times1-1\times3\\-1\times1+1\times3\end{pmatrix}\\
+&=\begin{pmatrix}-1\\2\end{pmatrix}.
+\end{align*}
+Comme $X$ est centered, $\E X_3=\E X_1=\E X_2=0$, et C6.10 donne, presque sûrement,
+\[\E(X_3\mid X_1,X_2)=0+(-1)(X_1-0)+2(X_2-0).\]
+\begin{resultat}$\E(X_3\mid X_1,X_2)=2X_2-X_1$ \quad p.s.\end{resultat}
+
+\question{3}{Calculer $\E\bigl((X_3-\E(X_3\mid X_1,X_2))^2\bigr)$.}
+D'après la question 2, on a presque sûrement
+\[X_3-\E(X_3\mid X_1,X_2)=X_1-2X_2+X_3=a^tX,\qquad a=\begin{pmatrix}1\\-2\\1\end{pmatrix}.\]
+Cette variable est centrée, par linéarité de l'espérance. Son moment d'ordre $2$ est donc sa variance, et d'après C5.6 :
+\[\E\bigl((a^tX)^2\bigr)=\Var(a^tX)=a^t\Sigma_Xa.\]
+Calculons d'abord $\Sigma_Xa$, ligne par ligne :
+\begin{align*}
+\Sigma_Xa&=\begin{pmatrix}1-2+1\\1-4+3\\1-6+5\end{pmatrix}\\
+&=\begin{pmatrix}0\\0\\0\end{pmatrix}.
+\end{align*}
+Par conséquent $a^t\Sigma_Xa=0$.
+\begin{resultat}$\E\bigl((X_3-\E(X_3\mid X_1,X_2))^2\bigr)=0$.\end{resultat}
+
+\question{4}{Que peut-on dire de $X_1-2X_2+X_3$ ?}
+Posons $Z=X_1-2X_2+X_3$. D'après la question 3, $Z$ est centrée et $\Var Z=0$. Montrons que $Z=0$ presque sûrement.
+
+Soit $k\ge1$. L'inégalité de Bienaymé--Tchebychev (C4.11, hors cours) donne
+\[\PP\Bigl(|Z|\ge\frac1k\Bigr)\le k^2\Var Z=0.\]
+Or les événements $\{|Z|\ge1/k\}$ croissent vers $\{Z\neq0\}$. Par continuité monotone (C1.11), $\PP(Z\neq0)=\lim_k\PP(|Z|\ge1/k)=0$.
+
+Ainsi $X_3=2X_2-X_1$ presque sûrement. Cette relation linéaire entre les composantes explique les résultats précédents.
+\begin{itemize}
+  \item La covariance matrix est singulière : $\Sigma_Xa=0$ avec $a\neq0$, donc $\det\Sigma_X=0$. Le Gaussian vector $X$ est dégénéré,
+  et n'a pas de densité sur $\R^3$ (C5, encadré « Pièges »).
+  \item $X_3$ est presque sûrement égale à une fonction de $(X_1,X_2)$. Son conditional expectation sachant $(X_1,X_2)$ est donc
+  $X_3$ elle-même, et l'erreur quadratique de la question 3 est nulle.
+\end{itemize}
+\begin{resultat}$X_1-2X_2+X_3=0$ presque sûrement (sa loi est $\Nc(0,0)=\delta_0$) ; autrement dit $X_3=2X_2-X_1$ p.s.\end{resultat}
+
+% =====================================================================
+\end{exo}
+
+\begin{exo}[Natural filtration, martingale, stopping time]
+Les $(X_k)_{k\ge1}$ sont independent, de même loi $\PP(X_k=0)=\PP(X_k=2)=\frac12$. On pose $M_0=1$ et $M_n=\prod_{k=1}^nX_k$ pour
+$n\ge1$. On note aussi $\Hc_0=\{\emptyset,\Omega\}$ et $\Hc_n=\sigma(X_1,\dots,X_n)$ pour $n\ge1$.
+
+\question{1}{Définition de la natural filtration $\Fb=(\F_n)_n$ de $(M_n)_{n\ge0}$.}
+D'après C8.1, la natural filtration de $(M_n)_{n\ge0}$ est définie par
+\[\F_n=\sigma(M_0,M_1,\dots,M_n),\qquad n\ge0.\]
+C'est la plus petite filtration à laquelle $(M_n)$ est adapté. En particulier, $M_0=1$ est constante, donc $\F_0=\sigma(M_0)=\{\emptyset,\Omega\}$.
+\begin{resultat}$\F_n=\sigma(M_0,\dots,M_n)$ pour tout $n\ge0$ ; $\F_0$ est la tribu triviale.\end{resultat}
+
+\question{2}{Montrer que $\F_n=\sigma(X_1,\dots,X_n)$ pour tout $n\ge1$.}
+% À VÉRIFIER : l'énoncé demande F_n = sigma(X_1,...,X_n) pour tout n >= 1 ; c'est faux dès n = 2
+% (une fois M_k = 0, les X_j suivants ne se lisent plus sur M). Seule l'inclusion F_n ⊂ H_n est vraie.
+\begin{alerte}
+L'égalité demandée est vraie pour $n=1$, mais \textbf{fausse pour $n\ge2$}. En effet, dès que $X_1=0$, on a $M_k=0$ pour tout $k\ge1$,
+et les variables $M_k$ ne permettent plus de connaître $X_2,X_3,\dots$. Seule l'inclusion $\F_n\subset\sigma(X_1,\dots,X_n)$ est vraie.
+On démontre ci-dessous cette inclusion, l'égalité pour $n=1$ et un contre-exemple pour $n\ge2$. La suite de l'exercice n'utilise que
+l'inclusion.
+\end{alerte}
+
+\emph{Inclusion $\F_n\subset\Hc_n$.} Soit $n\ge1$ et $0\le k\le n$. La variable $M_0=1$ est constante, donc $\Hc_n$-mesurable. Pour $k\ge1$,
+$M_k=f_k(X_1,\dots,X_n)$, où $f_k(x_1,\dots,x_n)=x_1\cdots x_k$ est continue, donc borélienne. Ainsi $M_k$ est $\Hc_n$-mesurable, ce qui
+s'écrit $\sigma(M_k)\subset\Hc_n$. Or $\F_n$ est la plus petite tribu contenant $\sigma(M_0),\dots,\sigma(M_n)$ (C1.4). Donc $\F_n\subset\Hc_n$.
+
+\emph{Égalité pour $n=1$.} On a $M_1=X_1$, donc
+\[\F_1=\sigma(M_0,X_1)=\sigma(X_1)=\Hc_1,\]
+puisque $M_0$ est constante et que $\sigma(M_0)$ est la tribu triviale.
+
+\emph{Contre-exemple pour $n\ge2$.} Considérons l'événement $B=\{X_1=0,\ X_2=0\}\in\Hc_n$. Si $X_1(\omega)=0$, alors $M_k(\omega)=0$ pour tout
+$k\ge1$, quelle que soit la valeur de $X_2(\omega)$. Ainsi les deux événements
+\[B=\{X_1=0,\ X_2=0\}\qquad\text{et}\qquad B'=\{X_1=0,\ X_2=2\}\]
+sont contenus dans $\{M_1=\dots=M_n=0\}$. Tout élément de $\F_n=\sigma(M_0,\dots,M_n)$ est de la forme $\{(M_0,\dots,M_n)\in D\}$ avec $D$
+borélien. Il contient donc soit tout l'événement $\{M_1=\dots=M_n=0\}\supset B\cup B'$, soit aucun point de cet événement.
+
+Supposons par l'absurde que $B\in\F_n$. Comme $B$ est non vide et contenu dans $\{M_1=\dots=M_n=0\}$, il contiendrait alors tout cet événement,
+donc $B'$. Or $B\cap B'=\emptyset$ et $B'\neq\emptyset$ (car $\PP(B')=\frac14>0$ par indépendance) : c'est absurde. Donc $B\notin\F_n$.
+
+L'argument reste valable si l'on identifie les événements qui ne diffèrent que d'un ensemble négligeable. En effet, tout $E\in\F_n$ vérifie
+$E\supset B\cup B'$ ou $E\cap(B\cup B')=\emptyset$. Dans les deux cas, $\PP(E\,\triangle\,B)\ge\PP(B')=\frac14$ ou $\PP(E\,\triangle\,B)\ge\PP(B)=\frac14$.
+\begin{resultat}Pour tout $n\ge1$, $\F_n\subset\sigma(X_1,\dots,X_n)$, avec égalité si $n=1$. Pour $n\ge2$, l'inclusion est stricte, même à un
+ensemble négligeable près : $\{X_1=0,X_2=0\}\notin\F_n$.\end{resultat}
+
+\question{3}{Définition de « $(M_n)_{n\ge0}$ est une $\Fb$-martingale ».}
+D'après C8.2, transposée au temps discret, $(M_n)_{n\ge0}$ est une $\Fb$-martingale si :
+\begin{enumerate}[label=(\roman*)]
+  \item $(M_n)$ est adapted à $\Fb$ : $M_n$ est $\F_n$-mesurable pour tout $n\ge0$ ;
+  \item $(M_n)$ est integrable : $\E|M_n|<+\infty$ pour tout $n\ge0$ ;
+  \item pour tous $0\le m\le n$, $\E(M_n\mid\F_m)=M_m$ presque sûrement.
+\end{enumerate}
+En temps discret, (iii) équivaut à $\E(M_{n+1}\mid\F_n)=M_n$ p.s.\ pour tout $n\ge0$ (C8.4, hors cours, par la tower property).
+\begin{resultat}$M$ est une $\Fb$-martingale si elle est adapted, integrable, et si $\E(M_{n+1}\mid\F_n)=M_n$ p.s.\ pour tout $n\ge0$.\end{resultat}
+
+\question{4}{Montrer que $(M_n)_{n\ge0}$ est une $\Fb$-martingale.}
+Montrons d'abord que $(M_n)$ est une martingale pour la filtration $\Hb=(\Hc_n)_{n\ge0}$, puis passons à $\Fb$. La famille $(\Hc_n)$ est bien une
+filtration, car $\sigma(X_1,\dots,X_n)\subset\sigma(X_1,\dots,X_{n+1})$.
+
+\emph{Adapted.} D'après la question 2, $\sigma(M_n)\subset\F_n\subset\Hc_n$ pour $n\ge1$, et $M_0$ est constante. Donc $M_n$ est
+$\Hc_n$-mesurable pour tout $n\ge0$.
+
+\emph{Integrable.} Les $X_k$ sont à valeurs dans $\{0,2\}$ presque sûrement. Donc $0\le M_n\le2^n$ p.s., et $\E|M_n|\le2^n<+\infty$.
+
+\emph{Propriété de martingale.} Soit $n\ge0$. On a $M_{n+1}=M_nX_{n+1}$. Vérifions les hypothèses des propriétés de C6.5.
+\begin{itemize}
+  \item $M_n$ est $\Hc_n$-mesurable, et $M_nX_{n+1}$ est bornée par $2^{n+1}$, donc integrable : C6.5, point 4 (« ce qui est connu »)
+  s'applique.
+  \item $X_{n+1}$ est independent de $\Hc_n=\sigma(X_1,\dots,X_n)$, par regroupement par paquets (C3.11, standard) ; pour $n=0$, $\Hc_0$ est
+  triviale, donc independent de toute tribu. De plus $X_{n+1}$ est bornée. Donc C6.5, point 7, s'applique.
+\end{itemize}
+On obtient, presque sûrement :
+\begin{align*}
+\E(M_{n+1}\mid\Hc_n)&=\E(M_nX_{n+1}\mid\Hc_n)\\
+&=M_n\,\E(X_{n+1}\mid\Hc_n) &&\text{(C6.5, point 4)}\\
+&=M_n\,\E(X_{n+1}) &&\text{(C6.5, point 7)}\\
+&=M_n\Bigl(0\times\frac12+2\times\frac12\Bigr)\\
+&=M_n.
+\end{align*}
+Par C8.4, $(M_n)$ est donc une $\Hb$-martingale.
+
+\emph{Passage à $\Fb$.} D'après C8.3, point 3, une $\Hb$-martingale est aussi une martingale pour sa natural filtration. Or la natural filtration
+de $(M_n)$ est précisément $\Fb$ (question 1). On peut aussi le vérifier directement : $\F_n\subset\Hc_n$ (question 2), donc, par la tower
+property (C6.5, point 6) puis C6.5, point 4 ($M_n$ est $\F_n$-mesurable),
+\begin{align*}
+\E(M_{n+1}\mid\F_n)&=\E\bigl(\E(M_{n+1}\mid\Hc_n)\mid\F_n\bigr)\\
+&=\E(M_n\mid\F_n)\\
+&=M_n\quad\text{p.s.}
+\end{align*}
+\begin{resultat}$(M_n)_{n\ge0}$ est une $\Fb$-martingale (et aussi une martingale pour la filtration $(\sigma(X_1,\dots,X_n))_n$).\end{resultat}
+
+\question{5}{Définition de $T(\omega)=\inf\{n\ge1,\ X_n(\omega)=0\}$.}
+Cette question ne fait que définir $T$, avec la convention $\inf\emptyset=+\infty$. Notons que $T\ge1$, et que $T(\omega)=+\infty$ si et seulement
+si $X_n(\omega)\neq0$ pour tout $n\ge1$. La mesurabilité de $T$ résulte de la question 6.
+
+\question{6}{Exprimer $\{T=p\}$ à l'aide des $(X_k)_{1\le k\le p}$ et montrer que $T$ est un stopping time.}
+Soit $p\ge1$. Par définition de la borne inférieure d'une partie de $\N^*$, on a $T(\omega)=p$ si et seulement si $X_p(\omega)=0$ et
+$X_k(\omega)\neq0$ pour tout $k<p$. Donc
+\[\{T=p\}=\Bigl(\bigcap_{k=1}^{p-1}\{X_k\neq0\}\Bigr)\cap\{X_p=0\},\]
+l'intersection vide valant $\Omega$ lorsque $p=1$. Comme les $X_k$ ne prennent que les valeurs $0$ et $2$ presque sûrement, cet
+événement coïncide p.s.\ avec $\{X_1=\dots=X_{p-1}=2,\ X_p=0\}$.
+
+Pour montrer que $T$ est un $\Fb$-stopping time, réécrivons cet événement à l'aide des $M_k$. Un produit de réels est non nul si et
+seulement si chacun de ses facteurs l'est. Donc, pour $p\ge1$,
+\[\bigcap_{k=1}^{p-1}\{X_k\neq0\}=\{M_{p-1}\neq0\},\]
+ce qui reste vrai pour $p=1$ puisque $M_0=1$. Ensuite, sur cet événement, $M_p=M_{p-1}X_p$ est nul si et seulement si $X_p=0$. D'où
+\[\{T=p\}=\{M_{p-1}\neq0\}\cap\{M_p=0\}.\]
+Or $\{M_{p-1}\neq0\}\in\sigma(M_{p-1})$ et $\{M_p=0\}\in\sigma(M_p)$, et ces deux tribus sont contenues dans $\F_p$ (question 1). Donc
+$\{T=p\}\in\F_p$ pour tout $p\ge1$. Enfin $\{T=0\}=\emptyset\in\F_0$, puisque $T\ge1$.
+
+La caractérisation en temps discret de la définition C8.6 s'applique : $T$, à valeurs dans $\N\cup\{+\infty\}$, est un $\Fb$-stopping time.
+\begin{resultat}Pour $p\ge1$, $\{T=p\}=\{X_1\neq0,\dots,X_{p-1}\neq0,\ X_p=0\}=\{M_{p-1}\neq0,\ M_p=0\}$, qui appartient à $\F_p$. Donc $T$ est un
+$\Fb$-stopping time.\end{resultat}
+
+\question{7}{Calculer $\PP(T=p)$ et montrer que $T$ est presque sûrement fini.}
+Soit $p\ge1$. Les variables $X_1,\dots,X_p$ sont independent. La définition C3.8, appliquée aux boréliens $\R\setminus\{0\}$ (pour $k<p$) et
+$\{0\}$ (pour $k=p$), donne
+\begin{align*}
+\PP(T=p)&=\prod_{k=1}^{p-1}\PP(X_k\neq0)\times\PP(X_p=0)\\
+&=\Bigl(\frac12\Bigr)^{p-1}\times\frac12\\
+&=\frac1{2^p}.
+\end{align*}
+Ainsi $T$ suit la loi géométrique de paramètre $\frac12$ sur $\N^*$ (C2.11).
+
+Les événements $\{T=p\}$, $p\ge1$, sont deux à deux disjoints, et leur réunion est $\{T<+\infty\}$ puisque $T\ge1$. Par $\sigma$-additivité (C1.10) :
+\begin{align*}
+\PP(T<+\infty)&=\sum_{p=1}^{+\infty}\PP(T=p)\\
+&=\sum_{p=1}^{+\infty}\frac1{2^p}\\
+&=\frac{1/2}{1-1/2}\\
+&=1.
+\end{align*}
+\begin{resultat}$\PP(T=p)=2^{-p}$ pour tout $p\ge1$ ; donc $\PP(T<+\infty)=1$ : $T$ est presque sûrement fini.\end{resultat}
+
+% =====================================================================
+\end{exo}
+
+\begin{exo}[Conditional expectation : « taking out what is known »]
+Soit $(\Omega,\Tc,\PP)$ un espace probabilisé, $\G\subset\Tc$ une sub-$\sigma$-algebra, $X$ une variable réelle $\G$-mesurable et
+$Y\in L^1$, avec $\E|X\,\E(Y\mid\G)|<+\infty$.
+
+\question{1}{Rappeler la définition de $\E(Y\mid\G)$.}
+D'après C6.3, pour $Y\in L^1(\Omega,\Tc,\PP)$, la conditional expectation de $Y$ sachant $\G$ est toute variable aléatoire $Z$ telle que :
+\begin{enumerate}[label=(\roman*)]
+  \item $Z$ est $\G$-mesurable ;
+  \item pour tout $G\in\G$, $\E(\1_GY)=\E(\1_GZ)$.
+\end{enumerate}
+Une telle variable existe et est unique à égalité presque sûre près.
+\begin{resultat}$\E(Y\mid\G)$ est l'unique (à égalité p.s.\ près) variable $Z$, $\G$-mesurable, telle que $\E(\1_GY)=\E(\1_GZ)$ pour tout $G\in\G$.\end{resultat}
+
+\question{2}{Montrer que $\E(XY\mid\G)=X\,\E(Y\mid\G)$ presque sûrement.}
+% À VÉRIFIER : l'hypothèse E|X E(Y|G)| < +oo ne garantit pas XY ∈ L^1, nécessaire pour définir E(XY|G) (C6.3).
+\begin{alerte}
+Pour que $\E(XY\mid\G)$ soit défini au sens de C6.3, il faut que $XY\in L^1$. Or l'hypothèse $\E|X\,\E(Y\mid\G)|<+\infty$ ne le garantit pas.
+Contre-exemple : $U\sim\mathcal U(]0,1])$, $X=1/U$, $\G=\sigma(X)$, et $Y=\varepsilon$ independent de $U$ avec $\PP(\varepsilon=\pm1)=\frac12$.
+Alors $\E(Y\mid\G)=\E(Y)=0$, donc $X\,\E(Y\mid\G)=0$ est integrable. Mais $|XY|=X$ et $\E X=\int_0^1\frac{\dd u}u=+\infty$.
+On ajoute donc l'hypothèse $\E|XY|<+\infty$, comme dans le cours (C6.5, point 4). Les deux hypothèses d'intégrabilité servent dans la preuve.
+\end{alerte}
+
+Supposons donc de plus $XY\in L^1$, et posons $Z=X\,\E(Y\mid\G)$. Montrons que $Z$ vérifie les points (i) et (ii) de la définition de
+$\E(XY\mid\G)$ (C6.3).
+
+\emph{Point (i).} $X$ et $\E(Y\mid\G)$ sont $\G$-mesurables, donc leur produit $Z$ l'est aussi. De plus $Z\in L^1$ par hypothèse.
+
+\emph{Point (ii).} Soit $G\in\G$. On procède par troncature. Pour $n\ge1$, posons $X_n=X\,\1_{\{|X|\le n\}}$. Comme $X$ est $\G$-mesurable,
+$\{|X|\le n\}\in\G$, donc $X_n$ est $\G$-mesurable. De plus $|X_n|\le n$. Ainsi $W_n=\1_GX_n$ est une variable $\G$-mesurable et bornée.
+
+D'après le premier complément de C6.4, la propriété (ii) de $\E(Y\mid\G)$ s'étend aux variables $\G$-mesurables bornées. Appliquée à $W_n$,
+elle donne
+\begin{equation}\label{eq:tronc}
+\E\bigl(\1_GX_nY\bigr)=\E\bigl(\1_GX_n\,\E(Y\mid\G)\bigr)\qquad\text{pour tout }n\ge1.
+\end{equation}
+Faisons tendre $n$ vers $+\infty$ dans les deux membres. Pour tout $\omega$, $|X(\omega)|\le n$ dès que $n\ge|X(\omega)|$, car $X$ est à valeurs
+réelles. Donc $\1_{\{|X|\le n\}}\to1$ partout.
+\begin{itemize}
+  \item \emph{Membre de gauche.} $\1_GX_nY\to\1_GXY$ partout, et $|\1_GX_nY|\le|XY|$, qui est integrable par l'hypothèse ajoutée. Le théorème de
+  convergence dominée (dominated convergence theorem, standard) donne $\E(\1_GX_nY)\to\E(\1_GXY)$.
+  \item \emph{Membre de droite.} $\1_GX_n\E(Y\mid\G)\to\1_GZ$ partout, et $|\1_GX_n\E(Y\mid\G)|\le|Z|$, qui est integrable par l'hypothèse
+  de l'énoncé. Le même théorème donne $\E(\1_GX_n\E(Y\mid\G))\to\E(\1_GZ)$.
+\end{itemize}
+Par unicité de la limite dans \eqref{eq:tronc}, on obtient
+\[\E(\1_GXY)=\E(\1_GZ)\qquad\text{pour tout }G\in\G.\]
+Ainsi $Z$ est $\G$-mesurable et vérifie (ii) pour la variable integrable $XY$. Par unicité presque sûre de la conditional expectation (C6.3),
+$Z=\E(XY\mid\G)$ presque sûrement.
+\begin{resultat}Si $X$ est $\G$-mesurable, $Y\in L^1$, $X\,\E(Y\mid\G)\in L^1$ et $XY\in L^1$, alors $\E(XY\mid\G)=X\,\E(Y\mid\G)$ presque sûrement.\end{resultat}
+\end{exo}
+
+\end{document}

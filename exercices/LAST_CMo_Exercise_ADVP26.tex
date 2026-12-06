@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cT}{\mathcal{T}}
+
+\newcounter{exo}
+\newenvironment{exercise}{\stepcounter{exo}\par\bigskip\noindent\textbf{\large Exercise~\theexo}\par\medskip}{\par}
+
+\setlist[enumerate]{label=\arabic*., itemsep=4pt}
+
+\title{Last CMO -- Advanced Probabilities (ADVP 2026)}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------------
+\begin{exercise}
+Let $(X_n)_{n\geq 1}$ be independent random variables such that, for every $n\geq 1$, $X_n$ follows a uniform
+distribution on $[0,1]$, and let $Y$ be a random variable with exponential distribution of parameter~$1$. Set
+\[
+  T_n = n \inf(X_1,\dots,X_n).
+\]
+\begin{enumerate}
+  \item Compute the cumulative distribution functions of $X_n$, $Y$ and $T_n$.
+  \item Show that $(T_n)_{n\geq 1}$ converges in distribution as $n\to+\infty$, and give the limiting distribution.
+  \item Let $(Y_n)_{n\geq 1}$ be independent random variables such that, for every $n\geq 1$, $Y_n$ follows an
+    exponential distribution of parameter~$1$. Give the value of
+    \[
+      \P\Bigl(\limsup_{n} \{Y_n \geq \pi\}\Bigr).
+    \]
+\end{enumerate}
+\end{exercise}
+
+% ---------------------------------------------------------------------------
+\begin{exercise}
+Let $X$ be a centered Gaussian vector with covariance matrix $\Sigma_X$ given by
+\[
+  \Sigma_X = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 3 & 5 \end{pmatrix}.
+\]
+\begin{enumerate}
+  \item For which value(s) of $\alpha\in\R$ are the random variables $X_1+\alpha X_2$ and $X_1-\alpha X_2$ independent?
+  \item Compute $\E(X_3 \mid X_1, X_2)$.
+  \item Compute $\E\bigl((X_3 - \E(X_3\mid X_1,X_2))^2\bigr)$.
+  \item What can be said about $X_1 - 2X_2 + X_3$?
+\end{enumerate}
+\end{exercise}
+
+% ---------------------------------------------------------------------------
+\begin{exercise}
+Let $(X_k)_{k\geq 1}$ be a sequence of independent random variables with the same distribution:
+\[
+  \P(X_k = 0) = \P(X_k = 2) = \frac{1}{2}.
+\]
+We define a sequence $(M_n)_{n\geq 0}$ by $M_n = \prod_{k=1}^{n} X_k$ and $M_0 = 1$.
+\begin{enumerate}
+  \item What is the definition of the natural filtration $\F = (\cF_n)_n$ of $(M_n)_{n\geq 0}$?
+  \item Show that $\cF_n = \sigma(X_1,\dots,X_n)$ for every $n\geq 1$.
+  \item Give the definition of ``$(M_n)_{n\geq 0}$ is an $\F$-martingale''.
+  \item Show that $(M_n)_{n\geq 0}$ is an $\F$-martingale.
+  \item Let $T$ be the random variable with values in $\N\cup\{+\infty\}$ defined by
+    \[
+      T(\omega) = \inf\{n\geq 1,\ X_n(\omega) = 0\}.
+    \]
+  \item For every $p\geq 1$, express the event $\{T=p\}$ in terms of the variables $(X_k)_{1\leq k\leq p}$, and show
+    that $T$ is a stopping time.
+  \item Compute $\P(T=p)$ and show that $T$ is almost surely finite.
+\end{enumerate}
+\end{exercise}
+
+% ---------------------------------------------------------------------------
+\begin{exercise}
+% Transcription fidèle de l'énoncé : « (Omega, T) » sans mesure de probabilité explicite.
+% À VÉRIFIER : l'hypothèse E|X E(Y|G)| < +oo ne garantit pas XY \in L^1 (il faudrait
+% E|XY| < +oo pour que E(XY|G) soit défini au sens L^1 usuel).
+Let $(\Omega,\cT)$ be a probability space. Let $\cG$ be a sub-$\sigma$-algebra of $\cT$. Let $X$ and $Y$ be two real
+random variables. Assume that $X$ is $\cG$-measurable, that $Y\in L^1$, and that
+$\E\lvert X\,\E(Y\mid\cG)\rvert < +\infty$.
+\begin{enumerate}
+  \item Recall the definition of $\E(Y\mid\cG)$.
+  \item Show that almost surely
+    \[
+      \E(XY\mid\cG) = X\,\E(Y\mid\cG).
+    \]
+\end{enumerate}
+\end{exercise}
+
+\end{document}
