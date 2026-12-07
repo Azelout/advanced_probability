@@ -112,6 +112,7 @@ qui a suivi n'a pas été relue à nouveau (les résultats encadrés ont été c
 | `corriges/TD4_corrige.tex` | 11 | aucun ; ex. 3 : sens donné à « sachant {Y = y} » |
 | `corriges/TD5_corrige.tex` | 14 | ex. 3C : « {τ = i} indépendant de 𝓕ᵢ » rend τ déterministe ; preuve donnée pour tout τ borné |
 | `corriges/TD6_corrige.tex` | 11 | ex. 1 : indépendance des Zᵢ supposée ; ex. 2 : martingale seulement si p = ½, et P(X_T = 150) = 2/3 ≠ p (cas p ≠ ½ traité) |
+| `corriges/LAST_CMo_ADVP26_corrige.tex` | 8 | Last CMO 2026 (énoncé `exercices/last_cmo_advp26/`), termes mathématiques en anglais. Ex. 3.2 : 𝓕ₙ = σ(X₁,…,Xₙ) faux pour n ≥ 2 (inclusion stricte, contre-exemple) ; ex. 4.2 : hypothèse XY ∈ L¹ ajoutée. Comparé à la correction officielle (`corriges/last_cmo/Exercises-CMO-2311.pdf`) : mêmes résultats aux ex. 1 et 2 ; ses parties « ex. 3 » et « ex. 4 » corrigent d'autres exercices |
 
 ```sh
 cd fiches/corriges && latexmk -pdf *.tex && latexmk -c
@@ -149,5 +150,14 @@ Avant l'examen : relire tous les encadrés **« Pièges classiques »** et les t
   est 0 ≤ B_n ≤ n (signalé dans M8).
 - Notes Pólya (`lectures/Martingale2.pdf`, §5) : la formule des moments factoriels est fausse avec la factorielle montante
   définie au §2 ; elle est juste avec des factorielles décroissantes pour K_n et n (vérifié numériquement, signalé dans M8).
+- Last CMO 2026, ex. 3.2 : l'énoncé demande de montrer 𝓕ₙ = σ(X₁, …, Xₙ) pour la filtration naturelle de Mₙ = X₁⋯Xₙ.
+  C'est vrai pour n = 1 et faux pour n ≥ 2, même à un négligeable près : {X₁ = 0, X₂ = 0} ∉ 𝓕ₙ, car une fois Mₖ = 0 les Xⱼ suivants
+  ne se lisent plus. Seule l'inclusion 𝓕ₙ ⊂ σ(X₁, …, Xₙ) est vraie ; elle suffit pour les questions 4 et 6.
+- Last CMO 2026, ex. 4.2 : même hypothèse insuffisante que dans C6 (𝔼|X 𝔼(Y|𝒢)| < ∞ seulement) ; le corrigé ajoute XY ∈ L¹
+  et donne un contre-exemple.
+- Correction officielle du Last CMO 2026 (`corriges/last_cmo/Exercises-CMO-2311.pdf`) : la partie « Exercise 3 » corrige un
+  autre exercice (somme aléatoire S, processus de Poisson, martingale Nₙ − λn), et la partie « Exercise 4 » démontre la tower
+  property au lieu de 𝔼(XY | 𝒢) = X 𝔼(Y | 𝒢). Ex. 2 : la ligne « Assume that P(X ≥ 0) = 1 » est incompatible avec un vecteur centré
+  non nul ; elle ne sert pas et a été ignorée. Ex. 1 et 2 : mêmes résultats que le corrigé du dépôt.
 - TD6, ex. 2 : l'énoncé affirme P(X_T = 150) = p. C'est faux en général : (X_n) n'est une martingale que si p = 1/2,
   et alors P(X_T = 150) = 2/3.

@@ -1,0 +1,3 @@
+- Projection orthogonale dans $L^2$ (ou « régression linéaire » de $X_3$ sur $(X_1,X_2)$).
+- lim(sup(An)) et lim(inf(An)), borel-cantelli
+- 
